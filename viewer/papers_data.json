@@ -1,100 +1,100 @@
 {
-  "count": 2361,
+  "count": 2402,
   "crawled_date_min": "2026-06-17",
-  "crawled_date_max": "2026-11-26",
+  "crawled_date_max": "2026-11-30",
   "published_date_min": "2025-12-08",
-  "published_date_max": "2026-11-25",
+  "published_date_max": "2026-11-27",
   "rating_counts": {
-    "S": 680,
-    "A": 869,
-    "B": 386,
-    "C": 426,
+    "S": 693,
+    "A": 876,
+    "B": 397,
+    "C": 436,
     "": 0
   },
   "tags": [
     {
       "name": "3DGS",
-      "count": 473,
+      "count": 482,
       "group": "3DGS/4DGS"
     },
     {
       "name": "规划",
-      "count": 444,
+      "count": 451,
       "group": "世界模型与仿真"
     },
     {
       "name": "自动驾驶",
-      "count": 412,
+      "count": 419,
       "group": "通用"
     },
     {
       "name": "世界模型",
-      "count": 372,
+      "count": 379,
       "group": "世界模型与仿真"
     },
     {
       "name": "闭环仿真",
-      "count": 360,
+      "count": 369,
       "group": "世界模型与仿真"
     },
     {
       "name": "多模态",
-      "count": 332,
+      "count": 337,
       "group": "通用"
     },
     {
       "name": "大语言模型",
-      "count": 242,
+      "count": 244,
       "group": "通用"
     },
     {
       "name": "强化学习",
-      "count": 169,
+      "count": 172,
       "group": "世界模型与仿真"
     },
     {
       "name": "点云",
-      "count": 163,
+      "count": 167,
       "group": "通用"
     },
     {
       "name": "前馈3D重建",
-      "count": 151,
+      "count": 153,
       "group": "前馈3D重建"
     },
     {
-      "name": "具身智能",
-      "count": 133,
+      "name": "仿真器",
+      "count": 137,
       "group": "通用"
     },
     {
-      "name": "仿真器",
-      "count": 132,
+      "name": "具身智能",
+      "count": 134,
       "group": "通用"
     },
     {
       "name": "场景压缩",
-      "count": 101,
+      "count": 102,
       "group": "3DGS/4DGS"
     },
     {
       "name": "扩散模型",
-      "count": 81,
+      "count": 82,
       "group": "世界模型与仿真"
     },
     {
       "name": "4DGS",
-      "count": 67,
+      "count": 68,
       "group": "3DGS/4DGS"
     },
     {
       "name": "视频生成",
-      "count": 64,
+      "count": 65,
       "group": "世界模型与仿真"
     },
     {
       "name": "深度估计",
-      "count": 58,
+      "count": 59,
       "group": "前馈3D重建"
     },
     {
@@ -103,23 +103,23 @@
       "group": "通用"
     },
     {
+      "name": "动态场景重建",
+      "count": 52,
+      "group": "3DGS/4DGS"
+    },
+    {
       "name": "NeRF",
       "count": 52,
       "group": "通用"
     },
     {
-      "name": "动态场景重建",
-      "count": 50,
-      "group": "3DGS/4DGS"
-    },
-    {
       "name": "实时渲染",
-      "count": 46,
+      "count": 47,
       "group": "3DGS/4DGS"
     },
     {
       "name": "轨迹预测",
-      "count": 36,
+      "count": 37,
       "group": "世界模型与仿真"
     },
     {
@@ -143,14 +143,14 @@
       "group": "通用"
     },
     {
+      "name": "事件相机",
+      "count": 15,
+      "group": "通用"
+    },
+    {
       "name": "多视角立体",
       "count": 14,
       "group": "前馈3D重建"
-    },
-    {
-      "name": "事件相机",
-      "count": 14,
-      "group": "通用"
     },
     {
       "name": "3D生成",
@@ -254,6 +254,805 @@
     }
   ],
   "papers": [
+    {
+      "arxiv_id": "2611.37956",
+      "title": "4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids",
+      "authors": "Florian Hahlbohm, Linus Franke, Vladislav Golyanik, Martin Eisemann, Marcus Magnor",
+      "affiliations": "TU Braunschweig; University of Würzburg; Max Planck Institute for Informatics; University of New Mexico",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV, cs.GR",
+      "abstract": "Dynamic scene reconstruction methods based on 4D Gaussians suffer from popping, aliasing, and flickering because they inherit the rasterizer approximations of 3D Gaussian Splatting (3DGS). They project primitives instead of integrating them along the ray, blend them in a per-view global order, and sample them without regard to the pixel footprint or the frame rate. Exact Volumetric Ellipsoid Rendering (EVER) removes the first two approximations for static scenes, but it requires a ray tracer, and its hard-edged primitives represent fire and smoke poorly. We present 4EVER, which builds on the observation that exact rendering is affordable in a rasterizer if it is limited to where it matters. First, to render every frame exactly, we represent the scene with 4D ellipsoids, whose temporal slices are 3D ellipsoids, and give them soft Epanechnikov edges and anti-aliasing in space and time. Second, to render in real time, our rasterizer integrates the nearest primitives of every pixel exactly, including their overlap, and blends the remainder in a per-tile depth order, and we regularize our models to concentrate the opacity in the nearest primitives. Third, to capture fast motion, we initialize moving content densely with velocities and give every primitive its own optimizer clock, so that short-lived primitives do not fade out between their observations. On established benchmarks, 4EVER reduces mean squared error over prior art by more than 10% on average, both on full frames and in moving regions. Complemented by a controlled comparison with 4D Gaussians and a WebGL viewer for mobile devices, 4EVER makes exact rendering practical for volumetric video.",
+      "summary_cn": "用4D椭球表示体积视频并在光栅化器里精确渲染：椭球的时间切片是3D椭球，带软Epanechnikov边缘与时空抗锯齿；光栅器对每像素最近若干图元精确积分、其余按瓦片深度序混合，并正则化使不透明度集中于最近图元；运动内容用带速度的稠密初始化与逐图元优化时钟。消除4DGS的跳变、走样与闪烁，支持实时回放。",
+      "pdf_filename": "2611.37956.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "动态场景重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37956",
+      "search_text": "4ever: efficient and exact rendering for volumetric video with 4d ellipsoids 3dgs 4dgs 动态场景重建 用4d椭球表示体积视频并在光栅化器里精确渲染：椭球的时间切片是3d椭球，带软epanechnikov边缘与时空抗锯齿；光栅器对每像素最近若干图元精确积分、其余按瓦片深度序混合，并正则化使不透明度集中于最近图元；运动内容用带速度的稠密初始化与逐图元优化时钟。消除4dgs的跳变、走样与闪烁，支持实时回放。 dynamic scene reconstruction methods based on 4d gaussians suffer from popping, aliasing, and flickering because they inherit the rasterizer approximations of 3d gaussian splatting (3dgs). they project primitives instead of integrating them along the ray, blend them in a per-view global order, and sample them without regard to the pixel footprint or the frame rate. exact volumetric ellipsoid rendering (ever) removes the first two approximations for static scenes, but it requires a ray tracer, and its hard-edged primitives represent fire and smoke poorly. we present 4ever, which builds on the observation that exact rendering is affordable in a rasterizer if it is limited to where it matters. first, to render every frame exactly, we represent the scene with 4d ellipsoids, whose temporal slices are 3d ellipsoids, and give them soft epanechnikov edges and anti-aliasing in space and time. second, to render in real time, our rasterizer integrates the nearest primitives of every pixel exactly, including their overlap, and blends the remainder in a per-tile depth order, and we regularize our models to concentrate the opacity in the nearest primitives. third, to capture fast motion, we initialize moving content densely with velocities and give every primitive its own optimizer clock, so that short-lived primitives do not fade out between their observations. on established benchmarks, 4ever reduces mean squared error over prior art by more than 10% on average, both on full frames and in moving regions. complemented by a controlled comparison with 4d gaussians and a webgl viewer for mobile devices, 4ever makes exact rendering practical for volumetric video. tu braunschweig; university of würzburg; max planck institute for informatics; university of new mexico florian hahlbohm, linus franke, vladislav golyanik, martin eisemann, marcus magnor cs.cv, cs.gr"
+    },
+    {
+      "arxiv_id": "2611.37941",
+      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+      "authors": "Xiaoshen Han, Jiahang Cao, Xinghang Li, Tao Kong, Hang Lai, Weinan Zhang",
+      "affiliations": "Shanghai Jiao Tong University; Xiaomi Robotics",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO, cs.AI, cs.CV",
+      "abstract": "Everyday manipulation requires both reasoning and dexterity. A robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. Vision-language model (VLM) agents handle the reasoning well, but they are too slow and coarse for real-time control, whereas visuomotor policies show the opposite strengths. We present COMPASS (COMpiled Potentials for Action Selection and Steering), which bridges agentic reasoning and dexterous control through compiled task fields. Before execution, the agent reasons about the instruction and the scene, compiling its decisions into a stateful potential field over the policy's action space. At run time, the field evaluates each action chunk proposed by a frozen visuomotor policy. It keeps chunks that make progress, corrects those that deviate from the agent's decisions, and leaves the policy in full control near each target. With no agent queries in the control loop, execution remains smooth while preserving the policy's reactivity and robustness during contact-rich manipulation. On four real-world bimanual tasks, COMPASS improves the average success rate from 6.7% to 76.7%. Further experiments highlight the complementary roles of agent reasoning and policy motor skills. Project page: https://compass-field.github.io",
+      "summary_cn": "在VLM智能体与灵巧策略之间加一层“编译任务场”：执行前智能体把指令与场景推理结果编译成策略动作空间上的有状态势场；运行时该场评估冻结策略提议的动作块，保留有进展的、纠正偏离智能体决策的，并在目标附近把控制权完全交还策略，控制回路中不再查询智能体。四项真实双臂任务平均成功率由6.7%升至76.7%。",
+      "pdf_filename": "2611.37941.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37941",
+      "search_text": "compass: bridging agentic reasoning and dexterous policies via compiled task fields 多模态 在vlm智能体与灵巧策略之间加一层“编译任务场”：执行前智能体把指令与场景推理结果编译成策略动作空间上的有状态势场；运行时该场评估冻结策略提议的动作块，保留有进展的、纠正偏离智能体决策的，并在目标附近把控制权完全交还策略，控制回路中不再查询智能体。四项真实双臂任务平均成功率由6.7%升至76.7%。 everyday manipulation requires both reasoning and dexterity. a robot must interpret vague instructions, distinguish targets from similar distractors, keep track of progress, and plan spatial arrangements, while also performing precise, coordinated actions. vision-language model (vlm) agents handle the reasoning well, but they are too slow and coarse for real-time control, whereas visuomotor policies show the opposite strengths. we present compass (compiled potentials for action selection and steering), which bridges agentic reasoning and dexterous control through compiled task fields. before execution, the agent reasons about the instruction and the scene, compiling its decisions into a stateful potential field over the policy's action space. at run time, the field evaluates each action chunk proposed by a frozen visuomotor policy. it keeps chunks that make progress, corrects those that deviate from the agent's decisions, and leaves the policy in full control near each target. with no agent queries in the control loop, execution remains smooth while preserving the policy's reactivity and robustness during contact-rich manipulation. on four real-world bimanual tasks, compass improves the average success rate from 6.7% to 76.7%. further experiments highlight the complementary roles of agent reasoning and policy motor skills. project page: https://compass-field.github.io shanghai jiao tong university; xiaomi robotics xiaoshen han, jiahang cao, xinghang li, tao kong, hang lai, weinan zhang cs.ro, cs.ai, cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37909",
+      "title": "Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving",
+      "authors": "Daniel Dauner, Maximilian Igl, Peter Karkus, Kashyap Chitta, Lan Feng, Yuxiao Chen, Alexander Naumann, Jef Packer, Andreas Geiger, Boris Ivanovic, Marco Pavone",
+      "affiliations": "NVIDIA; KE:SAI; ELLIS Institute Tübingen; EPFL; University of Tübingen; Stanford University",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO, cs.CV",
+      "abstract": "End-to-end driving policies that imitate human driving logs are limited by the state coverage of the recordings, which makes these models prone to compounding errors in closed-loop deployment. Addressing this via closed-loop training, such as reinforcement learning (RL), remains challenging. RL for end-to-end driving requires exploration in costly sensor simulations to optimize a reward function that specifies only a subset of the desired qualities of driving behavior. In this work, we propose {Pisco Sour}, a post-training recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a privileged RL teacher (Pisco) with human demonstrations (Sour). The teacher is trained with RL in lightweight simulations of bounding boxes and maps, while our distillation in a sensor simulator uses about $700\\times$ fewer environment interactions than training the teacher. Regularizing the distillation with human demonstrations reduces undesired behaviors that the student would otherwise inherit from the teacher's limited observation space and reward function. In AlpaSim, Pisco Sour raises the distance driven per infraction of a 68M-parameter TransFuser from 1.7 to 3.1 km and of the 10B-parameter vision-language-action model FlashDrive from 0.9 to 5.6 km. Pisco gives most of the score gain, and Sour restores human driving norms at equal or higher score.",
+      "summary_cn": "端到端驾驶的后训练配方：把在框与地图轻量仿真中用RL训练的特权教师，经在环蒸馏到传感器仿真中的学生，并混入人类示范做正则，抑制继承教师有限观测与奖励带来的不良行为。蒸馏交互比训练教师少约700倍；AlpaSim上TransFuser每违规里程由1.7升至3.1km。",
+      "pdf_filename": "2611.37909.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "多模态",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37909",
+      "search_text": "pisco sour: blending distillation and demonstrations for end-to-end driving 闭环仿真 强化学习 多模态 仿真器 端到端驾驶的后训练配方：把在框与地图轻量仿真中用rl训练的特权教师，经在环蒸馏到传感器仿真中的学生，并混入人类示范做正则，抑制继承教师有限观测与奖励带来的不良行为。蒸馏交互比训练教师少约700倍；alpasim上transfuser每违规里程由1.7升至3.1km。 end-to-end driving policies that imitate human driving logs are limited by the state coverage of the recordings, which makes these models prone to compounding errors in closed-loop deployment. addressing this via closed-loop training, such as reinforcement learning (rl), remains challenging. rl for end-to-end driving requires exploration in costly sensor simulations to optimize a reward function that specifies only a subset of the desired qualities of driving behavior. in this work, we propose {pisco sour}, a post-training recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a privileged rl teacher (pisco) with human demonstrations (sour). the teacher is trained with rl in lightweight simulations of bounding boxes and maps, while our distillation in a sensor simulator uses about $700\\times$ fewer environment interactions than training the teacher. regularizing the distillation with human demonstrations reduces undesired behaviors that the student would otherwise inherit from the teacher's limited observation space and reward function. in alpasim, pisco sour raises the distance driven per infraction of a 68m-parameter transfuser from 1.7 to 3.1 km and of the 10b-parameter vision-language-action model flashdrive from 0.9 to 5.6 km. pisco gives most of the score gain, and sour restores human driving norms at equal or higher score. nvidia; ke:sai; ellis institute tübingen; epfl; university of tübingen; stanford university daniel dauner, maximilian igl, peter karkus, kashyap chitta, lan feng, yuxiao chen, alexander naumann, jef packer, andreas geiger, boris ivanovic, marco pavone cs.ro, cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37898",
+      "title": "AnyStitch: Generative Large Parallax Image Stitching",
+      "authors": "Zixuan Chen, Lingen Li, Junhao Zhuang, Ruikang Li, Tianfan Xue",
+      "affiliations": "The Chinese University of Hong Kong; Tsinghua University; Shanghai AI Laboratory",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities. The typical \"warp-and-blend\" stitching technique only works with limited parallax and fails on large-parallax scenes, due to its inherent restriction to 2D geometric transformations that cannot resolve underlying 3D structures. To break this limitation, we present AnyStitch, a generative framework that can merge multiple reference images with large parallax into a seamless panorama. Unlike previous methods, we formulate the stitching problem as a reference-based image generation process, which naturally avoids stitching artifacts. Specifically, we propose a Hierarchical Projected Rotary Positional Encoding (HPRoPE) based on a 3D feed-forward model to establish accurate geometric relationships between the inputs and the panoramic canvas while preserving fidelity. Given that the resolution of the generated image varies with the number of inputs, we design a spatial autoregressive generation strategy to generate visually coherent panoramas at flexible resolutions. Finally, to enable the supervised fine-tuning of the proposed model, we construct a paired dataset utilizing 3D Gaussian Splatting (3DGS) scenes. Experiments demonstrate that AnyStitch can seamlessly stitch a variable number of inputs (like 22 views in teaser) with large camera motion, support flexible control of target view and projection type, and handle simple dynamic scenes. Project page: https://cecret3350.github.io/AnyStitch/.",
+      "summary_cn": "把大视差多图拼接改写成参考图引导的生成任务以避开拼接伪影：基于3D前馈模型设计分层投影旋转位置编码（HPRoPE），建立输入与全景画布间的准确几何关系，配合空间自回归生成支持随输入数量变化的柔性分辨率，并用3DGS场景合成配对数据做监督微调，可处理2至22视角的无人机与漫游拍摄。",
+      "pdf_filename": "2611.37898.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37898",
+      "search_text": "anystitch: generative large parallax image stitching 3dgs 把大视差多图拼接改写成参考图引导的生成任务以避开拼接伪影：基于3d前馈模型设计分层投影旋转位置编码（hprope），建立输入与全景画布间的准确几何关系，配合空间自回归生成支持随输入数量变化的柔性分辨率，并用3dgs场景合成配对数据做监督微调，可处理2至22视角的无人机与漫游拍摄。 wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities. the typical \"warp-and-blend\" stitching technique only works with limited parallax and fails on large-parallax scenes, due to its inherent restriction to 2d geometric transformations that cannot resolve underlying 3d structures. to break this limitation, we present anystitch, a generative framework that can merge multiple reference images with large parallax into a seamless panorama. unlike previous methods, we formulate the stitching problem as a reference-based image generation process, which naturally avoids stitching artifacts. specifically, we propose a hierarchical projected rotary positional encoding (hprope) based on a 3d feed-forward model to establish accurate geometric relationships between the inputs and the panoramic canvas while preserving fidelity. given that the resolution of the generated image varies with the number of inputs, we design a spatial autoregressive generation strategy to generate visually coherent panoramas at flexible resolutions. finally, to enable the supervised fine-tuning of the proposed model, we construct a paired dataset utilizing 3d gaussian splatting (3dgs) scenes. experiments demonstrate that anystitch can seamlessly stitch a variable number of inputs (like 22 views in teaser) with large camera motion, support flexible control of target view and projection type, and handle simple dynamic scenes. project page: https://cecret3350.github.io/anystitch/. the chinese university of hong kong; tsinghua university; shanghai ai laboratory zixuan chen, lingen li, junhao zhuang, ruikang li, tianfan xue cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37891",
+      "title": "InstanceRecon: Instance-Decomposed Scene Reconstruction from Sparse Views",
+      "authors": "Katharina Schmid, Nicolas von Lützow, Jozef Hladký, Angela Dai, Matthias Nießner",
+      "affiliations": "Technical University of Munich; Huawei Technologies, Switzerland",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "We introduce a new approach to instance-decomposed 3D scene reconstruction from sparse multi-view RGB images, producing indoor scenes whose objects are individually complete, editable, and high-fidelity. Rather than reconstructing objects independently and composing them afterward, we formulate scene reconstruction as the joint generation of N volumes in a shared coordinate frame. We distribute instances across volumes via proximity-weighted graph coloring with soft constraints: touching objects are placed in different volumes, and where no valid coloring exists, only the least-close contacts share one. Each volume thus contains a variable number of spatially separated objects, keeping $N$ small and independent of scene complexity, while each object can be extracted as a complete 3D entity. We lift a strong object-level 3D generative prior to this representation and jointly infer object geometry and spatial arrangement with a single scene-level model, guided by per-volume geometry conditioning. This joint formulation improves reconstruction quality over compositional approaches, while the volume-based representation scales to scenes with an arbitrarily large number of objects.",
+      "summary_cn": "把稀疏视角室内场景重建表述为在共享坐标系中联合生成N个体积：用带软约束的邻近加权图着色分配实例，接触物体尽量分到不同体积，无合法着色时只让最不贴近的接触共享；每个物体可单独导出为完整可编辑网格。单场景级模型同时推断几何与空间布局，质量优于先独立重建再拼装的组合式方法。",
+      "pdf_filename": "2611.37891.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37891",
+      "search_text": "instancerecon: instance-decomposed scene reconstruction from sparse views  把稀疏视角室内场景重建表述为在共享坐标系中联合生成n个体积：用带软约束的邻近加权图着色分配实例，接触物体尽量分到不同体积，无合法着色时只让最不贴近的接触共享；每个物体可单独导出为完整可编辑网格。单场景级模型同时推断几何与空间布局，质量优于先独立重建再拼装的组合式方法。 we introduce a new approach to instance-decomposed 3d scene reconstruction from sparse multi-view rgb images, producing indoor scenes whose objects are individually complete, editable, and high-fidelity. rather than reconstructing objects independently and composing them afterward, we formulate scene reconstruction as the joint generation of n volumes in a shared coordinate frame. we distribute instances across volumes via proximity-weighted graph coloring with soft constraints: touching objects are placed in different volumes, and where no valid coloring exists, only the least-close contacts share one. each volume thus contains a variable number of spatially separated objects, keeping $n$ small and independent of scene complexity, while each object can be extracted as a complete 3d entity. we lift a strong object-level 3d generative prior to this representation and jointly infer object geometry and spatial arrangement with a single scene-level model, guided by per-volume geometry conditioning. this joint formulation improves reconstruction quality over compositional approaches, while the volume-based representation scales to scenes with an arbitrarily large number of objects. technical university of munich; huawei technologies, switzerland katharina schmid, nicolas von lützow, jozef hladký, angela dai, matthias nießner cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37876",
+      "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
+      "authors": "Yuan Yin, Elias Ramzi, Tuan-Hung Vu, Marc Lafon, Yihong Xu, Éloi Zablocki, Alexandre Boulch, Andrei Bursuc, Matthieu Cord",
+      "affiliations": "valeo.ai; Sorbonne Université, CNRS, ISIR",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV, cs.LG, cs.RO",
+      "abstract": "Self-play reinforcement learning (RL) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. Rasterized camera views show what driving mostly depends on, the road, lanes, road users, and traffic lights, at a fraction of the cost of realistic images, and through a pretrained image encoder such as DINOv3, a real camera image resembles its raster. We present Argus, a camera policy that inherits all of its driving skills from Argus-Raster, a raster policy trained by self-play, interleaved toward the end of its training with single-agent PPO in logged scenes. Only its pretrained image encoder is aligned: it learns to match Argus-Raster's features on a raster twin of the scene, drawn from the perception labels that driving datasets provide. Its driving comes from 5M hours of RL in simulation, so Argus needs little camera data. Aligned on only 2.2 hours of reconstructed camera views of driving scenes, it already beats the best camera planner on AlpaSim PAI, a model trained on 1,800 hours of driving. Aligned on 25 hours of such views, Argus outperforms in closed loop on AlpaSim and HUGSIM every camera policy we compare with, learned by imitation or transferred from self-play, by 5.8 points on PAI and 4.9 on nuPlan, and Argus+, with a larger image backbone, is ahead of every planner it is compared with on AlpaSim, HUGSIM, NavSafe-$\\infty$, and Odyssey, with 87.3 on PAI. Project page: https://valeoai.github.io/Argus",
+      "summary_cn": "把自博弈学到的驾驶技能迁移到真实相机：先用光栅化视角（道路、车道、交通灯等驾驶真正依赖的因素）训出Argus-Raster，相机策略只对齐DINOv3在光栅孪生图上的特征，技能全部来自仿真500万小时RL。仅2.2小时相机视角对齐即超用1800小时数据训练的规划器，25小时后闭环全面领先。",
+      "pdf_filename": "2611.37876.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "规划",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37876",
+      "search_text": "argus: from rasterized-camera self-play to real-camera driving 闭环仿真 强化学习 规划 自动驾驶 把自博弈学到的驾驶技能迁移到真实相机：先用光栅化视角（道路、车道、交通灯等驾驶真正依赖的因素）训出argus-raster，相机策略只对齐dinov3在光栅孪生图上的特征，技能全部来自仿真500万小时rl。仅2.2小时相机视角对齐即超用1800小时数据训练的规划器，25小时后闭环全面领先。 self-play reinforcement learning (rl) in simulation lets driving scale with compute rather than with logged human data, but learning from scratch takes billions of steps, so observations must be cheap to render. rasterized camera views show what driving mostly depends on, the road, lanes, road users, and traffic lights, at a fraction of the cost of realistic images, and through a pretrained image encoder such as dinov3, a real camera image resembles its raster. we present argus, a camera policy that inherits all of its driving skills from argus-raster, a raster policy trained by self-play, interleaved toward the end of its training with single-agent ppo in logged scenes. only its pretrained image encoder is aligned: it learns to match argus-raster's features on a raster twin of the scene, drawn from the perception labels that driving datasets provide. its driving comes from 5m hours of rl in simulation, so argus needs little camera data. aligned on only 2.2 hours of reconstructed camera views of driving scenes, it already beats the best camera planner on alpasim pai, a model trained on 1,800 hours of driving. aligned on 25 hours of such views, argus outperforms in closed loop on alpasim and hugsim every camera policy we compare with, learned by imitation or transferred from self-play, by 5.8 points on pai and 4.9 on nuplan, and argus+, with a larger image backbone, is ahead of every planner it is compared with on alpasim, hugsim, navsafe-$\\infty$, and odyssey, with 87.3 on pai. project page: https://valeoai.github.io/argus valeo.ai; sorbonne université, cnrs, isir yuan yin, elias ramzi, tuan-hung vu, marc lafon, yihong xu, éloi zablocki, alexandre boulch, andrei bursuc, matthieu cord cs.cv, cs.lg, cs.ro"
+    },
+    {
+      "arxiv_id": "2611.37752",
+      "title": "AtomEx: Atomic Explanations of Vision Transformers with Integer Scorecards",
+      "authors": "Magdalena Trędowicz, Łukasz Struski, Arkadiusz Lewicki, Jacek Tabor",
+      "affiliations": "Jagiellonian University; Warsaw University of Technology; University of Information Technology and Management in Rzeszów",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "A visual explanation should make its components understandable and give a simple rule for combining them. Heat maps show where the relevant evidence lies, but not how it combines into a decision. We introduce AtomEx, a method that explains the class decision of a frozen vision transformer using recurring spatial components and an integer scorecard. A component earns points when its area exceeds its threshold, and the image is accepted when the total reaches the required score. AtomEx learns the components from the classifier's own tokens and decisions, without a segmentation model or part annotations. To learn the components, we use a monotone surrogate that reads only their maps, together with total variation on a 56 x 56 lattice, which favors smaller and less fragmented components. The scorecard is then fitted on the frozen components. Across twenty randomly sampled ImageNet classes, these positive-evidence cards achieve 98.4% balanced fidelity to the teacher, versus 98.9% for the surrogate; 58 of 60 cards use four to six components. Two-sided cards can additionally represent evidence against the class. The components often correspond to recognizable parts and localize evidence competitively with most attribution methods, although LeGrad is more precise. AtomEx thus turns a visual explanation into an explicit procedure: identify the components, compare their areas with the thresholds, and add up the points. Project page: https://github.com/gmum/AtomEx.",
+      "summary_cn": "用可复现空间组件加整数记分卡解释冻结ViT的分类决策：组件面积超过阈值即得分，总分达标则接受该类，无需分割模型或部件标注；靠单调代理与56×56格上的全变分学习组件，再在冻结组件上拟合记分卡。二十个ImageNet类别上正证据卡平衡保真度98.4%，60张卡中58张只用4–6个组件。",
+      "pdf_filename": "2611.37752.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37752",
+      "search_text": "atomex: atomic explanations of vision transformers with integer scorecards  用可复现空间组件加整数记分卡解释冻结vit的分类决策：组件面积超过阈值即得分，总分达标则接受该类，无需分割模型或部件标注；靠单调代理与56×56格上的全变分学习组件，再在冻结组件上拟合记分卡。二十个imagenet类别上正证据卡平衡保真度98.4%，60张卡中58张只用4–6个组件。 a visual explanation should make its components understandable and give a simple rule for combining them. heat maps show where the relevant evidence lies, but not how it combines into a decision. we introduce atomex, a method that explains the class decision of a frozen vision transformer using recurring spatial components and an integer scorecard. a component earns points when its area exceeds its threshold, and the image is accepted when the total reaches the required score. atomex learns the components from the classifier's own tokens and decisions, without a segmentation model or part annotations. to learn the components, we use a monotone surrogate that reads only their maps, together with total variation on a 56 x 56 lattice, which favors smaller and less fragmented components. the scorecard is then fitted on the frozen components. across twenty randomly sampled imagenet classes, these positive-evidence cards achieve 98.4% balanced fidelity to the teacher, versus 98.9% for the surrogate; 58 of 60 cards use four to six components. two-sided cards can additionally represent evidence against the class. the components often correspond to recognizable parts and localize evidence competitively with most attribution methods, although legrad is more precise. atomex thus turns a visual explanation into an explicit procedure: identify the components, compare their areas with the thresholds, and add up the points. project page: https://github.com/gmum/atomex. jagiellonian university; warsaw university of technology; university of information technology and management in rzeszów magdalena trędowicz, łukasz struski, arkadiusz lewicki, jacek tabor cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37737",
+      "title": "What an RL agent relearns, retains and overlooks when its world is patched",
+      "authors": "Ding Wang, Xingyu Guo, Junru Jin, Jianbo Qiao, Shu Wu, Qiang Liu",
+      "affiliations": "Institute of Automation, Chinese Academy of Sciences; University of Chinese Academy of Sciences; Shandong University",
+      "published_date": "2026-11-27",
+      "categories": "cs.LG, cs.AI",
+      "abstract": "Reinforcement learning (RL) agents are trained in one version of a world and deployed in the next, yet how a policy absorbs a real change is rarely measured, because real changes cannot be undone. In a game under active development they can be: every update (patch) is a documented list of rule edits, each of which can be reverted. Here we present SpireZero, a small agent that learns Slay the Spire 2 from its own play on the released game code, and follow it through real updates. SpireZero wins 73% of games at the highest difficulty, matching an independent, more heavily engineered agent. Small learning steps keep it improving over billions of decisions without loss of plasticity. One update, traced to a single card, was repaired within hours without loss of earlier skill; another, spread over 40 cards, only slowly. Both agents share one limit: abandoned options are rarely found again, and strategies that need several cards together are rarely found at all.",
+      "summary_cn": "以早期访问的《Slay the Spire 2》为可控实验场，训练小型智能体SpireZero并跟踪真实补丁：最高难度胜率73%，数十亿决策无可塑性丧失；只改单卡的更新数小时内修复且不遗忘旧技能，涉及40张卡的更新修复缓慢；共同局限是被放弃的选项难再发现、多卡组合策略几乎学不到。",
+      "pdf_filename": "2611.37737.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37737",
+      "search_text": "what an rl agent relearns, retains and overlooks when its world is patched 强化学习 以早期访问的《slay the spire 2》为可控实验场，训练小型智能体spirezero并跟踪真实补丁：最高难度胜率73%，数十亿决策无可塑性丧失；只改单卡的更新数小时内修复且不遗忘旧技能，涉及40张卡的更新修复缓慢；共同局限是被放弃的选项难再发现、多卡组合策略几乎学不到。 reinforcement learning (rl) agents are trained in one version of a world and deployed in the next, yet how a policy absorbs a real change is rarely measured, because real changes cannot be undone. in a game under active development they can be: every update (patch) is a documented list of rule edits, each of which can be reverted. here we present spirezero, a small agent that learns slay the spire 2 from its own play on the released game code, and follow it through real updates. spirezero wins 73% of games at the highest difficulty, matching an independent, more heavily engineered agent. small learning steps keep it improving over billions of decisions without loss of plasticity. one update, traced to a single card, was repaired within hours without loss of earlier skill; another, spread over 40 cards, only slowly. both agents share one limit: abandoned options are rarely found again, and strategies that need several cards together are rarely found at all. institute of automation, chinese academy of sciences; university of chinese academy of sciences; shandong university ding wang, xingyu guo, junru jin, jianbo qiao, shu wu, qiang liu cs.lg, cs.ai"
+    },
+    {
+      "arxiv_id": "2611.37632",
+      "title": "LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening",
+      "authors": "Halid A. Kadi, John Oyekan, Kasim Terzic",
+      "affiliations": "University of York; University of St Andrews; Loughborough University",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO, cs.AI",
+      "abstract": "Manipulating cloth is a grand challenge in robotics: its many degrees of freedom yield an enormous state-action space that makes learning-based control extremely difficult to train. We present a goal-conditioned recurrent state-space model (GC-RSSM) that learns the latent dynamics of pick-and-place garment manipulation. Unlike the velocity- and position-controlled settings in which latent world models are usually studied, high-level pick-and-place is quasi-static: consecutive observations are not temporally continuous, and each transition is a single large deformation. We first show that a latent world model nonetheless learns useful dynamics in this regime; our method LaGarNet matches the state-of-the-art performance of mesh-based continuous planning methods on the difficult task of garment flattening whilst using five times fewer parameters and inferring over an order of magnitude faster. Also trained on our coverage-alignment reward and on our generalisable data collection procedure, LaGarNet produces a single policy that flattens four garment types in both simulation and the real world",
+      "summary_cn": "面向准静态抓放式衣物铺平的目标条件循环状态空间潜世界模型：与常见的速度或位置控制不同，抓放转移是离散大形变、相邻观测不连续，作者证明潜动力学在此仍可学习。铺平任务上达到网格法连续规划的水平，参数少5倍、推理快一个数量级以上，单一策略可在仿真与真机上铺平四类衣物。",
+      "pdf_filename": "2611.37632.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37632",
+      "search_text": "lagarnet: latent world models for quasi-static pick-and-place garment flattening 世界模型 规划 面向准静态抓放式衣物铺平的目标条件循环状态空间潜世界模型：与常见的速度或位置控制不同，抓放转移是离散大形变、相邻观测不连续，作者证明潜动力学在此仍可学习。铺平任务上达到网格法连续规划的水平，参数少5倍、推理快一个数量级以上，单一策略可在仿真与真机上铺平四类衣物。 manipulating cloth is a grand challenge in robotics: its many degrees of freedom yield an enormous state-action space that makes learning-based control extremely difficult to train. we present a goal-conditioned recurrent state-space model (gc-rssm) that learns the latent dynamics of pick-and-place garment manipulation. unlike the velocity- and position-controlled settings in which latent world models are usually studied, high-level pick-and-place is quasi-static: consecutive observations are not temporally continuous, and each transition is a single large deformation. we first show that a latent world model nonetheless learns useful dynamics in this regime; our method lagarnet matches the state-of-the-art performance of mesh-based continuous planning methods on the difficult task of garment flattening whilst using five times fewer parameters and inferring over an order of magnitude faster. also trained on our coverage-alignment reward and on our generalisable data collection procedure, lagarnet produces a single policy that flattens four garment types in both simulation and the real world university of york; university of st andrews; loughborough university halid a. kadi, john oyekan, kasim terzic cs.ro, cs.ai"
+    },
+    {
+      "arxiv_id": "2611.37579",
+      "title": "Predicting Sight and Sound for Audio-Visual Perception, World Modeling and Intuitive Physics",
+      "authors": "Angel Villar-Corrales, Phillip Rust, Or Tal, Revant Teotia, Dongyan Lin, Jiaang Li, Mahi Luthra, Yosuke Higuchi, Jiayi Shen, Tom Fizycki, Charles-Éric Saint-James, Surya Parimi, Balázs Kégl, Emmanuel Dupoux, Juan Pino",
+      "affiliations": "Meta Superintelligence Labs; Hebrew University of Jerusalem; New York University; University of Copenhagen; Université Paris Dauphine-PSL; Doctolib; École des hautes études en sciences sociales",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV, cs.RO, cs.SD",
+      "abstract": "Sight and sound provide complementary supervision on a shared time axis. Yet, audio-visual (AV) self-supervised methods commonly encode the two streams separately and align them only per clip, and few benchmarks require integrating them; we address both gaps. We introduce JEP-AV, a joint-embedding predictive architecture whose single transformer encodes video, audio, or both over a shared time axis. It predicts a teacher's assignments to learned prototypes (ProtoLoss) within and across modalities, using token-level and 500 ms chunk-level targets. Building on JEP-AV, we explore world modeling over its representation space: AVJ-WM, an autoregressive world model with modules designed for its features, predicts future AV states and plans through lightweight action adapters, and we compare it with diffusion world models (CDiT) trained on the same features. To evaluate cross-modal integration, we introduce two benchmarks: IntPhys-X, whose intuitive physics tasks can only be solved by combining sight and sound, from matching the two streams to reasoning over sound-action associations in context, and AVNav-Bench, in which the world model itself plans toward image or sound goals. JEP-AV sets the state of the art among frozen self-supervised encoders on audio and AV classification and on sound-prompted segmentation. On AVNav-Bench, AVJ-WM reaches the highest success on distant and sound goals, scoring 39.6% and 19.1% vs. at most 26.9% and 5.1% for diffusion world models. On IntPhys-X, JEP-AV averages 65.5% on the no-context scenarios, ahead of all representation models and on par with Gemini-4 Argon (65.3%). Humans reach 84-99%, whereas the best model in each scenario trails them by over 20 points on average. Cross-modal physical understanding remains an open challenge.",
+      "summary_cn": "提出JEP-AV：单个Transformer在共享时间轴上编码视频、音频或两者，预测教师对学习原型的分配（token级与500ms块级），并对未来视听状态做自回归世界建模与规划，与扩散世界模型对比。同时给出只有结合视听才能完成的IntPhys-X直觉物理基准和以图像或声音为目标的AVNav-Bench。",
+      "pdf_filename": "2611.37579.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37579",
+      "search_text": "predicting sight and sound for audio-visual perception, world modeling and intuitive physics 世界模型 规划 提出jep-av：单个transformer在共享时间轴上编码视频、音频或两者，预测教师对学习原型的分配（token级与500ms块级），并对未来视听状态做自回归世界建模与规划，与扩散世界模型对比。同时给出只有结合视听才能完成的intphys-x直觉物理基准和以图像或声音为目标的avnav-bench。 sight and sound provide complementary supervision on a shared time axis. yet, audio-visual (av) self-supervised methods commonly encode the two streams separately and align them only per clip, and few benchmarks require integrating them; we address both gaps. we introduce jep-av, a joint-embedding predictive architecture whose single transformer encodes video, audio, or both over a shared time axis. it predicts a teacher's assignments to learned prototypes (protoloss) within and across modalities, using token-level and 500 ms chunk-level targets. building on jep-av, we explore world modeling over its representation space: avj-wm, an autoregressive world model with modules designed for its features, predicts future av states and plans through lightweight action adapters, and we compare it with diffusion world models (cdit) trained on the same features. to evaluate cross-modal integration, we introduce two benchmarks: intphys-x, whose intuitive physics tasks can only be solved by combining sight and sound, from matching the two streams to reasoning over sound-action associations in context, and avnav-bench, in which the world model itself plans toward image or sound goals. jep-av sets the state of the art among frozen self-supervised encoders on audio and av classification and on sound-prompted segmentation. on avnav-bench, avj-wm reaches the highest success on distant and sound goals, scoring 39.6% and 19.1% vs. at most 26.9% and 5.1% for diffusion world models. on intphys-x, jep-av averages 65.5% on the no-context scenarios, ahead of all representation models and on par with gemini-4 argon (65.3%). humans reach 84-99%, whereas the best model in each scenario trails them by over 20 points on average. cross-modal physical understanding remains an open challenge. meta superintelligence labs; hebrew university of jerusalem; new york university; university of copenhagen; université paris dauphine-psl; doctolib; école des hautes études en sciences sociales angel villar-corrales, phillip rust, or tal, revant teotia, dongyan lin, jiaang li, mahi luthra, yosuke higuchi, jiayi shen, tom fizycki, charles-éric saint-james, surya parimi, balázs kégl, emmanuel dupoux, juan pino cs.cv, cs.ro, cs.sd"
+    },
+    {
+      "arxiv_id": "2611.37566",
+      "title": "The people behind feedback and machines: An impact-weighted review of the top~100 scholars in control systems and in robotics, 1926-2026",
+      "authors": "Ali Nasir",
+      "affiliations": "King Fahd University of Petroleum and Minerals",
+      "published_date": "2026-11-27",
+      "categories": "eess.SY",
+      "abstract": "Reviews in control and robotics usually organise a field by its ideas. This review organises the two fields by the people who produced those ideas and uses that lens to synthesise how the ideas evolved, how they crossed between the two communities, and where research is heading. Candidates were identified from six award rosters and from histories, handbooks, roadmaps and obituaries; screened by documented rules (a faculty appointment, a principal contribution made between 1926 and 2026, and field scope). Every exclusion was logged; and scored on six anchored criteria: impact on humanity (35\\%), field creation (20\\%), era-normalised scholarly influence (15\\%), and technology transfer, education and peer recognition (10\\% each). A source-backed scoring record accompanies all \\Npooltotal{} scored candidates. The resulting lists name the top 100 scholars in control systems and in robotics; a three-way tie at the robotics cut-off gives \\NRtop{} robotics entries, and with \\Ncross{} bridge scholars, the lists contain \\Nentries{} entries representing \\Nunique{} individuals. The rankings are stable under alternative weightings (Spearman $ρ$ between \\rhoMin{} and \\rhoMax{}), and inclusion frequencies under perturbed weights and scores identify which places near the cut-off are fragile. Agreement with award rosters is reported as a consistency check, not as validation. The synthesis traces the main eras of both fields, documents sixteen illustrative concept-migration pathways, and sets out a research agenda classified as most impactful, low-hanging fruit, natural progressions and wild cards. The scores are structured judgements; evidence, data and code are released for re-weighting and independent reassessment.",
+      "summary_cn": "以\"人\"为线索综述控制与机器人1926–2026年的发展：从六份获奖名册与史书路线图筛出357位候选人，按对人类影响35%、开辟领域20%、时代归一化学术影响15%、技术转移教育与认可各10%打分，给出两领域各前100名、交叉学者及不同权重下排名的稳健性与临界位次脆弱性。",
+      "pdf_filename": "2611.37566.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37566",
+      "search_text": "the people behind feedback and machines: an impact-weighted review of the top~100 scholars in control systems and in robotics, 1926-2026  以\"人\"为线索综述控制与机器人1926–2026年的发展：从六份获奖名册与史书路线图筛出357位候选人，按对人类影响35%、开辟领域20%、时代归一化学术影响15%、技术转移教育与认可各10%打分，给出两领域各前100名、交叉学者及不同权重下排名的稳健性与临界位次脆弱性。 reviews in control and robotics usually organise a field by its ideas. this review organises the two fields by the people who produced those ideas and uses that lens to synthesise how the ideas evolved, how they crossed between the two communities, and where research is heading. candidates were identified from six award rosters and from histories, handbooks, roadmaps and obituaries; screened by documented rules (a faculty appointment, a principal contribution made between 1926 and 2026, and field scope). every exclusion was logged; and scored on six anchored criteria: impact on humanity (35\\%), field creation (20\\%), era-normalised scholarly influence (15\\%), and technology transfer, education and peer recognition (10\\% each). a source-backed scoring record accompanies all \\npooltotal{} scored candidates. the resulting lists name the top 100 scholars in control systems and in robotics; a three-way tie at the robotics cut-off gives \\nrtop{} robotics entries, and with \\ncross{} bridge scholars, the lists contain \\nentries{} entries representing \\nunique{} individuals. the rankings are stable under alternative weightings (spearman $ρ$ between \\rhomin{} and \\rhomax{}), and inclusion frequencies under perturbed weights and scores identify which places near the cut-off are fragile. agreement with award rosters is reported as a consistency check, not as validation. the synthesis traces the main eras of both fields, documents sixteen illustrative concept-migration pathways, and sets out a research agenda classified as most impactful, low-hanging fruit, natural progressions and wild cards. the scores are structured judgements; evidence, data and code are released for re-weighting and independent reassessment. king fahd university of petroleum and minerals ali nasir eess.sy"
+    },
+    {
+      "arxiv_id": "2611.37560",
+      "title": "MGOE: Mask-Guided Object Exclusion for Feed-Forward 3D Reconstruction",
+      "authors": "Yuhang Zhang, Sören Schwertfeger",
+      "affiliations": "ShanghaiTech University",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "We introduce MGOE, a mask-guided framework that enables feed-forward 3D reconstruction to exclude user-specified objects and recover background geometry supported by other input views. Dynamic objects can disrupt reconstruction, while even static objects may be unwanted in scene representations used by downstream applications. Deleting unwanted points after reconstruction does not itself recover the occluded background or correct camera pose errors caused by object motion. We train the model through geometry-guided synthetic occlusion, masking surfaces observed in other views while retaining their original geometric supervision. We study feature-wise linear modulation (FiLM) and attention bias as alternative mask-conditioning mechanisms, yielding MGOE(FiLM) and MGOE(AttnBias), respectively. The FiLM variant yields stronger object exclusion on real dynamic scenes, reducing median background depth AbsRel from 0.2457 to 0.0257 and median foreground leakage from 84.01\\% to 2.74\\% on Bonn relative to a controlled fine-tuning baseline. Evaluations on four clean-scene benchmarks further demonstrate that this configuration preserves general-purpose geometric reconstruction performance while improving selected metrics over a controlled fine-tuning baseline. Code is available at https://github.com/witsir/MGOE.",
+      "summary_cn": "让前馈3D重建按用户掩码排除指定物体并恢复被遮挡的背景几何：训练时用几何引导的合成遮挡遮掉其他视角可见表面但保留原几何监督，并比较FiLM与注意力偏置两种掩码注入。FiLM版在Bonn动态场景把背景深度AbsRel由0.2457降到0.0257、前景泄漏由84.01%降到2.74%，通用重建性能不降。",
+      "pdf_filename": "2611.37560.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "动态场景重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37560",
+      "search_text": "mgoe: mask-guided object exclusion for feed-forward 3d reconstruction 前馈3d重建 动态场景重建 让前馈3d重建按用户掩码排除指定物体并恢复被遮挡的背景几何：训练时用几何引导的合成遮挡遮掉其他视角可见表面但保留原几何监督，并比较film与注意力偏置两种掩码注入。film版在bonn动态场景把背景深度absrel由0.2457降到0.0257、前景泄漏由84.01%降到2.74%，通用重建性能不降。 we introduce mgoe, a mask-guided framework that enables feed-forward 3d reconstruction to exclude user-specified objects and recover background geometry supported by other input views. dynamic objects can disrupt reconstruction, while even static objects may be unwanted in scene representations used by downstream applications. deleting unwanted points after reconstruction does not itself recover the occluded background or correct camera pose errors caused by object motion. we train the model through geometry-guided synthetic occlusion, masking surfaces observed in other views while retaining their original geometric supervision. we study feature-wise linear modulation (film) and attention bias as alternative mask-conditioning mechanisms, yielding mgoe(film) and mgoe(attnbias), respectively. the film variant yields stronger object exclusion on real dynamic scenes, reducing median background depth absrel from 0.2457 to 0.0257 and median foreground leakage from 84.01\\% to 2.74\\% on bonn relative to a controlled fine-tuning baseline. evaluations on four clean-scene benchmarks further demonstrate that this configuration preserves general-purpose geometric reconstruction performance while improving selected metrics over a controlled fine-tuning baseline. code is available at https://github.com/witsir/mgoe. shanghaitech university yuhang zhang, sören schwertfeger cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37515",
+      "title": "GALA-3D: Self-Supervised Global and Local Anatomical Pretraining for Label-Efficient 3D Medical Image Segmentation",
+      "authors": "Aloys Portafaix, Laurent Létourneau-Guillon, Samuel Kadoury",
+      "affiliations": "Polytechnique Montréal; Centre hospitalier de l'Université de Montréal; Université de Montréal",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV, cs.LG",
+      "abstract": "Annotating three-dimensional medical images for segmentation is labour-intensive, and self-supervised pretraining on unlabelled images can reduce this burden. However, existing objectives either reconstruct voxel intensities, favouring local appearance over anatomical semantics, or rely on momentum teachers and other anti-collapse mechanisms that add training complexity. We propose GALA-3D, a teacher-free framework that extends the joint-embedding objective of LeJEPA to 3D images with two components. First, anatomy-aware multi-view sampling draws global and local views from a shared foreground-anchored region, so that positive views depict related anatomy. Second, a dense branch predicts the latent representations of masked patches from their visible context. Because teacher-free dense prediction is prone to collapse, we stabilize it with a patch-level isotropic Gaussian regularizer. The dense branch adds only 5% to the computational cost. Pretrained on a single GPU with 25,414 abdominal CT images disjoint from all evaluation datasets, GALA-3D obtains the highest mean Dice among state-of-the-art methods on seven public CT segmentation datasets at every label budget, and GALA-B exceeds the strongest external model by 2.2 to 3.1 Dice points from one labelled case to 10% of the labels. A masked autoencoder pretrained on the same images with the same encoders trails GALA-3D by 2.3 to 5.8 points at these budgets, which attributes the gain over masked reconstruction to the pretraining framework rather than to the data. Pretrained on a head CT cohort, GALA-3D also becomes the best method on an intracerebral haemorrhage dataset with limited labels. Code and weights will be released at https://github.com/aloyspx/GALA-3D.",
+      "summary_cn": "无教师的3D医学图像自监督预训练：把LeJEPA联合嵌入目标扩展到三维，以前景锚定的解剖感知多视角采样构造正样本，用稠密分支从可见patch预测被遮挡patch的潜表示，并以patch级各向同性高斯正则防坍缩，仅增5%算力。单卡25414例腹部CT预训练，七个公开CT分割集各标注预算下Dice最高。",
+      "pdf_filename": "2611.37515.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37515",
+      "search_text": "gala-3d: self-supervised global and local anatomical pretraining for label-efficient 3d medical image segmentation  无教师的3d医学图像自监督预训练：把lejepa联合嵌入目标扩展到三维，以前景锚定的解剖感知多视角采样构造正样本，用稠密分支从可见patch预测被遮挡patch的潜表示，并以patch级各向同性高斯正则防坍缩，仅增5%算力。单卡25414例腹部ct预训练，七个公开ct分割集各标注预算下dice最高。 annotating three-dimensional medical images for segmentation is labour-intensive, and self-supervised pretraining on unlabelled images can reduce this burden. however, existing objectives either reconstruct voxel intensities, favouring local appearance over anatomical semantics, or rely on momentum teachers and other anti-collapse mechanisms that add training complexity. we propose gala-3d, a teacher-free framework that extends the joint-embedding objective of lejepa to 3d images with two components. first, anatomy-aware multi-view sampling draws global and local views from a shared foreground-anchored region, so that positive views depict related anatomy. second, a dense branch predicts the latent representations of masked patches from their visible context. because teacher-free dense prediction is prone to collapse, we stabilize it with a patch-level isotropic gaussian regularizer. the dense branch adds only 5% to the computational cost. pretrained on a single gpu with 25,414 abdominal ct images disjoint from all evaluation datasets, gala-3d obtains the highest mean dice among state-of-the-art methods on seven public ct segmentation datasets at every label budget, and gala-b exceeds the strongest external model by 2.2 to 3.1 dice points from one labelled case to 10% of the labels. a masked autoencoder pretrained on the same images with the same encoders trails gala-3d by 2.3 to 5.8 points at these budgets, which attributes the gain over masked reconstruction to the pretraining framework rather than to the data. pretrained on a head ct cohort, gala-3d also becomes the best method on an intracerebral haemorrhage dataset with limited labels. code and weights will be released at https://github.com/aloyspx/gala-3d. polytechnique montréal; centre hospitalier de l'université de montréal; université de montréal aloys portafaix, laurent létourneau-guillon, samuel kadoury cs.cv, cs.lg"
+    },
+    {
+      "arxiv_id": "2611.37370",
+      "title": "portc: Parallel Out-of-Core Randomized Tensor-Network Compression",
+      "authors": "Ramón L. Panadés-Barrueta, Davide Materia, Matteo A. C. Rossi, Roberto Di Remigio Eikås",
+      "affiliations": "Algorithmiq S.r.l.",
+      "published_date": "2026-11-27",
+      "categories": "quant-ph, math.NA, physics.comp-ph",
+      "abstract": "We present portc, an open-source multi-GPU and out-of-core implementation of successive randomized compression (SRC) that extends randomized tensor-train rounding to stacks of several tensor trains without forming their full product. Partitioning the structured random projections distributes contractions and orthogonalization across GPUs while staging intermediates across device memory, host memory and disk, supported by an analytical cost model and an exact compression-error identity. On a 50-site stack compressed from bond dimension 256000 to 2000, portc achieves speed-ups over a single device of 3.8x on four NVLink-connected GH200s and 5.8x on eight PCIe-connected RTX PRO 6000 cards. A Heisenberg-picture simulation of a 127-qubit kicked Ising circuit reaches operator bond dimension 8192, to our knowledge the largest reported for a matrix-product simulation of this circuit, illustrating both norm-loss diagnostics and the limits of a one-dimensional ansatz. Overall, the structure of SRC enables large tensor-train contractions to be distributed across devices and memory hierarchies with quantitatively predictable performance, while the experiments clarify when stacked compression improves the accuracy-cost trade-off over pairwise compression.",
+      "summary_cn": "开源多GPU、外存式张量网络随机压缩实现：把结构化随机投影分块以分散收缩与正交化，并在显存、主存与磁盘间流水调度中间量，配解析代价模型与精确压缩误差恒等式，支持张量链堆叠而不构造全积。50格点、bond维由256000压到2000时四卡GH200加速3.8倍、八卡PCIe加速5.8倍。",
+      "pdf_filename": "2611.37370.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "场景压缩"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37370",
+      "search_text": "portc: parallel out-of-core randomized tensor-network compression 场景压缩 开源多gpu、外存式张量网络随机压缩实现：把结构化随机投影分块以分散收缩与正交化，并在显存、主存与磁盘间流水调度中间量，配解析代价模型与精确压缩误差恒等式，支持张量链堆叠而不构造全积。50格点、bond维由256000压到2000时四卡gh200加速3.8倍、八卡pcie加速5.8倍。 we present portc, an open-source multi-gpu and out-of-core implementation of successive randomized compression (src) that extends randomized tensor-train rounding to stacks of several tensor trains without forming their full product. partitioning the structured random projections distributes contractions and orthogonalization across gpus while staging intermediates across device memory, host memory and disk, supported by an analytical cost model and an exact compression-error identity. on a 50-site stack compressed from bond dimension 256000 to 2000, portc achieves speed-ups over a single device of 3.8x on four nvlink-connected gh200s and 5.8x on eight pcie-connected rtx pro 6000 cards. a heisenberg-picture simulation of a 127-qubit kicked ising circuit reaches operator bond dimension 8192, to our knowledge the largest reported for a matrix-product simulation of this circuit, illustrating both norm-loss diagnostics and the limits of a one-dimensional ansatz. overall, the structure of src enables large tensor-train contractions to be distributed across devices and memory hierarchies with quantitatively predictable performance, while the experiments clarify when stacked compression improves the accuracy-cost trade-off over pairwise compression. algorithmiq s.r.l. ramón l. panadés-barrueta, davide materia, matteo a. c. rossi, roberto di remigio eikås quant-ph, math.na, physics.comp-ph"
+    },
+    {
+      "arxiv_id": "2611.37342",
+      "title": "From Domain Knowledge to Composable Reactive Code: LLM-Assisted Development with Scenario-Based Programming",
+      "authors": "Adiel Ashrov, Tom Yaacov, Guy Katz",
+      "affiliations": "The Hebrew University of Jerusalem; King's College London",
+      "published_date": "2026-11-27",
+      "categories": "cs.SE, cs.AI",
+      "abstract": "Reactive systems must continuously respond to events and coordinate interacting behaviors, making code generation challenging: reliability depends not only on individual components but on how they compose at runtime. We investigate Scenario-Based Programming (SBP) in two complementary roles: as a structured medium for communicating domain knowledge to a Large Language Model (LLM), and as the target paradigm for generated extensions. We implement the Taki card game in SBP and ask an LLM to generate Python players using progressively richer SBP-cast domain knowledge. Separately, we ask the LLM to generate strategy scenarios that compose directly with the existing implementation. In controlled simulations, all generated strategies that we evaluated complete their runs without observed runtime errors, deadlocks, or draws. The generated SBP strategy also composes with an additional hand-authored scenario without observed execution failures. Richer SBP-cast domain knowledge is associated with stronger generated Python strategies: their win rate against a fixed random SBP baseline increases from 59.4% to 62.5%. The directly generated SBP strategy wins 64.9% against the same baseline and 51.2%--52.3% head-to-head against the generated Python strategies. These results suggest that SBP can serve both as a medium for communicating domain knowledge and as a composable target for reactive-system extensions.",
+      "summary_cn": "研究把场景式编程（SBP）同时当作向LLM传递领域知识与生成的媒介：用SBP实现Taki纸牌游戏，让LLM在逐步丰富的SBP知识下生成Python玩家，或直接生成可与现有实现组合的策略场景。生成的策略无运行时错误与死锁，知识越丰富胜率由59.4%升至62.5%。",
+      "pdf_filename": "2611.37342.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37342",
+      "search_text": "from domain knowledge to composable reactive code: llm-assisted development with scenario-based programming 大语言模型 研究把场景式编程（sbp）同时当作向llm传递领域知识与生成的媒介：用sbp实现taki纸牌游戏，让llm在逐步丰富的sbp知识下生成python玩家，或直接生成可与现有实现组合的策略场景。生成的策略无运行时错误与死锁，知识越丰富胜率由59.4%升至62.5%。 reactive systems must continuously respond to events and coordinate interacting behaviors, making code generation challenging: reliability depends not only on individual components but on how they compose at runtime. we investigate scenario-based programming (sbp) in two complementary roles: as a structured medium for communicating domain knowledge to a large language model (llm), and as the target paradigm for generated extensions. we implement the taki card game in sbp and ask an llm to generate python players using progressively richer sbp-cast domain knowledge. separately, we ask the llm to generate strategy scenarios that compose directly with the existing implementation. in controlled simulations, all generated strategies that we evaluated complete their runs without observed runtime errors, deadlocks, or draws. the generated sbp strategy also composes with an additional hand-authored scenario without observed execution failures. richer sbp-cast domain knowledge is associated with stronger generated python strategies: their win rate against a fixed random sbp baseline increases from 59.4% to 62.5%. the directly generated sbp strategy wins 64.9% against the same baseline and 51.2%--52.3% head-to-head against the generated python strategies. these results suggest that sbp can serve both as a medium for communicating domain knowledge and as a composable target for reactive-system extensions. the hebrew university of jerusalem; king's college london adiel ashrov, tom yaacov, guy katz cs.se, cs.ai"
+    },
+    {
+      "arxiv_id": "2611.37331",
+      "title": "MoVelo: World-Grounded Human Motion Recovery with Feedback from Conditional Velocity Field",
+      "authors": "Da Li, Xunshu Yang, Jiping Jin, Ming Li, Ce Zheng",
+      "affiliations": "Shenzhen University; Huazhong University of Science and Technology; University of Auckland; The Chinese University of Hong Kong, Shenzhen",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Online human motion reconstruction aims to recover 3D body motion in a common world coordinate system from amonocular video stream, using only current and past frames.Occlusions and ambiguity between body and camera motionmake temporal coherence particularly challenging, as in-consistent frame-to-frame estimates can produce jitter andunreliable global trajectories. We introduce MoVelo, whichuses explicit motion feedback to refine latent human repre-sentations for current-frame mesh prediction. To encouragetemporal consistency while allowing corrections from newobservations, MoVelo explicitly links successive body statesthrough a conditional velocity field. Conditioned on tempo-ral tokens and previously reconstructed body states, this fieldrelates joint positions, velocities, and accelerations in a fixedworld reference through integration and differentiation. In-spired by physics-informed neural networks, we jointly super-vise these quantities and feed field-derived motion featuresback into the human representations before mesh regression.Experiments on EMDB-2 and RICH demonstrate improve-ments in global motion accuracy and temporal consistency. Compared with Human3R, MoVelo reduces W-MPJPE from267.9 to 257.9 mm on EMDB-2 and from 184.9 to 170.7 mmon RICH. It also reduces world-coordinate jitter by 9.9% and14.5%, respectively, with lower foot sliding on both datasets.These results highlight the value of explicit motion feedbackfor temporally coherent online human motion reconstructionin world coordinates. Our implementation is available onthe project page: https:// dali936.github.io/ Movelo-page/.",
+      "summary_cn": "单目在线人体重建中引入显式运动反馈：用条件速度场在固定世界系下以积分微分联系相邻身体状态，联合监督关节位置、速度与加速度（借鉴PINN），再把场导出的运动特征回灌人体隐表示后回归网格，兼顾时序一致与新观测修正。EMDB-2的W-MPJPE由267.9降至257.9mm。",
+      "pdf_filename": "2611.37331.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37331",
+      "search_text": "movelo: world-grounded human motion recovery with feedback from conditional velocity field  单目在线人体重建中引入显式运动反馈：用条件速度场在固定世界系下以积分微分联系相邻身体状态，联合监督关节位置、速度与加速度（借鉴pinn），再把场导出的运动特征回灌人体隐表示后回归网格，兼顾时序一致与新观测修正。emdb-2的w-mpjpe由267.9降至257.9mm。 online human motion reconstruction aims to recover 3d body motion in a common world coordinate system from amonocular video stream, using only current and past frames.occlusions and ambiguity between body and camera motionmake temporal coherence particularly challenging, as in-consistent frame-to-frame estimates can produce jitter andunreliable global trajectories. we introduce movelo, whichuses explicit motion feedback to refine latent human repre-sentations for current-frame mesh prediction. to encouragetemporal consistency while allowing corrections from newobservations, movelo explicitly links successive body statesthrough a conditional velocity field. conditioned on tempo-ral tokens and previously reconstructed body states, this fieldrelates joint positions, velocities, and accelerations in a fixedworld reference through integration and differentiation. in-spired by physics-informed neural networks, we jointly super-vise these quantities and feed field-derived motion featuresback into the human representations before mesh regression.experiments on emdb-2 and rich demonstrate improve-ments in global motion accuracy and temporal consistency. compared with human3r, movelo reduces w-mpjpe from267.9 to 257.9 mm on emdb-2 and from 184.9 to 170.7 mmon rich. it also reduces world-coordinate jitter by 9.9% and14.5%, respectively, with lower foot sliding on both datasets.these results highlight the value of explicit motion feedbackfor temporally coherent online human motion reconstructionin world coordinates. our implementation is available onthe project page: https:// dali936.github.io/ movelo-page/. shenzhen university; huazhong university of science and technology; university of auckland; the chinese university of hong kong, shenzhen da li, xunshu yang, jiping jin, ming li, ce zheng cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37297",
+      "title": "FIDO the Robot Dog: Learning Dynamics Models via In-the-Wild Fetch",
+      "authors": "Michelle Pan, Maximilian Du, Sriram Yenamandra, Ajay Sridhar, Mark Zolotas, Dorsa Sadigh, Jennifer Grannen",
+      "affiliations": "Stanford University; Toyota Research Institute",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO, cs.AI",
+      "abstract": "Learning generalizable dynamics models requires diverse, grounded training data. Existing approaches trained on internet-sourced data are constrained by the availability of high-quality samples, while the diversity of real-world data collection efforts is limited by infrastructure and operator demands. In our work, we propose collecting dynamics data through natural, embodied robot interactions. We present Fetch Interaction for Dynamics Observation (FIDO), a robot quadruped that collects in-the-wild dynamics data by playing fetch. FIDO first observes a ball trajectory thrown by a user. Then, it retrieves the ball and returns it, creating a naturally engaging and repeatable interaction that yields grounded observations of object dynamics, including the arc of throws, the effect of gravity, and the variability of real-world conditions. We collect FIDO data across N=18 users in three in-the-wild environments. A projectile dynamics model trained on this data exhibits strong transfer to unseen domain-adjacent tasks. FIDO outperforms a pretrained VLM baseline by 29.1% on shuttlecock trajectory prediction in badminton and by 26.8% on ball trajectory prediction in baseball, with both results improving monotonically with the diversity of collected fetch data. Our learned dynamics model is also directly useful for robot planning: a robot plans through these learned dynamics to catch a balloon before it hits the ground, where the addition of FIDO data improves catching performance by 20.0%. These results suggest that in-the-wild interaction diversity is a key driver of learning generalizable physical dynamics. Additional visuals can be found at our website https://fido-robot.github.io/site",
+      "summary_cn": "让四足机器人靠“玩抛接球”在真实环境中采集动力学数据：观察用户抛球轨迹后取回，18名用户在三种野外环境贡献了含重力、抛射弧线与环境扰动的接地观测。用这些数据训练的抛射动力学模型可迁移到相邻任务，羽毛球与棒球轨迹预测分别超过预训练VLM基线29.1%与26.8%，且随数据多样性单调提升。",
+      "pdf_filename": "2611.37297.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "轨迹预测",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37297",
+      "search_text": "fido the robot dog: learning dynamics models via in-the-wild fetch 轨迹预测 具身智能 让四足机器人靠“玩抛接球”在真实环境中采集动力学数据：观察用户抛球轨迹后取回，18名用户在三种野外环境贡献了含重力、抛射弧线与环境扰动的接地观测。用这些数据训练的抛射动力学模型可迁移到相邻任务，羽毛球与棒球轨迹预测分别超过预训练vlm基线29.1%与26.8%，且随数据多样性单调提升。 learning generalizable dynamics models requires diverse, grounded training data. existing approaches trained on internet-sourced data are constrained by the availability of high-quality samples, while the diversity of real-world data collection efforts is limited by infrastructure and operator demands. in our work, we propose collecting dynamics data through natural, embodied robot interactions. we present fetch interaction for dynamics observation (fido), a robot quadruped that collects in-the-wild dynamics data by playing fetch. fido first observes a ball trajectory thrown by a user. then, it retrieves the ball and returns it, creating a naturally engaging and repeatable interaction that yields grounded observations of object dynamics, including the arc of throws, the effect of gravity, and the variability of real-world conditions. we collect fido data across n=18 users in three in-the-wild environments. a projectile dynamics model trained on this data exhibits strong transfer to unseen domain-adjacent tasks. fido outperforms a pretrained vlm baseline by 29.1% on shuttlecock trajectory prediction in badminton and by 26.8% on ball trajectory prediction in baseball, with both results improving monotonically with the diversity of collected fetch data. our learned dynamics model is also directly useful for robot planning: a robot plans through these learned dynamics to catch a balloon before it hits the ground, where the addition of fido data improves catching performance by 20.0%. these results suggest that in-the-wild interaction diversity is a key driver of learning generalizable physical dynamics. additional visuals can be found at our website https://fido-robot.github.io/site stanford university; toyota research institute michelle pan, maximilian du, sriram yenamandra, ajay sridhar, mark zolotas, dorsa sadigh, jennifer grannen cs.ro, cs.ai"
+    },
+    {
+      "arxiv_id": "2611.37251",
+      "title": "Agent-OBJ: Prompt-Driven 3D Adversaries for Multi-modal Perception",
+      "authors": "Bing Li, Sean Du, Xuhong Ren, Luqi Gong, Wee Peng Tay, Qing Guo",
+      "affiliations": "Nanyang Technological University; NKIARI Shenzhen; Nankai University; Zhejiang Lab",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Modern autonomous driving systems increasingly rely on tightly coupled Camera-LiDAR fusion pipelines to achieve robust scene understanding. While this multi-modal redundancy is designed to counter independent single-sensor failures, it implicitly assumes that physical objects cannot simultaneously deceive both modalities. In this paper, we expose the vulnerability of this assumption by proposing Agent-OBJ, a generative framework that synthesizes physically plausible 3D adversaries via a prompt-driven agent. Unlike prior works that mainly focus on sensor-specific perturbations, our pipeline instantiates a physically plausible 3D adversary by generating a canonical pedestrian geometry from a base prompt and then modulating its shape via an additional semantic prompt, while controlling appearance with a pretrained multi-view personalization model conditioned on multi-view images and a style prompt to produce view-consistent appearance. To simultaneously compromise both 2D monocular and 3D fusion detectors, the agent dynamically optimizes the generated adversary using confidence-score feedback from both detectors. Meanwhile, to ensure stealthiness, we regularize the generated 3D point cloud by enforcing similarity to a pedestrian feature bank, aligning it with the distribution of natural objects and making it visually and geometrically indistinguishable from benign instances. Furthermore, we incorporate a multi-view consistency constraint during optimization to promote cross-view robustness, ensuring the adversary remains effective under diverse viewpoints in real-world driving scenes. Extensive experiments on nuScenes demonstrate high attack success rates against both monocular and fusion detectors while preserving strong perceptual plausibility.",
+      "summary_cn": "揭示相机-激光雷达融合的冗余假设并不安全：提示驱动智能体先由基础提示生成规范行人几何，再按语义提示调制体型、用多视角个性化模型产生视角一致外观，得到物理可放置的3D对抗体，并用两个检测器的置信度反馈联合优化、以行人特征库正则保持隐蔽，可同时攻破单目2D与3D融合检测器。",
+      "pdf_filename": "2611.37251.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "自动驾驶",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37251",
+      "search_text": "agent-obj: prompt-driven 3d adversaries for multi-modal perception 自动驾驶 点云 揭示相机-激光雷达融合的冗余假设并不安全：提示驱动智能体先由基础提示生成规范行人几何，再按语义提示调制体型、用多视角个性化模型产生视角一致外观，得到物理可放置的3d对抗体，并用两个检测器的置信度反馈联合优化、以行人特征库正则保持隐蔽，可同时攻破单目2d与3d融合检测器。 modern autonomous driving systems increasingly rely on tightly coupled camera-lidar fusion pipelines to achieve robust scene understanding. while this multi-modal redundancy is designed to counter independent single-sensor failures, it implicitly assumes that physical objects cannot simultaneously deceive both modalities. in this paper, we expose the vulnerability of this assumption by proposing agent-obj, a generative framework that synthesizes physically plausible 3d adversaries via a prompt-driven agent. unlike prior works that mainly focus on sensor-specific perturbations, our pipeline instantiates a physically plausible 3d adversary by generating a canonical pedestrian geometry from a base prompt and then modulating its shape via an additional semantic prompt, while controlling appearance with a pretrained multi-view personalization model conditioned on multi-view images and a style prompt to produce view-consistent appearance. to simultaneously compromise both 2d monocular and 3d fusion detectors, the agent dynamically optimizes the generated adversary using confidence-score feedback from both detectors. meanwhile, to ensure stealthiness, we regularize the generated 3d point cloud by enforcing similarity to a pedestrian feature bank, aligning it with the distribution of natural objects and making it visually and geometrically indistinguishable from benign instances. furthermore, we incorporate a multi-view consistency constraint during optimization to promote cross-view robustness, ensuring the adversary remains effective under diverse viewpoints in real-world driving scenes. extensive experiments on nuscenes demonstrate high attack success rates against both monocular and fusion detectors while preserving strong perceptual plausibility. nanyang technological university; nkiari shenzhen; nankai university; zhejiang lab bing li, sean du, xuhong ren, luqi gong, wee peng tay, qing guo cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37118",
+      "title": "HABI-12K: A Synthetic Indoor World Dataset",
+      "authors": "Sibo Wu, Xiaoqian Liang, Zidu Wang, Anpei Chen",
+      "affiliations": "Westlake University",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "We introduce HABI-12K, a large-scale synthetic dataset for scene-level 3D learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories. The collection covers residential, commercial, and public spaces drawn from professionally authored interiors. To consolidate these environments, we convert scenes from heterogeneous sources, including 3ds Max and Unity, into a common Blender format, enabling consistent scene processing, rendering, and geometric annotation. An agent-in-the-loop pipeline supports scene-specific repairs, camera trajectory planning, and deterministic quality checks. Along continuous camera trajectories, we render 2.16 million path-traced panoramas paired with metric ray depth, world-space shading normals, and exact camera poses. Full-sphere observations allow perspective views with different orientations and fields of view to be sampled at the same camera positions without additional rendering, supporting flexible input configurations across tasks. We further introduce HABI-BENCH, which evaluates geometry models and view synthesis models on 117 test scenes, measuring camera estimation, depth prediction, and novel view synthesis across scene groups and input-view budgets. The dataset is available in https://huggingface.co/datasets/Inception3D/HABI-12K.",
+      "summary_cn": "发布12,081个室内场景的合成数据集（15大类75小类），把3ds Max与Unity等场景统一到Blender并配agent-in-the-loop修复与轨迹规划；沿连续轨迹渲染216万张路径追踪全景，附公制射线深度、世界系法向与精确位姿，并以HABI-BENCH评测相机估计、深度与新视角合成。",
+      "pdf_filename": "2611.37118.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37118",
+      "search_text": "habi-12k: a synthetic indoor world dataset 规划 发布12,081个室内场景的合成数据集（15大类75小类），把3ds max与unity等场景统一到blender并配agent-in-the-loop修复与轨迹规划；沿连续轨迹渲染216万张路径追踪全景，附公制射线深度、世界系法向与精确位姿，并以habi-bench评测相机估计、深度与新视角合成。 we introduce habi-12k, a large-scale synthetic dataset for scene-level 3d learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories. the collection covers residential, commercial, and public spaces drawn from professionally authored interiors. to consolidate these environments, we convert scenes from heterogeneous sources, including 3ds max and unity, into a common blender format, enabling consistent scene processing, rendering, and geometric annotation. an agent-in-the-loop pipeline supports scene-specific repairs, camera trajectory planning, and deterministic quality checks. along continuous camera trajectories, we render 2.16 million path-traced panoramas paired with metric ray depth, world-space shading normals, and exact camera poses. full-sphere observations allow perspective views with different orientations and fields of view to be sampled at the same camera positions without additional rendering, supporting flexible input configurations across tasks. we further introduce habi-bench, which evaluates geometry models and view synthesis models on 117 test scenes, measuring camera estimation, depth prediction, and novel view synthesis across scene groups and input-view budgets. the dataset is available in https://huggingface.co/datasets/inception3d/habi-12k. westlake university sibo wu, xiaoqian liang, zidu wang, anpei chen cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37112",
+      "title": "Design and Fabrication of a Conceptual Model for a Portable Ring Shaped Medical Imaging Apparatus",
+      "authors": "Mahdi Nozari, MohammadSajad Sokot, Arshia Sheikh Hasani, Borhan Beigzadeh",
+      "affiliations": "Iran University of Science and Technology",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO, eess.IV",
+      "abstract": "Medical imaging plays a crucial role in various healthcare procedures, with the demand for efficient and precise imaging methods steadily increasing. One such critical application is spinal surgery, where the sensitivity of the operation necessitates imaging solutions that minimize patient movement while ensuring accuracy and convenience. Due to this, portable imaging devices are getting more and more relevant. Although several portable imaging devices exist for capturing images from different angles, a majority of them still rely on manual operation and lack the capability to rotate a full 360 degrees. In this research, a conceptual model of an apparatus was designed and fabricated that can easily take images from all 360 degrees with its motorized axes and can be controlled remotely, so it will alleviate the harmful effects of X-rays for the surgeon and the medical staff. The acquired 360-degree images are subsequently transformed into 3D models using advanced 3D image reconstruction techniques. 72 images were taken with the apparatus and reconstructed into a 3D model using the SURF method and with an error of around 7%. This platform can be used in further research such as online surgery verification, robotic surgery integration and also motion artifact compensation using its motorized axes.",
+      "summary_cn": "设计并制作可便携环形医学影像装置的概念样机：电机驱动多轴实现360度环绕拍摄并可远程控制，避免术者与医护暴露于X射线，适配脊柱手术等对患者移动敏感的场景。取72张图像用SURF方法重建三维模型，误差约7%，可拓展到术中在线验证、机器人手术集成与运动伪影补偿。",
+      "pdf_filename": "2611.37112.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.37112",
+      "search_text": "design and fabrication of a conceptual model for a portable ring shaped medical imaging apparatus  设计并制作可便携环形医学影像装置的概念样机：电机驱动多轴实现360度环绕拍摄并可远程控制，避免术者与医护暴露于x射线，适配脊柱手术等对患者移动敏感的场景。取72张图像用surf方法重建三维模型，误差约7%，可拓展到术中在线验证、机器人手术集成与运动伪影补偿。 medical imaging plays a crucial role in various healthcare procedures, with the demand for efficient and precise imaging methods steadily increasing. one such critical application is spinal surgery, where the sensitivity of the operation necessitates imaging solutions that minimize patient movement while ensuring accuracy and convenience. due to this, portable imaging devices are getting more and more relevant. although several portable imaging devices exist for capturing images from different angles, a majority of them still rely on manual operation and lack the capability to rotate a full 360 degrees. in this research, a conceptual model of an apparatus was designed and fabricated that can easily take images from all 360 degrees with its motorized axes and can be controlled remotely, so it will alleviate the harmful effects of x-rays for the surgeon and the medical staff. the acquired 360-degree images are subsequently transformed into 3d models using advanced 3d image reconstruction techniques. 72 images were taken with the apparatus and reconstructed into a 3d model using the surf method and with an error of around 7%. this platform can be used in further research such as online surgery verification, robotic surgery integration and also motion artifact compensation using its motorized axes. iran university of science and technology mahdi nozari, mohammadsajad sokot, arshia sheikh hasani, borhan beigzadeh cs.ro, eess.iv"
+    },
+    {
+      "arxiv_id": "2611.37103",
+      "title": "Events as Roots: Error-Controlled Continuous-Time Event Simulation in Gaussian Driving Scenes",
+      "authors": "Siying Li, Yuhang Chen, An Xie, Yujia Zhao, Yuanbiao Cao, Ying Ni, Jie Sun, Jian Sun, Haotian Shi",
+      "affiliations": "Tongji University",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Compared with frame cameras, event cameras offer higher temporal resolution and a wider dynamic range for autonomous driving, yet acquiring and annotating real event data remains costly. Existing simulators typically estimate event times from discrete brightness samples, tying timing accuracy to sampling density while incurring substantial rendering costs and errors at occlusion boundaries. We present EvRoot, a continuous-time event simulator for driving scenes represented by 3D Gaussians that formulates event generation as root finding for the brightness-threshold equation under explicit error control. An analytic tangent renderer computes log brightness and its temporal derivative in a single pass. An embedded Hermite controller adaptively refines time intervals until coarse and refined interpolants agree on the number, polarity, and timing of threshold crossings within a prescribed time tolerance. Visibility-aware bracketing localizes events at occlusion boundaries, while sparse tile scheduling restricts rendering to regions requiring refinement. On synthetic driving benchmarks, EvRoot achieves timing accuracy comparable to 64 kHz frame-driven simulation using approximately 1/100 of the rendering cost and running 5x faster. Evaluations on real recordings demonstrate improved event fidelity, while optical-flow networks trained on our simulated events perform comparably to those trained on real events. Code is available at https://github.com/siyingli99/EvRoot.",
+      "summary_cn": "把事件生成写成亮度阈值方程的求根问题并显式控制误差：解析切空间渲染器一次遍历算出对数亮度及其时间导数，Hermite控制器自适应细分区间直到粗细插值在事件数、极性与时刻上一致，可见性夹逼定位遮挡边界事件。达64kHz帧驱动仿真的精度，渲染代价约1/100、快5倍。",
+      "pdf_filename": "2611.37103.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "自动驾驶",
+        "事件相机",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37103",
+      "search_text": "events as roots: error-controlled continuous-time event simulation in gaussian driving scenes 3dgs 自动驾驶 事件相机 仿真器 把事件生成写成亮度阈值方程的求根问题并显式控制误差：解析切空间渲染器一次遍历算出对数亮度及其时间导数，hermite控制器自适应细分区间直到粗细插值在事件数、极性与时刻上一致，可见性夹逼定位遮挡边界事件。达64khz帧驱动仿真的精度，渲染代价约1/100、快5倍。 compared with frame cameras, event cameras offer higher temporal resolution and a wider dynamic range for autonomous driving, yet acquiring and annotating real event data remains costly. existing simulators typically estimate event times from discrete brightness samples, tying timing accuracy to sampling density while incurring substantial rendering costs and errors at occlusion boundaries. we present evroot, a continuous-time event simulator for driving scenes represented by 3d gaussians that formulates event generation as root finding for the brightness-threshold equation under explicit error control. an analytic tangent renderer computes log brightness and its temporal derivative in a single pass. an embedded hermite controller adaptively refines time intervals until coarse and refined interpolants agree on the number, polarity, and timing of threshold crossings within a prescribed time tolerance. visibility-aware bracketing localizes events at occlusion boundaries, while sparse tile scheduling restricts rendering to regions requiring refinement. on synthetic driving benchmarks, evroot achieves timing accuracy comparable to 64 khz frame-driven simulation using approximately 1/100 of the rendering cost and running 5x faster. evaluations on real recordings demonstrate improved event fidelity, while optical-flow networks trained on our simulated events perform comparably to those trained on real events. code is available at https://github.com/siyingli99/evroot. tongji university siying li, yuhang chen, an xie, yujia zhao, yuanbiao cao, ying ni, jie sun, jian sun, haotian shi cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37087",
+      "title": "UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting",
+      "authors": "Shunyuan Zheng, Boyao Zhou, Chenyang Wang, Kunyi Xie, Jiajun Zhang, Boning Liu, Xin Sun",
+      "affiliations": "Harbin Institute of Technology; Tsinghua University; Pengcheng Laboratory",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Human novel view synthesis places coupled demands on geometric fidelity, cross-view consistency, and rendering efficiency. Feed-forward Gaussian Splatting has shown strong potential for this task by avoiding per-scene optimization, yet existing stereo-based methods rely heavily on accurate camera calibration and often degrade in occluded or weakly textured regions. As a recent breakthrough, 3D foundation models provide strong global geometric priors and support pose-free reconstruction. However, the predicted depths typically lack fine details and cross-view consistency, while the predicted cameras violate strict epipolar alignment. In this paper, we propose UniFoS, a feed-forward framework that unifies 3D foundation priors with stereo geometry for real-time human Gaussian Splatting at 2K resolution under both calibrated and uncalibrated settings. UniFoS first leverages a frozen 3D foundation model to obtain coarse depths and camera predictions, optionally conditioned on input camera poses. A lightweight iterative depth refinement module then complements the foundation initialization with explicit stereo constraints, converting globally plausible but overly smooth predictions into detail-preserving and view-consistent geometry. For the uncalibrated setting, we further propose a camera self-correction strategy to improve epipolar consistency without ground-truth camera supervision. Finally, a lightweight high-resolution Gaussian rendering module predicts pixel-aligned Gaussian maps for photorealistic rendering. Extensive experiments on synthetic and real-world upper-body human data demonstrate the leading performance of UniFoS on both camera settings. We develop an immersive display system to further validate the potential of UniFoS in human novel view synthesis applications, achieving 30 FPS and 15 FPS rendering at 2K resolution in calibrated and uncalibrated settings, respectively.",
+      "summary_cn": "前馈人体高斯泼溅框架，融合3D基础模型全局先验与立体重建约束：先用冻结的3D基础模型（可选带位姿条件）给出粗深度与相机，再用轻量迭代细化模块注入显式极线约束，把过平滑预测变成细节保留且跨视角一致的几何，并处理未标定下的相机失配。2K分辨率实时渲染，无需逐场景优化。",
+      "pdf_filename": "2611.37087.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "实时渲染"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37087",
+      "search_text": "unifos: unifying 3d foundation priors with stereo geometry for real-time human gaussian splatting 3dgs 实时渲染 前馈人体高斯泼溅框架，融合3d基础模型全局先验与立体重建约束：先用冻结的3d基础模型（可选带位姿条件）给出粗深度与相机，再用轻量迭代细化模块注入显式极线约束，把过平滑预测变成细节保留且跨视角一致的几何，并处理未标定下的相机失配。2k分辨率实时渲染，无需逐场景优化。 human novel view synthesis places coupled demands on geometric fidelity, cross-view consistency, and rendering efficiency. feed-forward gaussian splatting has shown strong potential for this task by avoiding per-scene optimization, yet existing stereo-based methods rely heavily on accurate camera calibration and often degrade in occluded or weakly textured regions. as a recent breakthrough, 3d foundation models provide strong global geometric priors and support pose-free reconstruction. however, the predicted depths typically lack fine details and cross-view consistency, while the predicted cameras violate strict epipolar alignment. in this paper, we propose unifos, a feed-forward framework that unifies 3d foundation priors with stereo geometry for real-time human gaussian splatting at 2k resolution under both calibrated and uncalibrated settings. unifos first leverages a frozen 3d foundation model to obtain coarse depths and camera predictions, optionally conditioned on input camera poses. a lightweight iterative depth refinement module then complements the foundation initialization with explicit stereo constraints, converting globally plausible but overly smooth predictions into detail-preserving and view-consistent geometry. for the uncalibrated setting, we further propose a camera self-correction strategy to improve epipolar consistency without ground-truth camera supervision. finally, a lightweight high-resolution gaussian rendering module predicts pixel-aligned gaussian maps for photorealistic rendering. extensive experiments on synthetic and real-world upper-body human data demonstrate the leading performance of unifos on both camera settings. we develop an immersive display system to further validate the potential of unifos in human novel view synthesis applications, achieving 30 fps and 15 fps rendering at 2k resolution in calibrated and uncalibrated settings, respectively. harbin institute of technology; tsinghua university; pengcheng laboratory shunyuan zheng, boyao zhou, chenyang wang, kunyi xie, jiajun zhang, boning liu, xin sun cs.cv"
+    },
+    {
+      "arxiv_id": "2611.37078",
+      "title": "Safety-Aware Bayesian Inference of Personalized Lane Keeping Controllers with Hardware-in-the-Loop Validation",
+      "authors": "Beomchang Kim, Suyong Park, Kyoungseok Han",
+      "affiliations": "Hanyang University",
+      "published_date": "2026-11-27",
+      "categories": "eess.SY",
+      "abstract": "Conventional lane keeping assistance systems generally do not account for individual differences in lane keeping behavior. We propose a personalized pure pursuit controller whose parameters are inferred from each driver's demonstrations by safety-aware Bayesian inference. The preferred lateral offset varies with road curvature, and the speed-dependent look-ahead distance, which is not directly observed, is modeled using a latent Gaussian process. The likelihood compares demonstrated trajectories with closed-loop rollouts of the controller, and a soft safety penalty is added to the inference target. Markov chain Monte Carlo samples the controller parameters from the resulting safety-aware posterior, and posterior expectations define the deployed controller. Synthetic recovery and driving-simulator demonstrations from two drivers showed that the inference recovers a known controller and yields driver-specific preferred paths and look-ahead functions that differ beyond their posterior uncertainty. The safety penalty increased the deployed controller's minimum lane clearance with little change in trajectory fit. The increase was larger in conditions where the posterior without the penalty showed greater uncertainty in clearance. To verify that the deployed controller works on real hardware, we tested it for both drivers in hardware-in-the-loop simulation with a physical steering wheel. For each driver, it stayed close to its offline rollouts, maintained lane clearance above the warning threshold, and reproduced the driver's held-out trajectories more closely than a baseline controller.",
+      "summary_cn": "用安全感知贝叶斯推断为每位驾驶员个性化纯跟踪控制器：偏好横向偏移随曲率变化，未观测的速度相关前视距离以隐高斯过程建模，似然比较示范轨迹与控制器的闭环回放，并加软安全惩罚，MCMC采样后验期望即部署控制器。仿真与驾驶模拟器显示后验能区分驾驶员，安全惩罚在不明显损失拟合下增大最小车道余量，并做硬件在环验证。",
+      "pdf_filename": "2611.37078.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37078",
+      "search_text": "safety-aware bayesian inference of personalized lane keeping controllers with hardware-in-the-loop validation 闭环仿真 仿真器 用安全感知贝叶斯推断为每位驾驶员个性化纯跟踪控制器：偏好横向偏移随曲率变化，未观测的速度相关前视距离以隐高斯过程建模，似然比较示范轨迹与控制器的闭环回放，并加软安全惩罚，mcmc采样后验期望即部署控制器。仿真与驾驶模拟器显示后验能区分驾驶员，安全惩罚在不明显损失拟合下增大最小车道余量，并做硬件在环验证。 conventional lane keeping assistance systems generally do not account for individual differences in lane keeping behavior. we propose a personalized pure pursuit controller whose parameters are inferred from each driver's demonstrations by safety-aware bayesian inference. the preferred lateral offset varies with road curvature, and the speed-dependent look-ahead distance, which is not directly observed, is modeled using a latent gaussian process. the likelihood compares demonstrated trajectories with closed-loop rollouts of the controller, and a soft safety penalty is added to the inference target. markov chain monte carlo samples the controller parameters from the resulting safety-aware posterior, and posterior expectations define the deployed controller. synthetic recovery and driving-simulator demonstrations from two drivers showed that the inference recovers a known controller and yields driver-specific preferred paths and look-ahead functions that differ beyond their posterior uncertainty. the safety penalty increased the deployed controller's minimum lane clearance with little change in trajectory fit. the increase was larger in conditions where the posterior without the penalty showed greater uncertainty in clearance. to verify that the deployed controller works on real hardware, we tested it for both drivers in hardware-in-the-loop simulation with a physical steering wheel. for each driver, it stayed close to its offline rollouts, maintained lane clearance above the warning threshold, and reproduced the driver's held-out trajectories more closely than a baseline controller. hanyang university beomchang kim, suyong park, kyoungseok han eess.sy"
+    },
+    {
+      "arxiv_id": "2611.37062",
+      "title": "AETHER: An Autonomous-driving Evaluation Testbed with High-fidelity Environment Reconstruction",
+      "authors": "Siying Li, Yujia Zhao, Yuanbiao Cao, An Xie, Yuhang Chen, Jie Sun, Jian Sun, Ying Ni, Haotian Shi",
+      "affiliations": "Tongji University",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Closed-loop evaluation of end-to-end driving requires sensor observations that remain faithful once the policy departs from the recorded trajectory, and road users that respond to the ego rather than replay the log. We present AETHER, a testbed that turns real driving logs into interactive Gaussian environments for camera-LiDAR closed-loop evaluation of off-the-shelf end-to-end planners. AETHER renders both sensors from shared Gaussian geometry, restores novel views with a learned restorer, and flags each step by whether perception fidelity is preserved at the current deviation from the log. Vehicles move on a route-anchored ground with consistent attitude, while pedestrians and riders are driven by an online model that couples crossing intent, root motion, full-body pose, and ground contact. Across nuScenes and PandaSet with four representative planners, AETHER sustains high-fidelity camera and LiDAR observations under policy-induced viewpoint shifts, outperforming existing view restoration and matching dedicated LiDAR reconstruction at a fraction of its training cost, while its pedestrians and riders are behaviorally realistic and physically consistent. Our closed-loop study further reveals that replaying logged traffic inflates collision rates while under-counting collisions caused by the ego itself. Code is available at https://github.com/siyingli99/Aether.",
+      "summary_cn": "把真实驾驶日志变成可交互高斯环境的闭环评测台：相机与激光雷达共享同一套高斯几何渲染，学习式复原器恢复新视角并按偏离日志程度逐帧标记保真度；车辆在路线锚定地面上运动，行人骑行者由耦合过街意图、根运动、全身姿态与接地的在线模型驱动。nuScenes/PandaSet上揭示回放交通会高估碰撞。",
+      "pdf_filename": "2611.37062.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.37062",
+      "search_text": "aether: an autonomous-driving evaluation testbed with high-fidelity environment reconstruction 闭环仿真 点云 把真实驾驶日志变成可交互高斯环境的闭环评测台：相机与激光雷达共享同一套高斯几何渲染，学习式复原器恢复新视角并按偏离日志程度逐帧标记保真度；车辆在路线锚定地面上运动，行人骑行者由耦合过街意图、根运动、全身姿态与接地的在线模型驱动。nuscenes/pandaset上揭示回放交通会高估碰撞。 closed-loop evaluation of end-to-end driving requires sensor observations that remain faithful once the policy departs from the recorded trajectory, and road users that respond to the ego rather than replay the log. we present aether, a testbed that turns real driving logs into interactive gaussian environments for camera-lidar closed-loop evaluation of off-the-shelf end-to-end planners. aether renders both sensors from shared gaussian geometry, restores novel views with a learned restorer, and flags each step by whether perception fidelity is preserved at the current deviation from the log. vehicles move on a route-anchored ground with consistent attitude, while pedestrians and riders are driven by an online model that couples crossing intent, root motion, full-body pose, and ground contact. across nuscenes and pandaset with four representative planners, aether sustains high-fidelity camera and lidar observations under policy-induced viewpoint shifts, outperforming existing view restoration and matching dedicated lidar reconstruction at a fraction of its training cost, while its pedestrians and riders are behaviorally realistic and physically consistent. our closed-loop study further reveals that replaying logged traffic inflates collision rates while under-counting collisions caused by the ego itself. code is available at https://github.com/siyingli99/aether. tongji university siying li, yujia zhao, yuanbiao cao, an xie, yuhang chen, jie sun, jian sun, ying ni, haotian shi cs.cv"
+    },
+    {
+      "arxiv_id": "2611.36978",
+      "title": "Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning",
+      "authors": "Moniruzzaman Akash, Sujosh Nag, Sajay Arthanat, Momotaz Begum",
+      "affiliations": "University of New Hampshire",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO",
+      "abstract": "We present Hand2Robot (H2R), a pipeline that lets users demonstrate tasks with their own hands and converts egocentric RGB-D recordings into visuomotor policy training data. The key idea is to use how and when a person grasps an object to guide conversion to a parallel-jaw gripper. Six grasp-specific contact frames define the gripper's pose, while predicted manipulation phases select task-relevant motion and time grasp and release. Replaying the trajectories in Gaussian-splat scenes supplies matching robot images, and calibrated surface electromyography supervises how firmly to hold objects. We evaluate seven tasks in the lab, Home Lab, and a real home; on the six lab tasks, force-enabled policies achieve 88.9% macro-average success on Spot and 87.8% on Stretch 4. In a Cube task study with three adults, H2R demonstrations reach 86.7% without force supervision, against 45.6% for SpaceMouse and 12.2% for Meta Quest 3. On unseen objects, the contact frames complete 32/36 replays versus 16/36 and 15/36 for single-rule frames adapted from prior work. These results support natural human demonstration as a source of useful robot training data without requiring users to operate a teleoperation interface.",
+      "summary_cn": "让用户徒手示范，把第一视角RGB-D录制自动转成平行夹爪的视觉运动策略训练数据：用六个抓取接触帧定义夹爪位姿，预测操作阶段决定抓放时机，在高斯泼溅场景中重放得到机器人视角图像，并以表面肌电标定握力。六个实验室任务成功率88.9%/87.8%，Cube任务86.7%，远高于遥操作接口。",
+      "pdf_filename": "2611.36978.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36978",
+      "search_text": "hand2robot: an end-user friendly demonstration collection framework to facilitate home deployment of imitation learning 3dgs 让用户徒手示范，把第一视角rgb-d录制自动转成平行夹爪的视觉运动策略训练数据：用六个抓取接触帧定义夹爪位姿，预测操作阶段决定抓放时机，在高斯泼溅场景中重放得到机器人视角图像，并以表面肌电标定握力。六个实验室任务成功率88.9%/87.8%，cube任务86.7%，远高于遥操作接口。 we present hand2robot (h2r), a pipeline that lets users demonstrate tasks with their own hands and converts egocentric rgb-d recordings into visuomotor policy training data. the key idea is to use how and when a person grasps an object to guide conversion to a parallel-jaw gripper. six grasp-specific contact frames define the gripper's pose, while predicted manipulation phases select task-relevant motion and time grasp and release. replaying the trajectories in gaussian-splat scenes supplies matching robot images, and calibrated surface electromyography supervises how firmly to hold objects. we evaluate seven tasks in the lab, home lab, and a real home; on the six lab tasks, force-enabled policies achieve 88.9% macro-average success on spot and 87.8% on stretch 4. in a cube task study with three adults, h2r demonstrations reach 86.7% without force supervision, against 45.6% for spacemouse and 12.2% for meta quest 3. on unseen objects, the contact frames complete 32/36 replays versus 16/36 and 15/36 for single-rule frames adapted from prior work. these results support natural human demonstration as a source of useful robot training data without requiring users to operate a teleoperation interface. university of new hampshire moniruzzaman akash, sujosh nag, sajay arthanat, momotaz begum cs.ro"
+    },
+    {
+      "arxiv_id": "2611.36957",
+      "title": "FReSH: Feed-Forward Joint Reconstruction of Scene-Hand from Uncalibrated Sparse Videos",
+      "authors": "Yumeng Liu, Xiao-Xiao Long, Marc Habermann, Xuanze Yang, Cheng Lin, Yuan Liu, Yuexin Ma, Ligang Liu",
+      "affiliations": "University of Science and Technology of China; Nanjing University; Max-Planck-Institut für Informatik; Macau University of Science and Technology; Hong Kong University of Science and Technology; ShanghaiTech University",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "Reconstructing hand motion and scene geometry from video in a shared world frame provides valuable information about how people perform manipulation tasks in their surroundings. Collecting such 3D data has often relied on dense arrays of calibrated cameras, restricting where recordings can be made and making capture difficult to scale. Sparse-view video from one or a few uncalibrated RGB cameras simplifies capture, but occlusion, depth ambiguity, and unknown camera poses complicate reconstruction in a shared world frame. To address these limitations, we present FReSH, a feed-forward framework that jointly reconstructs hand motion, scene geometry, and camera trajectories from videos captured by a sparse set of uncalibrated cameras. FReSH makes scene geometry and hand articulation mutually informative: bidirectional feature exchange lets global context guide hand reconstruction and fine hand details inform scene estimation. Hand joints serve as anatomical correspondences for fusing evidence across views, supporting hand and camera estimation. In temporal space, a bounded causal memory preserves hand and scene context over time, while learned registration anchors successive reconstructions to a fixed world frame. Extensive experiments on established benchmarks demonstrate that FReSH achieves high-quality reconstruction of both hands and scenes. With uncalibrated multi-view images as input, FReSH even surpasses calibrated methods in hand vertex reconstruction accuracy, while also achieving competitive joint hand--scene reconstruction from sparse, uncalibrated videos.",
+      "summary_cn": "从一台或少数几台未标定相机拍摄的稀疏视频中，前馈式联合重建手部运动、场景几何与相机轨迹：双向特征交换让全局上下文指导手部、手部细节反哺场景，手关节作为跨视角解剖对应完成证据融合，时间维用有界因果记忆并以学习配准锚定到固定世界系，摆脱密集标定相机阵列的采集限制。",
+      "pdf_filename": "2611.36957.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.36957",
+      "search_text": "fresh: feed-forward joint reconstruction of scene-hand from uncalibrated sparse videos  从一台或少数几台未标定相机拍摄的稀疏视频中，前馈式联合重建手部运动、场景几何与相机轨迹：双向特征交换让全局上下文指导手部、手部细节反哺场景，手关节作为跨视角解剖对应完成证据融合，时间维用有界因果记忆并以学习配准锚定到固定世界系，摆脱密集标定相机阵列的采集限制。 reconstructing hand motion and scene geometry from video in a shared world frame provides valuable information about how people perform manipulation tasks in their surroundings. collecting such 3d data has often relied on dense arrays of calibrated cameras, restricting where recordings can be made and making capture difficult to scale. sparse-view video from one or a few uncalibrated rgb cameras simplifies capture, but occlusion, depth ambiguity, and unknown camera poses complicate reconstruction in a shared world frame. to address these limitations, we present fresh, a feed-forward framework that jointly reconstructs hand motion, scene geometry, and camera trajectories from videos captured by a sparse set of uncalibrated cameras. fresh makes scene geometry and hand articulation mutually informative: bidirectional feature exchange lets global context guide hand reconstruction and fine hand details inform scene estimation. hand joints serve as anatomical correspondences for fusing evidence across views, supporting hand and camera estimation. in temporal space, a bounded causal memory preserves hand and scene context over time, while learned registration anchors successive reconstructions to a fixed world frame. extensive experiments on established benchmarks demonstrate that fresh achieves high-quality reconstruction of both hands and scenes. with uncalibrated multi-view images as input, fresh even surpasses calibrated methods in hand vertex reconstruction accuracy, while also achieving competitive joint hand--scene reconstruction from sparse, uncalibrated videos. university of science and technology of china; nanjing university; max-planck-institut für informatik; macau university of science and technology; hong kong university of science and technology; shanghaitech university yumeng liu, xiao-xiao long, marc habermann, xuanze yang, cheng lin, yuan liu, yuexin ma, ligang liu cs.cv"
+    },
+    {
+      "arxiv_id": "2611.36925",
+      "title": "When 3DGS Meets Narrow Baselines",
+      "authors": "Xiao Zhang, Yulun Guo, Junze Zhu, Yanlin Qian, Hua Wu, Yue Ma, Chen Guoyin",
+      "affiliations": "CIX Technology Co.,Ltd.; Southwest Institute of Technical Physics; Nanjing University; DJI Technology Co.,Ltd.",
+      "published_date": "2026-11-27",
+      "categories": "cs.CV",
+      "abstract": "3D Gaussian Splatting (3DGS) achieves high-quality, real-time novel-view synthesis, but narrow baselines cannot satisfy the conditions of standard 3DGS. Even when poses and sparse depth can be recovered from such captures, weak parallax leaves the geometry highly uncertain. Previous depth-regularized methods may treat uncertain estimates as exact targets and guide Gaussians to erroneous geometry. More critically, the camera extents, which can be 1%-0.1% of the scene scale, are used to prune the scenes and collapse reconstructions. Beyond this scale mismatch, absolute near cutoffs ignoring reconstruction scale will blur or alias rendering results. To address these challenges, we propose the Narrow-Baseline 3DGS (NBGS). We first represent the scene scale by the depths instead of camera extents to stop the collapse. Then we model each sparse inverse-depth estimate as a normal distribution, and these distributions guide ray supervision. Finally, the near-side bounds of these distributions determine each camera's near plane to remove blurring and aliasing. Across small motion clips, our framework reaches 32.01 dB PSNR, exceeding the SOTA Mip-Splating by 1.38 dB. On narrow-baseline iPhone clips with LiDAR references, it also attains the highest $δ_{1.25}$ accuracy (72.5%), exceeding the SOTA Mip-Splating by 1.1%.",
+      "summary_cn": "针对窄基线视差弱、几何不确定提出NBGS：改用深度而非相机尺度表示场景尺度以免高斯被裁塌；把每个稀疏逆深度估计建模为正态分布引导射线监督，并用分布近端确定近裁剪面以消除模糊走样。小运动片段PSNR 32.01dB超Mip-Splatting 1.38dB，iPhone片段δ1.25精度72.5%。",
+      "pdf_filename": "2611.36925.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "深度估计",
+        "3DGS",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36925",
+      "search_text": "when 3dgs meets narrow baselines 深度估计 3dgs 点云 针对窄基线视差弱、几何不确定提出nbgs：改用深度而非相机尺度表示场景尺度以免高斯被裁塌；把每个稀疏逆深度估计建模为正态分布引导射线监督，并用分布近端确定近裁剪面以消除模糊走样。小运动片段psnr 32.01db超mip-splatting 1.38db，iphone片段δ1.25精度72.5%。 3d gaussian splatting (3dgs) achieves high-quality, real-time novel-view synthesis, but narrow baselines cannot satisfy the conditions of standard 3dgs. even when poses and sparse depth can be recovered from such captures, weak parallax leaves the geometry highly uncertain. previous depth-regularized methods may treat uncertain estimates as exact targets and guide gaussians to erroneous geometry. more critically, the camera extents, which can be 1%-0.1% of the scene scale, are used to prune the scenes and collapse reconstructions. beyond this scale mismatch, absolute near cutoffs ignoring reconstruction scale will blur or alias rendering results. to address these challenges, we propose the narrow-baseline 3dgs (nbgs). we first represent the scene scale by the depths instead of camera extents to stop the collapse. then we model each sparse inverse-depth estimate as a normal distribution, and these distributions guide ray supervision. finally, the near-side bounds of these distributions determine each camera's near plane to remove blurring and aliasing. across small motion clips, our framework reaches 32.01 db psnr, exceeding the sota mip-splating by 1.38 db. on narrow-baseline iphone clips with lidar references, it also attains the highest $δ_{1.25}$ accuracy (72.5%), exceeding the sota mip-splating by 1.1%. cix technology co.,ltd.; southwest institute of technical physics; nanjing university; dji technology co.,ltd. xiao zhang, yulun guo, junze zhu, yanlin qian, hua wu, yue ma, chen guoyin cs.cv"
+    },
+    {
+      "arxiv_id": "2611.36923",
+      "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+      "authors": "Suyun Lee, Minsoo Choi, Jihwan Gong, Unghui Nam, Minji Bae, Byonghyo Shim",
+      "affiliations": "Seoul National University",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO",
+      "abstract": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
+      "summary_cn": "把主动探索中的可解性拆成两张学习预测图：视角可解图与推挤可解图，并统一到同一可见性增益尺度，使机器人先决定“看还是推”、再由模式专用策略选具体动作，避免昂贵的多步前瞻与手工启发式。极度遮挡货架场景占据IoU提升11.3%、每步快13.2倍，真机零样本找回79.2%初始被遮挡物体。",
+      "pdf_filename": "2611.36923.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.36923",
+      "search_text": "learning decomposed visibility for efficient active exploration of cluttered scenes  把主动探索中的可解性拆成两张学习预测图：视角可解图与推挤可解图，并统一到同一可见性增益尺度，使机器人先决定“看还是推”、再由模式专用策略选具体动作，避免昂贵的多步前瞻与手工启发式。极度遮挡货架场景占据iou提升11.3%、每步快13.2倍，真机零样本找回79.2%初始被遮挡物体。 active exploration in cluttered environments is essential for reconstructing occluded 3d scenes, requiring both observation and physical interaction. existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. we propose dive (decomposed visibility estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. by converting these modality-specific predictions into a common visibility-gain scale, dive supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. in simulation, dive improves occupancy iou by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. project page: https://lee-su-yun.github.io/dive/ seoul national university suyun lee, minsoo choi, jihwan gong, unghui nam, minji bae, byonghyo shim cs.ro"
+    },
+    {
+      "arxiv_id": "2611.36881",
+      "title": "WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors",
+      "authors": "Cong Feng, Jiakai Wang, Haozheng Wang, Pu Feng, Xuesong Bai, Hui He, Xianglong Liu",
+      "affiliations": "Harbin Institute of Technology; Zhongguancun Laboratory; Beihang University",
+      "published_date": "2026-11-27",
+      "categories": "cs.AI",
+      "abstract": "Closed-loop simulation for autonomous driving has garnered widespread attention in recent years, yet, to our knowledge, no occupancy simulator is at once real-time, high-fidelity, long-horizon, and able to exercise diverse, learnable traffic. This shortfall stems largely from the prevailing practice of building occupancy simulators on a learned world model, which entangles scene evolution with the decision making of traffic participants (i.e., actors). We therefore rethink whether an occupancy simulator must rely on a learned world model, and propose WorldOcc, an occupancy simulator that is fast, faithful, and sustained over long rollouts, without a learned world model. At its core is a policy-scene disentangled architecture that models the scene transition and the actor policy independently, so each serves its own end, the transition for fidelity and the policy for diversity and flexibility. For high fidelity over a long horizon, we design an error-bounded rigid-operator transition, Ego Warp-Recenter and Actor Erase-Print, that reconstructs each occupancy state from its same-time recorded reference rather than recursively forecasting voxel labels. For diverse traffic behaviors, we tailor a plug-and-play actor policy network that learns and deploys behaviors, from normal to adversarial, effectively inside the simulator. WorldOcc's ego transition runs at about 1270 FPS on an RTX 4090 GPU with pooled IoU 75.6% over 16 s (the log-replay ceiling is 100%). Beyond simulation, we introduce WorldOcc-Bench, to our knowledge the first closed-loop benchmark for occupancy planners with diverse traffic, benchmarking six recent planner families. WorldOcc not only reveals the vulnerability of occupancy planners under closed-loop conditions with diverse traffic, but also shows potential as an effective post-training environment.",
+      "summary_cn": "不依赖学习式世界模型的占据栅格闭环仿真器：场景转移与参与者策略解耦，前者用Ego Warp-Recenter与Actor Erase-Print从同时刻记录参考重建占据态，保证长时程误差有界；后者为可插拔网络，能学出从正常到对抗的多样行为。自车转移在RTX上约1270FPS，兼顾实时与长时程。",
+      "pdf_filename": "2611.36881.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "闭环仿真",
+        "自动驾驶",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36881",
+      "search_text": "worldocc: a real-time occupancy simulator towards closed-loop evaluation with diverse and learnable traffic behaviors 世界模型 闭环仿真 自动驾驶 仿真器 不依赖学习式世界模型的占据栅格闭环仿真器：场景转移与参与者策略解耦，前者用ego warp-recenter与actor erase-print从同时刻记录参考重建占据态，保证长时程误差有界；后者为可插拔网络，能学出从正常到对抗的多样行为。自车转移在rtx上约1270fps，兼顾实时与长时程。 closed-loop simulation for autonomous driving has garnered widespread attention in recent years, yet, to our knowledge, no occupancy simulator is at once real-time, high-fidelity, long-horizon, and able to exercise diverse, learnable traffic. this shortfall stems largely from the prevailing practice of building occupancy simulators on a learned world model, which entangles scene evolution with the decision making of traffic participants (i.e., actors). we therefore rethink whether an occupancy simulator must rely on a learned world model, and propose worldocc, an occupancy simulator that is fast, faithful, and sustained over long rollouts, without a learned world model. at its core is a policy-scene disentangled architecture that models the scene transition and the actor policy independently, so each serves its own end, the transition for fidelity and the policy for diversity and flexibility. for high fidelity over a long horizon, we design an error-bounded rigid-operator transition, ego warp-recenter and actor erase-print, that reconstructs each occupancy state from its same-time recorded reference rather than recursively forecasting voxel labels. for diverse traffic behaviors, we tailor a plug-and-play actor policy network that learns and deploys behaviors, from normal to adversarial, effectively inside the simulator. worldocc's ego transition runs at about 1270 fps on an rtx 4090 gpu with pooled iou 75.6% over 16 s (the log-replay ceiling is 100%). beyond simulation, we introduce worldocc-bench, to our knowledge the first closed-loop benchmark for occupancy planners with diverse traffic, benchmarking six recent planner families. worldocc not only reveals the vulnerability of occupancy planners under closed-loop conditions with diverse traffic, but also shows potential as an effective post-training environment. harbin institute of technology; zhongguancun laboratory; beihang university cong feng, jiakai wang, haozheng wang, pu feng, xuesong bai, hui he, xianglong liu cs.ai"
+    },
+    {
+      "arxiv_id": "2611.36793",
+      "title": "ARGUS: Agentic Reasoning over Grounded, Unified Semantics for Autonomous Vehicle Networks",
+      "authors": "Shavbo Salehi, Pedro Enrique Iturria-Rivera, Medhat Elsayed, Yigit Ozcan, Majid Bavand, Melike Erol-Kantarci",
+      "affiliations": "University of Ottawa; Ericsson",
+      "published_date": "2026-11-27",
+      "categories": "cs.NI",
+      "abstract": "Semantic communication marks a fundamental evolution for future artificial intelligence (AI)-native wireless networks, replacing bit-level reconstruction with task-oriented information exchange. In vehicular networks, where high mobility and strict latency make raw data exchange prohibitive, transmitting semantic meaning is vital for cooperative driving and safety. However, current systems rarely extend beyond basic semantic encoding and transmission, lacking the autonomous reasoning, multi-agent coordination, and adaptive decision-making needed to support these complex vehicle interactions. In this paper, we propose ARGUS (Agentic Reasoning over Grounded, Unified Semantics), an agentic semantic communication framework for autonomous vehicle networks that integrates large language-based models (LLMs) with neuro-symbolic causal reasoning and adaptive semantic communication into a unified multi-agent architecture. Each vehicle employs a vision-language model (VLM) to transform multimodal sensory observations into compact semantic representations, while an edge-based LLM agent performs semantic reasoning, correlates information across vehicles, and orchestrates cooperative decision-making. To further enhance network efficiency and reliability, the framework incorporates novelty-driven semantic adaptation for bandwidth-aware communication and a neuro-symbolic causal reasoning module for predictive hazard awareness. Compared across diverse baselines, spanning raw sensor transmission, rule-based semantic filtering, and VLM-based methods, ARGUS significantly reduces communication overhead while enhancing perception accuracy. ARGUS reduces average uplink bandwidth by 86%, while raising the hazard-detection rate from 0.69 to 0.88, and 6x higher detection throughput and the lowest end-to-end (E2E) latency.",
+      "summary_cn": "面向车联网的agentic语义通信框架：每车用VLM把多模态观测压成紧凑语义，边缘LLM智能体做语义推理、跨车信息关联与协同决策，并引入新颖性驱动的带宽自适应传输与神经符号因果推理模块，以支撑高机动、严时延下的协同驾驶与安全类任务，取代比特级重建。",
+      "pdf_filename": "2611.36793.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "多模态",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36793",
+      "search_text": "argus: agentic reasoning over grounded, unified semantics for autonomous vehicle networks 多模态 大语言模型 面向车联网的agentic语义通信框架：每车用vlm把多模态观测压成紧凑语义，边缘llm智能体做语义推理、跨车信息关联与协同决策，并引入新颖性驱动的带宽自适应传输与神经符号因果推理模块，以支撑高机动、严时延下的协同驾驶与安全类任务，取代比特级重建。 semantic communication marks a fundamental evolution for future artificial intelligence (ai)-native wireless networks, replacing bit-level reconstruction with task-oriented information exchange. in vehicular networks, where high mobility and strict latency make raw data exchange prohibitive, transmitting semantic meaning is vital for cooperative driving and safety. however, current systems rarely extend beyond basic semantic encoding and transmission, lacking the autonomous reasoning, multi-agent coordination, and adaptive decision-making needed to support these complex vehicle interactions. in this paper, we propose argus (agentic reasoning over grounded, unified semantics), an agentic semantic communication framework for autonomous vehicle networks that integrates large language-based models (llms) with neuro-symbolic causal reasoning and adaptive semantic communication into a unified multi-agent architecture. each vehicle employs a vision-language model (vlm) to transform multimodal sensory observations into compact semantic representations, while an edge-based llm agent performs semantic reasoning, correlates information across vehicles, and orchestrates cooperative decision-making. to further enhance network efficiency and reliability, the framework incorporates novelty-driven semantic adaptation for bandwidth-aware communication and a neuro-symbolic causal reasoning module for predictive hazard awareness. compared across diverse baselines, spanning raw sensor transmission, rule-based semantic filtering, and vlm-based methods, argus significantly reduces communication overhead while enhancing perception accuracy. argus reduces average uplink bandwidth by 86%, while raising the hazard-detection rate from 0.69 to 0.88, and 6x higher detection throughput and the lowest end-to-end (e2e) latency. university of ottawa; ericsson shavbo salehi, pedro enrique iturria-rivera, medhat elsayed, yigit ozcan, majid bavand, melike erol-kantarci cs.ni"
+    },
+    {
+      "arxiv_id": "2611.36756",
+      "title": "Multi-Agent Informative Sampling using Distributed Gaussian Processes",
+      "authors": "Sanket A. Salunkhe, George P. Kontoudis",
+      "affiliations": "Colorado School of Mines",
+      "published_date": "2026-11-27",
+      "categories": "cs.RO",
+      "abstract": "Multi-agent informative sampling aims to coordinate a team of agents to efficiently estimate latent fields. Gaussian Processes (GPs) provide a principled way for surrogate modeling due to their prediction and uncertainty quantification capabilities, but suffer from high complexity and scalability. In this paper, we propose a Multi-Agent Informative Sampling framework that integrates distributed GP learning, coordinated informative sampling, and trajectory planning in an iterative {learning-planning} loop. Each agent constructs a compact pseudo-dataset that enables team-level probabilistic belief sharing via distributed consensus-based GP training. Moreover, we introduce a distributed optimization of Cohn's utility to coordinate multi-agent informative sampling. We evaluate our framework using real-world NASA SRTM elevation datasets across varying fleet sizes, and compare against coverage planners and GP-based sampling baselines. The results demonstrate improved sample efficiency, faster error reduction, and better uncertainty calibration, highlighting the benefits of coupling distributed learning with multi-agent planning.",
+      "summary_cn": "多智能体信息采样框架：每个智能体维护紧凑伪数据集，用分布式一致性训练共享GP信念，再对Cohn效用做分布式优化以协调采样位置，并与轨迹规划交替迭代。在NASA SRTM真实高程场上对不同机队规模验证，相比覆盖规划器与GP采样基线样本效率更高、误差下降更快、不确定性标定更准。",
+      "pdf_filename": "2611.36756.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36756",
+      "search_text": "multi-agent informative sampling using distributed gaussian processes 规划 多智能体信息采样框架：每个智能体维护紧凑伪数据集，用分布式一致性训练共享gp信念，再对cohn效用做分布式优化以协调采样位置，并与轨迹规划交替迭代。在nasa srtm真实高程场上对不同机队规模验证，相比覆盖规划器与gp采样基线样本效率更高、误差下降更快、不确定性标定更准。 multi-agent informative sampling aims to coordinate a team of agents to efficiently estimate latent fields. gaussian processes (gps) provide a principled way for surrogate modeling due to their prediction and uncertainty quantification capabilities, but suffer from high complexity and scalability. in this paper, we propose a multi-agent informative sampling framework that integrates distributed gp learning, coordinated informative sampling, and trajectory planning in an iterative {learning-planning} loop. each agent constructs a compact pseudo-dataset that enables team-level probabilistic belief sharing via distributed consensus-based gp training. moreover, we introduce a distributed optimization of cohn's utility to coordinate multi-agent informative sampling. we evaluate our framework using real-world nasa srtm elevation datasets across varying fleet sizes, and compare against coverage planners and gp-based sampling baselines. the results demonstrate improved sample efficiency, faster error reduction, and better uncertainty calibration, highlighting the benefits of coupling distributed learning with multi-agent planning. colorado school of mines sanket a. salunkhe, george p. kontoudis cs.ro"
+    },
+    {
+      "arxiv_id": "2611.36725",
+      "title": "Unsuitable Mathematics: From Card Games to Probability",
+      "authors": "Tiernan Colby, Baojun Fang, Mushtaq Kapasi, Yanle Li, Cameron Miller, Kayla Miller, Steven J. Miller, Yilong Wu",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-11-26",
+      "categories": "math.PR",
+      "abstract": "We introduce a two-player card dealing game in which each player receives one card per round. A player is considered suited if all cards in that player's hand belong to the same suit and unsuited otherwise. The game ends when both players are unsuited or when the entire deck of cards is exhausted, whichever occurs first. We determine the expected duration of the game. Along the way, we use the game as an accessible introduction to common tools in probability and combinatorics that are useful in research such as the inclusion-exclusion principle, tail-sum formulas for expectations, and limits of probability functions.",
+      "summary_cn": "研究两人每轮各发一张牌的纸牌游戏，定义同花顺与不同花手牌，求双方都变得不同花或牌堆耗尽所需轮数的期望，并借该游戏介绍容斥原理、期望的尾和公式与概率函数极限等组合概率工具，属概率论教学性工作。",
+      "pdf_filename": "2611.36725.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.36725",
+      "search_text": "unsuitable mathematics: from card games to probability  研究两人每轮各发一张牌的纸牌游戏，定义同花顺与不同花手牌，求双方都变得不同花或牌堆耗尽所需轮数的期望，并借该游戏介绍容斥原理、期望的尾和公式与概率函数极限等组合概率工具，属概率论教学性工作。 we introduce a two-player card dealing game in which each player receives one card per round. a player is considered suited if all cards in that player's hand belong to the same suit and unsuited otherwise. the game ends when both players are unsuited or when the entire deck of cards is exhausted, whichever occurs first. we determine the expected duration of the game. along the way, we use the game as an accessible introduction to common tools in probability and combinatorics that are useful in research such as the inclusion-exclusion principle, tail-sum formulas for expectations, and limits of probability functions. 未找到单位信息 tiernan colby, baojun fang, mushtaq kapasi, yanle li, cameron miller, kayla miller, steven j. miller, yilong wu math.pr"
+    },
+    {
+      "arxiv_id": "2611.36634",
+      "title": "Temporal Expert Caching for Accelerating Inference in MoE Diffusion Language Models",
+      "authors": "Vikhyath Kothamasu, Sandeep Kumar, Deepika Palagani",
+      "affiliations": "Carnegie Mellon University",
+      "published_date": "2026-11-26",
+      "categories": "cs.LG, cs.CL",
+      "abstract": "Diffusion models have become the industry standard for image and video generation, with properties such as parallel decoding and bidirectional context distinguishing them from classical autoregressive alternatives. Diffusion language models (DLMs) bring the same principles to text, and recent models are competitive with autoregressive ones on code and mathematical reasoning. Sparse mixture-of-experts (MoE) variants such as the LLaDA series make these models more practical, offering large-model quality at a fraction of the per-token compute. On memory-constrained GPUs such as 12 GB consumer cards, however, the ~32 GB of expert weights do not fit, and each of the dozens of denoising steps reloads them from host memory. Weight transfer, not compute, then dominates generation time. We identify two properties of iterative denoising that make most of this cost avoidable: between consecutive steps, per-token hidden states barely change (cosine similarity 0.97), and each layer routes to nearly the same set of experts (Jaccard overlap 0.94-0.97). We exploit this temporal locality with three mechanisms: per-expert output caching that skips unchanged tokens, temporal weight prefetching driven by previous-step routing, and a CPU SwiGLU fallback for misses. Across two LLaDA-mini models, two GPU architectures (L40S and A6000), and seven benchmarks, the combined system is a median 9x faster end-to-end than HF Accelerate at a 12 GB budget, with task accuracy preserved within run-to-run variance.",
+      "summary_cn": "针对12GB显卡装不下LLaDA类MoE扩散语言模型约32GB专家权重、每步去噪都重载的问题，利用相邻步隐状态余弦相似度0.97、路由专家Jaccard重叠0.94–0.97的局部性，提出专家输出缓存、按上一步路由的权重预取与CPU兜底，七项基准中位加速约9倍。",
+      "pdf_filename": "2611.36634.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "视频生成",
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36634",
+      "search_text": "temporal expert caching for accelerating inference in moe diffusion language models 视频生成 扩散模型 针对12gb显卡装不下llada类moe扩散语言模型约32gb专家权重、每步去噪都重载的问题，利用相邻步隐状态余弦相似度0.97、路由专家jaccard重叠0.94–0.97的局部性，提出专家输出缓存、按上一步路由的权重预取与cpu兜底，七项基准中位加速约9倍。 diffusion models have become the industry standard for image and video generation, with properties such as parallel decoding and bidirectional context distinguishing them from classical autoregressive alternatives. diffusion language models (dlms) bring the same principles to text, and recent models are competitive with autoregressive ones on code and mathematical reasoning. sparse mixture-of-experts (moe) variants such as the llada series make these models more practical, offering large-model quality at a fraction of the per-token compute. on memory-constrained gpus such as 12 gb consumer cards, however, the ~32 gb of expert weights do not fit, and each of the dozens of denoising steps reloads them from host memory. weight transfer, not compute, then dominates generation time. we identify two properties of iterative denoising that make most of this cost avoidable: between consecutive steps, per-token hidden states barely change (cosine similarity 0.97), and each layer routes to nearly the same set of experts (jaccard overlap 0.94-0.97). we exploit this temporal locality with three mechanisms: per-expert output caching that skips unchanged tokens, temporal weight prefetching driven by previous-step routing, and a cpu swiglu fallback for misses. across two llada-mini models, two gpu architectures (l40s and a6000), and seven benchmarks, the combined system is a median 9x faster end-to-end than hf accelerate at a 12 gb budget, with task accuracy preserved within run-to-run variance. carnegie mellon university vikhyath kothamasu, sandeep kumar, deepika palagani cs.lg, cs.cl"
+    },
+    {
+      "arxiv_id": "2611.36588",
+      "title": "Planning with Expected Free Energy in Learned World Models",
+      "authors": "Wouter W. L. Nuijten, Bert de Vries",
+      "affiliations": "Eindhoven University of Technology; Lazy Dynamics B.V.",
+      "published_date": "2026-11-26",
+      "categories": "cs.AI",
+      "abstract": "An agent that learns a model of its environment from scratch has to choose which data to collect. When the reward is sparse, the reward is no help with that choice until the agent has found the goal. Active inference adds a reason to explore: the expected free energy (EFE) of a plan combines a preference over observations with the information that the plan is expected to give about the agent's model, in one functional. So far, EFE-based planners have explored only in models whose structure the agent is given, and most active inference agents with learned neural models train policy networks or drop the information terms. We plan with an EFE-based planning functional as it stands, by gradient descent through a learned world model with neural features and a Bayesian last layer, which keeps the information gain in closed form. The agent has no value function or learned policy, and the task enters only as a preference prior on observations, whose scale takes the place of an exploration weight; one scale serves all problems. We evaluate the same agent, with one configuration and starting from scratch, on four sparse control problems: pendulum swing-up, mountain car, acrobot and cart-pole swing-up. In its tenth episode, it keeps the pendulum upright in 75% of the steps, the tip of the acrobot above the goal height in 21% and the cart-pole upright in 89%, more than PETS, PETS with an exploration bonus tuned for each problem, MBPO and SAC. Without the epistemic terms, the same agent does not reach the goal in its tenth episode on the pendulum, the mountain car and the acrobot, although a random policy does.",
+      "summary_cn": "在从零学习的神经世界模型上用梯度下降直接优化期望自由能规划目标，贝叶斯末层让信息增益保持闭式；无需价值函数或策略网络，任务只以观测偏好先验进入，其尺度即探索权重且四任务共用一个。摆杆、山地车、Acrobot、倒立摆第10回合即达75%、21%、89%成功步比，优于PETS。",
+      "pdf_filename": "2611.36588.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36588",
+      "search_text": "planning with expected free energy in learned world models 世界模型 规划 在从零学习的神经世界模型上用梯度下降直接优化期望自由能规划目标，贝叶斯末层让信息增益保持闭式；无需价值函数或策略网络，任务只以观测偏好先验进入，其尺度即探索权重且四任务共用一个。摆杆、山地车、acrobot、倒立摆第10回合即达75%、21%、89%成功步比，优于pets。 an agent that learns a model of its environment from scratch has to choose which data to collect. when the reward is sparse, the reward is no help with that choice until the agent has found the goal. active inference adds a reason to explore: the expected free energy (efe) of a plan combines a preference over observations with the information that the plan is expected to give about the agent's model, in one functional. so far, efe-based planners have explored only in models whose structure the agent is given, and most active inference agents with learned neural models train policy networks or drop the information terms. we plan with an efe-based planning functional as it stands, by gradient descent through a learned world model with neural features and a bayesian last layer, which keeps the information gain in closed form. the agent has no value function or learned policy, and the task enters only as a preference prior on observations, whose scale takes the place of an exploration weight; one scale serves all problems. we evaluate the same agent, with one configuration and starting from scratch, on four sparse control problems: pendulum swing-up, mountain car, acrobot and cart-pole swing-up. in its tenth episode, it keeps the pendulum upright in 75% of the steps, the tip of the acrobot above the goal height in 21% and the cart-pole upright in 89%, more than pets, pets with an exploration bonus tuned for each problem, mbpo and sac. without the epistemic terms, the same agent does not reach the goal in its tenth episode on the pendulum, the mountain car and the acrobot, although a random policy does. eindhoven university of technology; lazy dynamics b.v. wouter w. l. nuijten, bert de vries cs.ai"
+    },
+    {
+      "arxiv_id": "2611.36445",
+      "title": "Apollo World: Building Driveable Worlds at Scale",
+      "authors": "Chao Ban, Yangyang Chang, Kai Cheng, Yu Guo, Baicheng Li, Jixuan Li, Nengjia Li, Shuyuan Li, Shurui Liu, Ruilin Lu, Zhongchang Luo, Linwei Song, Mai Su, Hao Sun, Rihui Sun, Xiaolin Sun, Yufan Sun, Aoze Wang, Xingshuo Wang, Dong Wu, Huaxing Yang, Jing Yang, Weifeng Yao, Jin Yu, Jingni Yuan, Qishi Zhang, Baozhu Zhao, Mingze Zhao, Liang Wang, Ze Yang",
+      "affiliations": "Baidu",
+      "published_date": "2026-11-26",
+      "categories": "cs.CV, cs.AI, cs.RO",
+      "abstract": "Autonomous driving requires experience with rare and unfamiliar situations, as well as interactions that change in response to the vehicle's actions. Driving logs provide an essential foundation, but each recording captures only one realization of a scene: one route, one set of conditions, and one sequence of interactions. To model how these interactions unfold under different driving decisions, we introduce Apollo World, an agentic multimodal world model for autonomous driving. Apollo World builds an Agentic World in which traffic participants are modeled as interacting AI-driven agents. Each agent pursues its own goal and adapts its behavior to the ego vehicle and other agents. These interactions drive world evolution, while Generative World jointly produces the corresponding multi-view camera and LiDAR observations in causal order. Generation is conditioned on predicted agent states through either layouts or, where reconstructions are available, Gaussian renderings of the reconstructed scene, which provide captured geometry and appearance. Apollo World enables autonomy stacks to explore driving worlds beyond recorded experience through closed-loop interaction, from individual scenarios to continuous virtual rides analogous to complete robotaxi trips. Scenario-level interactions support focused exploration and learning in controlled driving situations; trip-level interactions support training and evaluation through sustained experience as decisions and their consequences unfold over an entire journey.",
+      "summary_cn": "百度提出的agentic多模态驾驶世界模型：把交通参与者建成各有目标、能响应自车与其他智能体的AI角色，交互推动世界演化，生成式世界再按因果顺序产出多视角相机与激光雷达观测，条件为布局或重建场景的高斯渲染。支持场景级与整段robotaxi行程级的闭环交互，让自驾栈探索日志之外的驾驶世界。",
+      "pdf_filename": "2611.36445.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "闭环仿真",
+        "自动驾驶",
+        "点云",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36445",
+      "search_text": "apollo world: building driveable worlds at scale 世界模型 闭环仿真 自动驾驶 点云 多模态 百度提出的agentic多模态驾驶世界模型：把交通参与者建成各有目标、能响应自车与其他智能体的ai角色，交互推动世界演化，生成式世界再按因果顺序产出多视角相机与激光雷达观测，条件为布局或重建场景的高斯渲染。支持场景级与整段robotaxi行程级的闭环交互，让自驾栈探索日志之外的驾驶世界。 autonomous driving requires experience with rare and unfamiliar situations, as well as interactions that change in response to the vehicle's actions. driving logs provide an essential foundation, but each recording captures only one realization of a scene: one route, one set of conditions, and one sequence of interactions. to model how these interactions unfold under different driving decisions, we introduce apollo world, an agentic multimodal world model for autonomous driving. apollo world builds an agentic world in which traffic participants are modeled as interacting ai-driven agents. each agent pursues its own goal and adapts its behavior to the ego vehicle and other agents. these interactions drive world evolution, while generative world jointly produces the corresponding multi-view camera and lidar observations in causal order. generation is conditioned on predicted agent states through either layouts or, where reconstructions are available, gaussian renderings of the reconstructed scene, which provide captured geometry and appearance. apollo world enables autonomy stacks to explore driving worlds beyond recorded experience through closed-loop interaction, from individual scenarios to continuous virtual rides analogous to complete robotaxi trips. scenario-level interactions support focused exploration and learning in controlled driving situations; trip-level interactions support training and evaluation through sustained experience as decisions and their consequences unfold over an entire journey. baidu chao ban, yangyang chang, kai cheng, yu guo, baicheng li, jixuan li, nengjia li, shuyuan li, shurui liu, ruilin lu, zhongchang luo, linwei song, mai su, hao sun, rihui sun, xiaolin sun, yufan sun, aoze wang, xingshuo wang, dong wu, huaxing yang, jing yang, weifeng yao, jin yu, jingni yuan, qishi zhang, baozhu zhao, mingze zhao, liang wang, ze yang cs.cv, cs.ai, cs.ro"
+    },
+    {
+      "arxiv_id": "2611.36424",
+      "title": "cuDNN Linear Attention: Optimized Mamba-2, GDN, GDP, KDA, and GDN-2 Kernels for NVIDIA GPUs",
+      "authors": "Joshua Park, Jingze Cui, Sherry Jiang, Mengyu Guo, Anerudhan Gopal, Vedaanta Agarwalla, Timmy Liu, Yu-Jung Chen, Yang Xu",
+      "affiliations": "NVIDIA",
+      "published_date": "2026-11-26",
+      "categories": "cs.CL",
+      "abstract": "Linear attention replaces the softmax attention of Transformers with a fixed-size recurrent state, so that the runtime of prefill grows linearly rather than quadratically with the sequence length and the runtime of every decode step is constant in it. Many recent models have adopted a hybrid architecture where some layers swap dense attention for linear attention variants. cuDNN now ships optimized fused kernels for five linear attention variants, Mamba-2, Gated DeltaNet (GDN), Gated DeltaProduct (GDP), Kimi Delta Attention (KDA), and Gated DeltaNet-2 (GDN-2), on Blackwell (SM100, SM103), covering the training forward and backward passes. All of the kernels are open source and ship in cuDNN at https://github.com/NVIDIA/cudnn-frontend. In this paper, we walk through the optimizations that produce speedups over the state-of-the-art baselines. We start the kernel design from a single persistent kernel per pass. Then, in low $B \\cdot H$ settings, where a grid of one CTA per (batch, head) pair does not cover the SMs, we use intra-card context parallelism (intra-card CP) or a split of the value dimension (split-$d_v$), both introduced by prior work in FlashQLA. We also fuse the other components that surround the linear attention operation in the block, the L2 normalization of the queries and keys and the gate and write-strength transforms, in both the forward and the backward pass. On GB200, the fused kernels for the four delta-rule variants run up to $7.1\\times$ faster than the reference Triton implementations in the forward pass and up to $8.1\\times$ in the backward pass, up to $3.2\\times$ faster than FlashQLA, and up to $6.1\\times$ faster than FlashKDA. The Mamba-2 kernels run up to $15.9\\times$ faster than FLA and up to $4.2\\times$ faster than mamba_ssm in the forward pass, and up to $6.9\\times$ and $5.5\\times$ in the backward pass.",
+      "summary_cn": "介绍cuDNN在Blackwell上开源的五种线性注意力融合内核（Mamba-2、GDN、GDP、KDA、GDN-2）前后向实现：单持久化内核、batch×head过小时用卡内上下文并行或value维切分，并把QK的L2归一化、门控与写强度变换融进同一block，快于现有基线。",
+      "pdf_filename": "2611.36424.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2611.36424",
+      "search_text": "cudnn linear attention: optimized mamba-2, gdn, gdp, kda, and gdn-2 kernels for nvidia gpus  介绍cudnn在blackwell上开源的五种线性注意力融合内核（mamba-2、gdn、gdp、kda、gdn-2）前后向实现：单持久化内核、batch×head过小时用卡内上下文并行或value维切分，并把qk的l2归一化、门控与写强度变换融进同一block，快于现有基线。 linear attention replaces the softmax attention of transformers with a fixed-size recurrent state, so that the runtime of prefill grows linearly rather than quadratically with the sequence length and the runtime of every decode step is constant in it. many recent models have adopted a hybrid architecture where some layers swap dense attention for linear attention variants. cudnn now ships optimized fused kernels for five linear attention variants, mamba-2, gated deltanet (gdn), gated deltaproduct (gdp), kimi delta attention (kda), and gated deltanet-2 (gdn-2), on blackwell (sm100, sm103), covering the training forward and backward passes. all of the kernels are open source and ship in cudnn at https://github.com/nvidia/cudnn-frontend. in this paper, we walk through the optimizations that produce speedups over the state-of-the-art baselines. we start the kernel design from a single persistent kernel per pass. then, in low $b \\cdot h$ settings, where a grid of one cta per (batch, head) pair does not cover the sms, we use intra-card context parallelism (intra-card cp) or a split of the value dimension (split-$d_v$), both introduced by prior work in flashqla. we also fuse the other components that surround the linear attention operation in the block, the l2 normalization of the queries and keys and the gate and write-strength transforms, in both the forward and the backward pass. on gb200, the fused kernels for the four delta-rule variants run up to $7.1\\times$ faster than the reference triton implementations in the forward pass and up to $8.1\\times$ in the backward pass, up to $3.2\\times$ faster than flashqla, and up to $6.1\\times$ faster than flashkda. the mamba-2 kernels run up to $15.9\\times$ faster than fla and up to $4.2\\times$ faster than mamba_ssm in the forward pass, and up to $6.9\\times$ and $5.5\\times$ in the backward pass. nvidia joshua park, jingze cui, sherry jiang, mengyu guo, anerudhan gopal, vedaanta agarwalla, timmy liu, yu-jung chen, yang xu cs.cl"
+    },
+    {
+      "arxiv_id": "2611.36334",
+      "title": "BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving",
+      "authors": "Chaokang Jiang, Yucai Bai, Peng Zhou, Frank Zhang",
+      "affiliations": "Robert Bosch GmbH",
+      "published_date": "2026-11-26",
+      "categories": "cs.CV, cs.AI",
+      "abstract": "Closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3D geometric coherence across overlapping views, remain visually stable over multi-minute rollouts, respond faithfully to counterfactual maneuvers, and run at real-time sensor rates. We present BoschDreams-7V, a controllable seven-camera world model that decouples physical state evolution from neural sensor synthesis. An explicit 3D simulator advances traffic dynamics and projects HDMap vectors and oriented 3D bounding boxes into each calibrated camera. This lets a 28-block causal Diffusion Transformer focus on photorealistic rendering over a sparse 7-edge (14-directed-edge) physical rig adjacency graph. A four-stage curriculum progresses from a bidirectional surround teacher and a block-causal student through few-step self-forcing distillation to Antiphon Forcing. This final stage combines a Layout-Aware Kernel Score (LAK) with role-decoupled writer and denoiser low-rank adapters and decoder vector-Jacobian memory backpropagation to resolve inter-role gradient conflict. Paired with exact in-place rotary position rebasing and compiled FP8 kernels, BoschDreams-7V delivers two operating points on a 600-scene surround benchmark. In the real-time 480p 1-step tier, it streams seven cameras synchronously at 10.85 FPS per camera (exceeding the 10 Hz camera clock) with 80.19 seven-view FVD, 7.02 m ego-trajectory ADE, and 119.53 late-window FVD (-68.0% vs. Stage III). In the high-fidelity 720p 4-step tier, it achieves 84.35 seven-view FVD (99.67 late-window FVD), 4.90 m ADE, and 380.50 cross-view LoFTR matches. As a stochastic flow-bridge fixer, it improves degraded 3D Gaussian Splatting renders by a mean of +1.26 dB PSNR (up to +2.12 dB) while reducing FID by 29.6% (up to 38.0%), FVD by 34.7% (up to 45.7%), and BEV feature distance (FBD) by 17.5% (up to 25.6%).",
+      "summary_cn": "博世七路环视视频世界模型，把物理状态演化与神经合成解耦：显式3D仿真器推进交通并投影HDMap与3D框，因果DiT在稀疏七相机邻接图上做照片级渲染，经四阶段课程到Antiphon Forcing与FP8内核。480p单步档位每相机10.85FPS同步输出七路视频，超过10Hz相机时钟，可驱动闭环回放。",
+      "pdf_filename": "2611.36334.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "世界模型",
+        "闭环仿真",
+        "自动驾驶",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36334",
+      "search_text": "boschdreams-7v: controllable surround-view video world model for long-horizon autonomous driving 3dgs 世界模型 闭环仿真 自动驾驶 仿真器 博世七路环视视频世界模型，把物理状态演化与神经合成解耦：显式3d仿真器推进交通并投影hdmap与3d框，因果dit在稀疏七相机邻接图上做照片级渲染，经四阶段课程到antiphon forcing与fp8内核。480p单步档位每相机10.85fps同步输出七路视频，超过10hz相机时钟，可驱动闭环回放。 closed-loop validation of autonomous driving requires surround-camera video streams that preserve 3d geometric coherence across overlapping views, remain visually stable over multi-minute rollouts, respond faithfully to counterfactual maneuvers, and run at real-time sensor rates. we present boschdreams-7v, a controllable seven-camera world model that decouples physical state evolution from neural sensor synthesis. an explicit 3d simulator advances traffic dynamics and projects hdmap vectors and oriented 3d bounding boxes into each calibrated camera. this lets a 28-block causal diffusion transformer focus on photorealistic rendering over a sparse 7-edge (14-directed-edge) physical rig adjacency graph. a four-stage curriculum progresses from a bidirectional surround teacher and a block-causal student through few-step self-forcing distillation to antiphon forcing. this final stage combines a layout-aware kernel score (lak) with role-decoupled writer and denoiser low-rank adapters and decoder vector-jacobian memory backpropagation to resolve inter-role gradient conflict. paired with exact in-place rotary position rebasing and compiled fp8 kernels, boschdreams-7v delivers two operating points on a 600-scene surround benchmark. in the real-time 480p 1-step tier, it streams seven cameras synchronously at 10.85 fps per camera (exceeding the 10 hz camera clock) with 80.19 seven-view fvd, 7.02 m ego-trajectory ade, and 119.53 late-window fvd (-68.0% vs. stage iii). in the high-fidelity 720p 4-step tier, it achieves 84.35 seven-view fvd (99.67 late-window fvd), 4.90 m ade, and 380.50 cross-view loftr matches. as a stochastic flow-bridge fixer, it improves degraded 3d gaussian splatting renders by a mean of +1.26 db psnr (up to +2.12 db) while reducing fid by 29.6% (up to 38.0%), fvd by 34.7% (up to 45.7%), and bev feature distance (fbd) by 17.5% (up to 25.6%). robert bosch gmbh chaokang jiang, yucai bai, peng zhou, frank zhang cs.cv, cs.ai"
+    },
+    {
+      "arxiv_id": "2611.36200",
+      "title": "Fuel-Efficient Control Barrier Function-Embedded Model Predictive Control for Autonomous Spacecraft Rendezvous and Docking",
+      "authors": "Sabire Betul Cinar, Ege C. Altunkaya, Abdulbaki Sanlan, Emre Koyuncu, Ibrahim Ozkol",
+      "affiliations": "Istanbul Technical University",
+      "published_date": "2026-11-26",
+      "categories": "eess.SY",
+      "abstract": "Autonomous spacecraft rendezvous and docking with a rotating target requires the chaser to track a moving docking port while satisfying time-varying safety and actuator constraints. The problem is further complicated by uncertainty in the target attitude and angular rate, which directly affects the line-of-sight (LoS) corridor. This work proposes a robust control barrier function-embedded model predictive control framework for planar rendezvous and docking. Relative motion is modeled in the LVLH frame, while a backstepping-based tracking objective regulates position and velocity with respect to the moving docking port. The rotating LoS corridor is enforced over the MPC prediction horizon using relative-degree-two exponential control barrier functions. Target-orientation uncertainty is handled by contracting the admissible LoS corridor according to the propagated uncertainty bound, without altering the nominal prediction model. Closed-loop simulations with nonlinear relative dynamics show that the controller maintains LoS safety, respects thrust limits, and drives the chaser toward the desired docking condition despite increasing orientation uncertainty.",
+      "summary_cn": "面向旋转目标交会对接的平面控制方法：在LVLH系用反步法跟踪运动对接端口，并以相对二阶指数控制障碍函数在整个预测时域内约束视线走廊，按目标姿态不确定度界收缩可行走廊而不改标称预测模型。闭环仿真中在推力受限、姿态不确定性增大时仍保持视线安全并逼近对接条件。",
+      "pdf_filename": "2611.36200.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "闭环仿真"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.36200",
+      "search_text": "fuel-efficient control barrier function-embedded model predictive control for autonomous spacecraft rendezvous and docking 闭环仿真 面向旋转目标交会对接的平面控制方法：在lvlh系用反步法跟踪运动对接端口，并以相对二阶指数控制障碍函数在整个预测时域内约束视线走廊，按目标姿态不确定度界收缩可行走廊而不改标称预测模型。闭环仿真中在推力受限、姿态不确定性增大时仍保持视线安全并逼近对接条件。 autonomous spacecraft rendezvous and docking with a rotating target requires the chaser to track a moving docking port while satisfying time-varying safety and actuator constraints. the problem is further complicated by uncertainty in the target attitude and angular rate, which directly affects the line-of-sight (los) corridor. this work proposes a robust control barrier function-embedded model predictive control framework for planar rendezvous and docking. relative motion is modeled in the lvlh frame, while a backstepping-based tracking objective regulates position and velocity with respect to the moving docking port. the rotating los corridor is enforced over the mpc prediction horizon using relative-degree-two exponential control barrier functions. target-orientation uncertainty is handled by contracting the admissible los corridor according to the propagated uncertainty bound, without altering the nominal prediction model. closed-loop simulations with nonlinear relative dynamics show that the controller maintains los safety, respects thrust limits, and drives the chaser toward the desired docking condition despite increasing orientation uncertainty. istanbul technical university sabire betul cinar, ege c. altunkaya, abdulbaki sanlan, emre koyuncu, ibrahim ozkol eess.sy"
+    },
+    {
+      "arxiv_id": "2611.35962",
+      "title": "Deep Dive into Identity and Cloth-Aware Modeling: Review of Techniques and Datasets for 2D-to-3D Human Reconstruction",
+      "authors": "Gulraiz Khan, Kevin Pimbblet, Kenneth Y. Wertheim",
+      "affiliations": "University of Hull",
+      "published_date": "2026-11-26",
+      "categories": "cs.CV",
+      "abstract": "3D human reconstruction from 2D images has become a growing field and has attracted re searchers from many disciplines. 3D reconstruction has wide applications in multimedia, gaming, medical, and education. Advances in facial landmark detection, pose estimation, and parametric mesh generation have improved 3D reconstruction. Achieving high performance and fidelity in 3D human reconstruction in the presence of occlusion requires advanced methods. These methods include 3D Gaussian Splatting, and diffusion-based priors. Recently, vision-language models (VLMs) are beginning to supervise and verify reconstruction through natural-language feedback rather than purely geometric losses. This survey provides a comprehensive, pipeline-level review of identity- and cloth-aware 3D human reconstruction. In this re view, we traced the evolution from parametric mesh models (e.g., SMPL) and implicit and voxel functions to VLM-based 3D reconstruction engines. To the best of our knowledge, no prior surveys have taken this systematic approach. We followed a systematic four-stage review methodology. (1) Searching and filtering the 92 systems across six categories: face- and body-level feature prior extraction (age, gender, pose, and landmarks), identity-aware reconstruction, cloth-aware modeling, generative and splatting-based methods, VLM-based reconstruction, and benchmark datasets for 3D human reconstruction. (2) Comparison based on fidelity, real-time appli cability, and hardware constraints. (3) Trade-off analysis based on fidelity versus real-time ability, identity preservation versus generalization. (4) Finally, we identify six open challenges that must be addressed in the field of 3D human reconstruction for real-world applicability of 3D human reconstruction systems.",
+      "summary_cn": "系统综述身份与服装感知的2D到3D人体重建，按四阶段流程筛出92个系统，覆盖面部与身体先验提取、身份感知重建、服装建模、生成式与高斯泼溅方法、VLM反馈式重建及基准数据集，梳理从SMPL参数化模型、隐式与体素表示到VLM驱动重建引擎的演进，并指出遮挡下的保真度仍是主要瓶颈。",
+      "pdf_filename": "2611.35962.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "3DGS",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.35962",
+      "search_text": "deep dive into identity and cloth-aware modeling: review of techniques and datasets for 2d-to-3d human reconstruction 3dgs 多模态 系统综述身份与服装感知的2d到3d人体重建，按四阶段流程筛出92个系统，覆盖面部与身体先验提取、身份感知重建、服装建模、生成式与高斯泼溅方法、vlm反馈式重建及基准数据集，梳理从smpl参数化模型、隐式与体素表示到vlm驱动重建引擎的演进，并指出遮挡下的保真度仍是主要瓶颈。 3d human reconstruction from 2d images has become a growing field and has attracted re searchers from many disciplines. 3d reconstruction has wide applications in multimedia, gaming, medical, and education. advances in facial landmark detection, pose estimation, and parametric mesh generation have improved 3d reconstruction. achieving high performance and fidelity in 3d human reconstruction in the presence of occlusion requires advanced methods. these methods include 3d gaussian splatting, and diffusion-based priors. recently, vision-language models (vlms) are beginning to supervise and verify reconstruction through natural-language feedback rather than purely geometric losses. this survey provides a comprehensive, pipeline-level review of identity- and cloth-aware 3d human reconstruction. in this re view, we traced the evolution from parametric mesh models (e.g., smpl) and implicit and voxel functions to vlm-based 3d reconstruction engines. to the best of our knowledge, no prior surveys have taken this systematic approach. we followed a systematic four-stage review methodology. (1) searching and filtering the 92 systems across six categories: face- and body-level feature prior extraction (age, gender, pose, and landmarks), identity-aware reconstruction, cloth-aware modeling, generative and splatting-based methods, vlm-based reconstruction, and benchmark datasets for 3d human reconstruction. (2) comparison based on fidelity, real-time appli cability, and hardware constraints. (3) trade-off analysis based on fidelity versus real-time ability, identity preservation versus generalization. (4) finally, we identify six open challenges that must be addressed in the field of 3d human reconstruction for real-world applicability of 3d human reconstruction systems. university of hull gulraiz khan, kevin pimbblet, kenneth y. wertheim cs.cv"
+    },
+    {
+      "arxiv_id": "2611.35682",
+      "title": "CrashDojo: Accident-Grounded World Models as Closed-Loop Safety Examiners for Autonomous Driving Planners",
+      "authors": "Bowen Jing, Haoyun Tang, Ruiyang Hao, Chenchen Ge, Weitao Zhou, Haibao Yu",
+      "affiliations": "Tuojing AI; Xi'an Jiaotong University; King's College London; Southeast University; Beijing Simple AI Technology; The University of Hong Kong",
+      "published_date": "2026-11-26",
+      "categories": "cs.RO",
+      "abstract": "Evaluating autonomous-driving planners requires safety-critical traffic interactions that are rarely encountered in recorded data. Guided traffic generators can induce collisions and adapt to ego responses, but a collision objective alone does not fully specify the interaction being tested: which actor initiates the conflict, what maneuver it performs, and how strongly it intervenes. Accident evidence can inform these choices, yet closed-loop execution introduces a further challenge: fixed trajectories cannot adapt to the ego response, while unconstrained replanning may alter the intended maneuver and its timing. We present CrashDojo, which connects accident-grounded interaction selection to persistent request-guided control of a frozen traffic world model. Road structure, participant roles, and accident evidence rank candidate actor-mechanism requests, fixing the selected actor, maneuver parameters, and timing before rollout. Geometry-specific objectives guide target motion on the original request clock, while contextual motion references and observed ego-target proximity modulate contact pressure during execution. Candidate checks assess executable trajectory prefixes. Across five planners on 100 nuScenes and 100 nuPlan scenes, CrashDojo matches or exceeds SAFE-SIM in initial-target contact in three of four dataset-planner groups while reducing target-background contact and target body off-road rates in all four. Motion-distribution comparisons and a separate three-seed component study further characterize the generated encounters.",
+      "summary_cn": "把真实事故证据接入冻结的交通世界模型：先按道路结构、参与者角色与事故记录排序\"谁发起冲突、做什么机动、何时介入\"的请求，再在原始时钟上用几何目标与上下文参考调制接触压力，实现可复现的闭环安全关键场景生成。nuScenes与nuPlan上五个规划器中三组的首次碰撞率不低于SAFE-SIM。",
+      "pdf_filename": "2611.35682.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "闭环仿真",
+        "规划",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.35682",
+      "search_text": "crashdojo: accident-grounded world models as closed-loop safety examiners for autonomous driving planners 世界模型 闭环仿真 规划 自动驾驶 把真实事故证据接入冻结的交通世界模型：先按道路结构、参与者角色与事故记录排序\"谁发起冲突、做什么机动、何时介入\"的请求，再在原始时钟上用几何目标与上下文参考调制接触压力，实现可复现的闭环安全关键场景生成。nuscenes与nuplan上五个规划器中三组的首次碰撞率不低于safe-sim。 evaluating autonomous-driving planners requires safety-critical traffic interactions that are rarely encountered in recorded data. guided traffic generators can induce collisions and adapt to ego responses, but a collision objective alone does not fully specify the interaction being tested: which actor initiates the conflict, what maneuver it performs, and how strongly it intervenes. accident evidence can inform these choices, yet closed-loop execution introduces a further challenge: fixed trajectories cannot adapt to the ego response, while unconstrained replanning may alter the intended maneuver and its timing. we present crashdojo, which connects accident-grounded interaction selection to persistent request-guided control of a frozen traffic world model. road structure, participant roles, and accident evidence rank candidate actor-mechanism requests, fixing the selected actor, maneuver parameters, and timing before rollout. geometry-specific objectives guide target motion on the original request clock, while contextual motion references and observed ego-target proximity modulate contact pressure during execution. candidate checks assess executable trajectory prefixes. across five planners on 100 nuscenes and 100 nuplan scenes, crashdojo matches or exceeds safe-sim in initial-target contact in three of four dataset-planner groups while reducing target-background contact and target body off-road rates in all four. motion-distribution comparisons and a separate three-seed component study further characterize the generated encounters. tuojing ai; xi'an jiaotong university; king's college london; southeast university; beijing simple ai technology; the university of hong kong bowen jing, haoyun tang, ruiyang hao, chenchen ge, weitao zhou, haibao yu cs.ro"
+    },
+    {
+      "arxiv_id": "2611.35382",
+      "title": "SSF-GS: Steady-State Filtered Densification for Efficient 3D Gaussian Splatting",
+      "authors": "Yongjae Lee, Abhay Kumar Yadav, Rama Chellappa, Deliang Fan",
+      "affiliations": "Arizona State University; Johns Hopkins University",
+      "published_date": "2026-11-26",
+      "categories": "cs.CV",
+      "abstract": "Adaptive density control in 3D Gaussian Splatting (3DGS) allocates scene capacity by splitting or cloning Gaussians whose recent gradients exceed a threshold. However, a gradient signal that temporarily exceeds the densification threshold does not necessarily indicate a persistent need for additional capacity, and acting on such signals can create unnecessary Gaussians and increase training cost. We introduce SSF-GS, a plug-and-play steady-state filter (SSF) that withholds the backbone's density-control decisions while signals remain unsettled. SSF combines signal smoothing with normalized consecutive-window validation, allowing Gaussian parameters to be further optimized so that high gradient signals more reliably indicate a persistent rather than temporary need for additional capacity. This suppresses unnecessary intermediate Gaussian generation, reducing the final Gaussian count and memory pressure. Results across MipNeRF360, Tanks&Temples, and Deep Blending show that SSF reduces the final Gaussian count by 17.9%-30.6%, peak GPU memory by 8.5%-11.8%, and training time by 6.2%-14.3% relative to vanilla 3DGS, with comparable or higher PSNR. SSF also complements existing efficient training methods, providing additional training-time reduction with modest rendering quality change on accelerated backbones, e.g., enabling FastGS+AdpSplit+SSF to train on MipNeRF360 in 250 seconds (-82.1% relative to vanilla 3DGS's 1,400 seconds). Extensions to dynamic and sparse-view reconstruction demonstrate its applicability to methods that employ signal-based densification across diverse training settings.",
+      "summary_cn": "提出即插即用的稳态滤波模块，先用信号平滑与连续窗口归一化验证3DGS致密化梯度是否持续超阈再放行克隆或分裂，避免瞬时梯度制造冗余高斯。MipNeRF360等上高斯数减少17.9%–30.6%、峰值显存降8.5%–11.8%、训练时间降6.2%–14.3%，PSNR不降。",
+      "pdf_filename": "2611.35382.pdf",
+      "crawled_date": "2026-11-30",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "前馈3D重建",
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.35382",
+      "search_text": "ssf-gs: steady-state filtered densification for efficient 3d gaussian splatting 前馈3d重建 3dgs 提出即插即用的稳态滤波模块，先用信号平滑与连续窗口归一化验证3dgs致密化梯度是否持续超阈再放行克隆或分裂，避免瞬时梯度制造冗余高斯。mipnerf360等上高斯数减少17.9%–30.6%、峰值显存降8.5%–11.8%、训练时间降6.2%–14.3%，psnr不降。 adaptive density control in 3d gaussian splatting (3dgs) allocates scene capacity by splitting or cloning gaussians whose recent gradients exceed a threshold. however, a gradient signal that temporarily exceeds the densification threshold does not necessarily indicate a persistent need for additional capacity, and acting on such signals can create unnecessary gaussians and increase training cost. we introduce ssf-gs, a plug-and-play steady-state filter (ssf) that withholds the backbone's density-control decisions while signals remain unsettled. ssf combines signal smoothing with normalized consecutive-window validation, allowing gaussian parameters to be further optimized so that high gradient signals more reliably indicate a persistent rather than temporary need for additional capacity. this suppresses unnecessary intermediate gaussian generation, reducing the final gaussian count and memory pressure. results across mipnerf360, tanks&temples, and deep blending show that ssf reduces the final gaussian count by 17.9%-30.6%, peak gpu memory by 8.5%-11.8%, and training time by 6.2%-14.3% relative to vanilla 3dgs, with comparable or higher psnr. ssf also complements existing efficient training methods, providing additional training-time reduction with modest rendering quality change on accelerated backbones, e.g., enabling fastgs+adpsplit+ssf to train on mipnerf360 in 250 seconds (-82.1% relative to vanilla 3dgs's 1,400 seconds). extensions to dynamic and sparse-view reconstruction demonstrate its applicability to methods that employ signal-based densification across diverse training settings. arizona state university; johns hopkins university yongjae lee, abhay kumar yadav, rama chellappa, deliang fan cs.cv"
+    },
     {
       "arxiv_id": "2611.34944",
       "title": "AnyCam: Anything Can Represent Camera for Video Generation",
