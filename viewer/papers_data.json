@@ -1,86 +1,91 @@
 {
-  "count": 2726,
+  "count": 2754,
   "crawled_date_min": "2026-06-17",
-  "crawled_date_max": "2026-12-11",
+  "crawled_date_max": "2026-12-14",
   "published_date_min": "2025-12-08",
-  "published_date_max": "2026-12-10",
+  "published_date_max": "2026-12-11",
   "rating_counts": {
-    "S": 807,
-    "A": 955,
-    "B": 453,
-    "C": 511,
+    "S": 814,
+    "A": 960,
+    "B": 455,
+    "C": 525,
     "": 0
   },
   "tags": [
     {
       "name": "3DGS",
-      "count": 546,
+      "count": 550,
       "group": "3DGS/4DGS"
     },
     {
       "name": "规划",
-      "count": 515,
+      "count": 521,
       "group": "世界模型与仿真"
     },
     {
       "name": "自动驾驶",
-      "count": 469,
+      "count": 472,
       "group": "通用"
     },
     {
       "name": "世界模型",
-      "count": 430,
+      "count": 431,
       "group": "世界模型与仿真"
     },
     {
       "name": "闭环仿真",
-      "count": 418,
+      "count": 423,
       "group": "世界模型与仿真"
     },
     {
       "name": "多模态",
-      "count": 379,
+      "count": 386,
       "group": "通用"
     },
     {
       "name": "大语言模型",
-      "count": 273,
+      "count": 275,
       "group": "通用"
     },
     {
       "name": "点云",
-      "count": 192,
+      "count": 196,
       "group": "通用"
     },
     {
       "name": "强化学习",
-      "count": 180,
+      "count": 184,
       "group": "世界模型与仿真"
     },
     {
       "name": "前馈3D重建",
-      "count": 180,
+      "count": 184,
       "group": "前馈3D重建"
     },
     {
       "name": "具身智能",
-      "count": 155,
+      "count": 157,
       "group": "通用"
     },
     {
       "name": "仿真器",
-      "count": 155,
+      "count": 156,
       "group": "通用"
     },
     {
       "name": "场景压缩",
-      "count": 114,
+      "count": 116,
       "group": "3DGS/4DGS"
     },
     {
       "name": "扩散模型",
-      "count": 92,
+      "count": 94,
       "group": "世界模型与仿真"
+    },
+    {
+      "name": "4DGS",
+      "count": 81,
+      "group": "3DGS/4DGS"
     },
     {
       "name": "视频生成",
@@ -88,13 +93,8 @@
       "group": "世界模型与仿真"
     },
     {
-      "name": "4DGS",
-      "count": 80,
-      "group": "3DGS/4DGS"
-    },
-    {
       "name": "深度估计",
-      "count": 73,
+      "count": 74,
       "group": "前馈3D重建"
     },
     {
@@ -129,12 +129,12 @@
     },
     {
       "name": "生成式仿真",
-      "count": 29,
+      "count": 30,
       "group": "世界模型与仿真"
     },
     {
       "name": "地形重建",
-      "count": 23,
+      "count": 24,
       "group": "地面重建"
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "name": "多视角立体",
-      "count": 14,
+      "count": 15,
       "group": "前馈3D重建"
     },
     {
@@ -639,6 +639,557 @@
     }
   ],
   "papers": [
+    {
+      "arxiv_id": "2612.19032",
+      "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "authors": "Juncheng Mu, Chengyu Bai, Longfei Li, Chenxiao Zhang, Youliang Zhang, Shaoting Qiao, Heyuan Yao, Hao Luo, Zhilong Zhang, Guanghao Li, Shanghang Zhang, Boyi Li, Huazhe Xu, Qian Wang",
+      "affiliations": "ByteDance Seed; Tsinghua University; Peking University; The Chinese University of Hong Kong",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual event, preserving the native joint generation paradigm of pretrained video models. An inverse dynamics model compiles each visual plan into compact, action-grounded memory, which a vision-language-action expert reuses for high-frequency feedback control. This design decouples the semantic horizon of visual planning from the frequency of physical execution. With only approximately 20 hours of target-embodiment adaptation data, the MiniMax H3 video expert achieves 88.13% visual instruction following on RoboDojo-Open. VTA achieves 83.8% success on RoboTwin Clean2Random and 81% across five unseen real-world tasks without task-specific fine-tuning. Compared with GPT-6 Astra direct control, VTA achieves comparable success (81% vs. 84%) with an approximately 36x speedup, reducing average task completion time from approximately 15 minutes to 25 seconds. Beyond execution, visual thought serves as a reusable interface for multimodal in-context learning, dense reward guidance, and synthetic demonstration generation. These results suggest that broad manipulation knowledge can be acquired through large-scale video pretraining and grounded in efficient robot control with limited embodiment-specific data.",
+      "summary_cn": "把预训练视频基础模型落地为机器人操作策略：以视觉思维这一稠密时空表征把任务拆成语义子任务并各自想象为完整视觉事件，逆动力学模型把视觉计划编译成动作记忆，由视觉语言动作专家复用做高频反馈控制，语义规划与执行频率解耦，仅约 20 小时目标域数据即可泛化。",
+      "pdf_filename": "2612.19032.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "规划",
+        "多模态",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.19032",
+      "search_text": "visual thought action model: grounding video foundation models for generalizable robot manipulation 闭环仿真 规划 多模态 具身智能 把预训练视频基础模型落地为机器人操作策略：以视觉思维这一稠密时空表征把任务拆成语义子任务并各自想象为完整视觉事件，逆动力学模型把视觉计划编译成动作记忆，由视觉语言动作专家复用做高频反馈控制，语义规划与执行频率解耦，仅约 20 小时目标域数据即可泛化。 powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. yet visual instruction following does not directly translate into effective closed-loop robot control. we introduce visual thought action (vta), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. vta organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual event, preserving the native joint generation paradigm of pretrained video models. an inverse dynamics model compiles each visual plan into compact, action-grounded memory, which a vision-language-action expert reuses for high-frequency feedback control. this design decouples the semantic horizon of visual planning from the frequency of physical execution. with only approximately 20 hours of target-embodiment adaptation data, the minimax h3 video expert achieves 88.13% visual instruction following on robodojo-open. vta achieves 83.8% success on robotwin clean2random and 81% across five unseen real-world tasks without task-specific fine-tuning. compared with gpt-6 astra direct control, vta achieves comparable success (81% vs. 84%) with an approximately 36x speedup, reducing average task completion time from approximately 15 minutes to 25 seconds. beyond execution, visual thought serves as a reusable interface for multimodal in-context learning, dense reward guidance, and synthetic demonstration generation. these results suggest that broad manipulation knowledge can be acquired through large-scale video pretraining and grounded in efficient robot control with limited embodiment-specific data. bytedance seed; tsinghua university; peking university; the chinese university of hong kong juncheng mu, chengyu bai, longfei li, chenxiao zhang, youliang zhang, shaoting qiao, heyuan yao, hao luo, zhilong zhang, guanghao li, shanghang zhang, boyi li, huazhe xu, qian wang cs.ro"
+    },
+    {
+      "arxiv_id": "2612.18902",
+      "title": "Mobility-Aware Dependent Task Offloading in Edge Computing: A Digital Twin-Assisted Reinforcement Learning Approach",
+      "authors": "Xiangchun Chen, Jiannong Cao, Yuvraj Sahni, Mingjin Zhang, Zhixuan Liang, Lei Yang",
+      "affiliations": "The Hong Kong Polytechnic University, Hung Hom, Hong Kong, China; South China University of Technology, Guangzhou, China",
+      "published_date": "2026-12-11",
+      "categories": "cs.DC",
+      "abstract": "Collaborative edge computing (CEC) has emerged as a promising paradigm, enabling edge nodes to collaborate and execute tasks from end devices. Task offloading is a fundamental problem in CEC that decides when and where tasks are executed upon the arrival of tasks. However, the mobility of users often results in unstable connections, leading to network failures and resource underutilization. Existing works have not adequately addressed joint mobility-aware dependent task offloading and network flow scheduling, resulting in network congestion and suboptimal performance. To address this, we formulate an online joint mobility-aware dependent task offloading and bandwidth allocation problem, to improve the quality of service by reducing task completion time and energy consumption. We introduce a Mobility-aware Digital Twin-assisted Deep Reinforcement Learning (MDT-DRL) algorithm. Our digital twin model equips the reinforcement learning process by providing future states of mobile users, enabling efficient offloading plans for adapting to the mobile CEC system. Experimental results on real-world and synthetic datasets show that MDT-DRL surpasses state-of-the-art baselines on average task completion time and energy consumption.",
+      "summary_cn": "针对协作边缘计算中用户移动导致连接不稳、任务依赖与流调度割裂的问题，联合建模移动感知的依赖任务卸载与带宽分配，并用数字孪生预测用户未来状态辅助深度强化学习在线决策，以降低任务完成时间与能耗，在仿真中优于已有卸载与调度方案。",
+      "pdf_filename": "2612.18902.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18902",
+      "search_text": "mobility-aware dependent task offloading in edge computing: a digital twin-assisted reinforcement learning approach 强化学习 针对协作边缘计算中用户移动导致连接不稳、任务依赖与流调度割裂的问题，联合建模移动感知的依赖任务卸载与带宽分配，并用数字孪生预测用户未来状态辅助深度强化学习在线决策，以降低任务完成时间与能耗，在仿真中优于已有卸载与调度方案。 collaborative edge computing (cec) has emerged as a promising paradigm, enabling edge nodes to collaborate and execute tasks from end devices. task offloading is a fundamental problem in cec that decides when and where tasks are executed upon the arrival of tasks. however, the mobility of users often results in unstable connections, leading to network failures and resource underutilization. existing works have not adequately addressed joint mobility-aware dependent task offloading and network flow scheduling, resulting in network congestion and suboptimal performance. to address this, we formulate an online joint mobility-aware dependent task offloading and bandwidth allocation problem, to improve the quality of service by reducing task completion time and energy consumption. we introduce a mobility-aware digital twin-assisted deep reinforcement learning (mdt-drl) algorithm. our digital twin model equips the reinforcement learning process by providing future states of mobile users, enabling efficient offloading plans for adapting to the mobile cec system. experimental results on real-world and synthetic datasets show that mdt-drl surpasses state-of-the-art baselines on average task completion time and energy consumption. the hong kong polytechnic university, hung hom, hong kong, china; south china university of technology, guangzhou, china xiangchun chen, jiannong cao, yuvraj sahni, mingjin zhang, zhixuan liang, lei yang cs.dc"
+    },
+    {
+      "arxiv_id": "2612.18889",
+      "title": "MALiBU3D: A Multitask Aerial LiDAR Benchmark for Large-Scale 3D Scene Understanding",
+      "authors": "Louis Geist, Elliot Vincent, Mohamed Ali Chebbi, Anatol Garioud, Nicolas Gonthier, Sébastien Giordano, Nicolas David, Jan Dirk Wegner, Loic Landrieu, Damien Robert",
+      "affiliations": "LIGM, CNRS, Univ Gustave Eiffel, ENPC, IP Paris, France; EcoVision Lab, University of Zurich; LASTIG, Géodata Paris, Univ Gustave Eiffel, IGN; IGN, France",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "We introduce MALiBU3D, a large-scale multitask benchmark spanning 2,213 km$^2$ across metropolitan France and comprising 59.5 billion LiDAR points, each annotated for five tasks: land-cover segmentation, forest-cover segmentation, natural-habitat distribution estimation, road-network prediction, and elevation regression. We benchmark six established 3D architectures across these tasks, and investigate the potential of MALiBU3D for training ALS foundation models through supervised multitask and self-supervised pretraining. We find that simple linear probes on frozen backbones approach fully supervised state-of-the-art performance across five external datasets. Despite the abundance and diversity of available annotations, self-supervised pretraining often yields more transferable representations than multitask supervision. These results establish MALiBU3D as both a comprehensive benchmark for 3D architectures and a large-scale training ground for transferable ALS representations. The dataset, codebase, and trained models are available at https://louisgeist.github.io/malibu.",
+      "summary_cn": "发布覆盖法国本土 2213 平方公里、595 亿点的航空 LiDAR 多任务基准，每点标注土地覆盖、森林覆盖、生境分布、路网预测与高程回归五项任务；评测六种 3D 架构，发现冻结骨干的线性探测即可接近五个外部数据集的全监督 SOTA，且自监督预训练表征比多任务监督更可迁移。",
+      "pdf_filename": "2612.18889.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18889",
+      "search_text": "malibu3d: a multitask aerial lidar benchmark for large-scale 3d scene understanding 点云 发布覆盖法国本土 2213 平方公里、595 亿点的航空 lidar 多任务基准，每点标注土地覆盖、森林覆盖、生境分布、路网预测与高程回归五项任务；评测六种 3d 架构，发现冻结骨干的线性探测即可接近五个外部数据集的全监督 sota，且自监督预训练表征比多任务监督更可迁移。 we introduce malibu3d, a large-scale multitask benchmark spanning 2,213 km$^2$ across metropolitan france and comprising 59.5 billion lidar points, each annotated for five tasks: land-cover segmentation, forest-cover segmentation, natural-habitat distribution estimation, road-network prediction, and elevation regression. we benchmark six established 3d architectures across these tasks, and investigate the potential of malibu3d for training als foundation models through supervised multitask and self-supervised pretraining. we find that simple linear probes on frozen backbones approach fully supervised state-of-the-art performance across five external datasets. despite the abundance and diversity of available annotations, self-supervised pretraining often yields more transferable representations than multitask supervision. these results establish malibu3d as both a comprehensive benchmark for 3d architectures and a large-scale training ground for transferable als representations. the dataset, codebase, and trained models are available at https://louisgeist.github.io/malibu. ligm, cnrs, univ gustave eiffel, enpc, ip paris, france; ecovision lab, university of zurich; lastig, géodata paris, univ gustave eiffel, ign; ign, france louis geist, elliot vincent, mohamed ali chebbi, anatol garioud, nicolas gonthier, sébastien giordano, nicolas david, jan dirk wegner, loic landrieu, damien robert cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18784",
+      "title": "A Transformer-Based Architecture for Reinforcement Learning in Tales of Tribute",
+      "authors": "Dominik Budzki, Jakub Kowalski",
+      "affiliations": "Institute of Computer Science, University of Wrocław, Poland",
+      "published_date": "2026-12-11",
+      "categories": "cs.AI",
+      "abstract": "Collectible Card Games (CCGs) are challenging environments for Artificial Intelligence due to hidden information, stochastic card draws, large action spaces, and long-term strategic dependencies. This paper presents the reinforcement learning agent for CCG that employs a transformer-based architecture to reason over embedded representations of game states and legal actions. Our experimental domain is Scripts of Tribute, a computational framework used in the Tales of Tribute AI Competition, organized annually with the IEEE Conference on Games. Experimental results show that our agent outperforms previously published purely neural-network-based agent for this game, and achieves competitive performance against strong search-based agents. This indicates that transformer-based reinforcement learning is a promising direction for Tales of Tribute and similar CCG environments.",
+      "summary_cn": "面向集换式卡牌游戏 Tales of Tribute，提出基于 Transformer 的强化学习 agent，对嵌入的游戏状态与合法动作表示做推理，以应对隐藏信息、随机抽牌与长程策略依赖等挑战，在 Scripts of Tribute 竞赛框架中训练与评测，优于此前纯神经网络方案，并与强搜索型 agent 竞争力相当。",
+      "pdf_filename": "2612.18784.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18784",
+      "search_text": "a transformer-based architecture for reinforcement learning in tales of tribute 强化学习 面向集换式卡牌游戏 tales of tribute，提出基于 transformer 的强化学习 agent，对嵌入的游戏状态与合法动作表示做推理，以应对隐藏信息、随机抽牌与长程策略依赖等挑战，在 scripts of tribute 竞赛框架中训练与评测，优于此前纯神经网络方案，并与强搜索型 agent 竞争力相当。 collectible card games (ccgs) are challenging environments for artificial intelligence due to hidden information, stochastic card draws, large action spaces, and long-term strategic dependencies. this paper presents the reinforcement learning agent for ccg that employs a transformer-based architecture to reason over embedded representations of game states and legal actions. our experimental domain is scripts of tribute, a computational framework used in the tales of tribute ai competition, organized annually with the ieee conference on games. experimental results show that our agent outperforms previously published purely neural-network-based agent for this game, and achieves competitive performance against strong search-based agents. this indicates that transformer-based reinforcement learning is a promising direction for tales of tribute and similar ccg environments. institute of computer science, university of wrocław, poland dominik budzki, jakub kowalski cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18683",
+      "title": "Photometric Stereo Prior Boosted Sparse Multi-View Stereo",
+      "authors": "Jilong Zhang, Songyun Yang, Yufei Han, Zhanyu Ma, Heng Guo",
+      "affiliations": "Beijing University of Posts and Telecommunications; Xiong'an Aerospace Information Research Institute",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV, cs.AI",
+      "abstract": "Sparse multi-view stereo (MVS) often suffers from severe artifacts due to the limited number of viewpoints. In contrast, multi-view photometric stereo (MVPS) can recover detailed surface geometry under sparse views by exploiting illumination variations, but its reliance on multi-illumination inputs limits practical use. This paper bridges these two paradigms by converting an MVS input into an MVPS-compatible setting via virtual illumination, enabling photometric stereo priors to enhance sparse-view reconstruction. The proposed two-stage framework first estimates surface bidirectional reflectance distribution function parameters from sparse-view images using an inverse neural rendering module. Based on these estimates, a multi-illumination rendering module synthesizes images under varying lighting conditions, which are processed by a pretrained photometric stereo network to infer detail-rich normal maps. These normals are then used to refine surface material properties and fine-scale geometry. Experiments on synthetic datasets show that the proposed method achieves competitive reconstruction accuracy and obtains the best CD on most tested objects, while real-world qualitative results indicate improved fine-detail preservation compared with the base sparse-view inverse-rendering solution. Code is available at https://github.com/jeromezjl/icip2026.",
+      "summary_cn": "针对稀疏视角 MVS 因视角不足产生严重伪影、而多视角光度立体依赖多光照输入的问题，用虚拟光照把 MVS 输入转成兼容设置：先用逆神经渲染从稀疏图像估计 BRDF 参数，再合成多光照图像送入预训练光度立体网络得到细节法线，并用法线反哺材质与细尺度几何精修。",
+      "pdf_filename": "2612.18683.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "前馈3D重建",
+        "多视角立体"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18683",
+      "search_text": "photometric stereo prior boosted sparse multi-view stereo 前馈3d重建 多视角立体 针对稀疏视角 mvs 因视角不足产生严重伪影、而多视角光度立体依赖多光照输入的问题，用虚拟光照把 mvs 输入转成兼容设置：先用逆神经渲染从稀疏图像估计 brdf 参数，再合成多光照图像送入预训练光度立体网络得到细节法线，并用法线反哺材质与细尺度几何精修。 sparse multi-view stereo (mvs) often suffers from severe artifacts due to the limited number of viewpoints. in contrast, multi-view photometric stereo (mvps) can recover detailed surface geometry under sparse views by exploiting illumination variations, but its reliance on multi-illumination inputs limits practical use. this paper bridges these two paradigms by converting an mvs input into an mvps-compatible setting via virtual illumination, enabling photometric stereo priors to enhance sparse-view reconstruction. the proposed two-stage framework first estimates surface bidirectional reflectance distribution function parameters from sparse-view images using an inverse neural rendering module. based on these estimates, a multi-illumination rendering module synthesizes images under varying lighting conditions, which are processed by a pretrained photometric stereo network to infer detail-rich normal maps. these normals are then used to refine surface material properties and fine-scale geometry. experiments on synthetic datasets show that the proposed method achieves competitive reconstruction accuracy and obtains the best cd on most tested objects, while real-world qualitative results indicate improved fine-detail preservation compared with the base sparse-view inverse-rendering solution. code is available at https://github.com/jeromezjl/icip2026. beijing university of posts and telecommunications; xiong'an aerospace information research institute jilong zhang, songyun yang, yufei han, zhanyu ma, heng guo cs.cv, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18668",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "authors": "Thinker Team, Peng Gao, Jichao Jiao, Wenhao Li, Chen Liao, Daqin Luo, Baiyu Pan, Xiao Ren, Jiyuan Wang, Yiming Wang, Xiongwei Zhao, Yu Zheng",
+      "affiliations": "Thinker Team, UBTECH",
+      "published_date": "2026-12-11",
+      "categories": "cs.AI, cs.RO",
+      "abstract": "Building autonomous humanoid robots requires not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. We introduce Thinker-RSI, a self-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation.   {Thinker-RSI adopts a three-system architecture, integrating a reasoning agent (S2), a heterogeneous skill library (S1), and a real-time control system (S0). By combining vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, Thinker-RSI enables predictive action review, geometry-grounded motion planning, and closed-loop execution. At its core is a dual-loop recursive self-improvement mechanism: Harness RSI refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while Policy RSI improves the underlying models through learning from execution feedback.   We evaluate Thinker-RSI across multiple simulation benchmarks, including RoboDojo, RoboColiseum, and DexJoCo, as well as real-world tasks on the UBTECH humanoid robot. Our experiments demonstrate the effectiveness of the framework in skill orchestration, adaptive execution, and experience-driven improvement, paving the way toward general-purpose humanoid robots capable of continuous self-improvement.",
+      "summary_cn": "提出面向人形的自改进 agentic harness Thinker-RSI：三系统架构（推理 agent、异构技能库、实时控制）结合视觉语言动作模型、world-action 模型、几何条件运动生成与直接逆解，支持可预测的动作审查与闭环执行；核心是双环递归自改进，上层优化任务策略与恢复行为，下层持续改进底层策略模型。",
+      "pdf_filename": "2612.18668.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "闭环仿真",
+        "规划",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18668",
+      "search_text": "thinker-rsi: a self-improving agentic harness for humanoid robot 闭环仿真 规划 多模态 提出面向人形的自改进 agentic harness thinker-rsi：三系统架构（推理 agent、异构技能库、实时控制）结合视觉语言动作模型、world-action 模型、几何条件运动生成与直接逆解，支持可预测的动作审查与闭环执行；核心是双环递归自改进，上层优化任务策略与恢复行为，下层持续改进底层策略模型。 building autonomous humanoid robots requires not only diverse motor skills but also the ability to reason, coordinate, and improve through experience. we introduce thinker-rsi, a self-improving agentic robot harness that unifies high-level reasoning, skill orchestration, and real-time control for tabletop manipulation and whole-body loco-manipulation.   {thinker-rsi adopts a three-system architecture, integrating a reasoning agent (s2), a heterogeneous skill library (s1), and a real-time control system (s0). by combining vision-language-action models, world-action models, geometry-conditioned motion generation, and direct inverse kinematics, thinker-rsi enables predictive action review, geometry-grounded motion planning, and closed-loop execution. at its core is a dual-loop recursive self-improvement mechanism: harness rsi refines task strategies, skill orchestration, and recovery behaviors through accumulated experience, while policy rsi improves the underlying models through learning from execution feedback.   we evaluate thinker-rsi across multiple simulation benchmarks, including robodojo, robocoliseum, and dexjoco, as well as real-world tasks on the ubtech humanoid robot. our experiments demonstrate the effectiveness of the framework in skill orchestration, adaptive execution, and experience-driven improvement, paving the way toward general-purpose humanoid robots capable of continuous self-improvement. thinker team, ubtech thinker team, peng gao, jichao jiao, wenhao li, chen liao, daqin luo, baiyu pan, xiao ren, jiyuan wang, yiming wang, xiongwei zhao, yu zheng cs.ai, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.18627",
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "authors": "Yixian Zhang, Yi Nie, Zuojun Li, Huanming Zhang, Jing Wei, Zhipeng Hu, Wenbo Li, Jiakai Zhou, Ke Cheng, Xu Fu, Zhijun Chen, Chunyang Zhu, Xin Xu, Jiaji Rao, Xi Luo, Lei Ke, Wenhao Tang, Qiuyi Gu, Xu Chen, Rui Ao, Kangyu Li, Minhang Huang, Chao Chen, Yuzhuo Miao, Jialin Zhang, Baodong Wu, Quanlu Zhang, Boxun Li, Wenbo Ding, Yu Wang, Feng Gao, Chao Yu",
+      "affiliations": "Tsinghua University; Striding AI; Infinigence; Zhongguancun Academy",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than GPT-6 Astra.",
+      "summary_cn": "研究 VLM 与机器人硬件之间的 Agent-Robot 接口，指出缺原语或缺闭环反馈带来近似偏差、冗余 API 与无约束代码放大有限数据方差，呈现倒 U 效应与最小完备接口区间；在该区间内操作收敛为语义空间定位、3D 相对运动与闭环自纠三个核心原语，从而以紧凑模型实现实时通用机器人 agent。",
+      "pdf_filename": "2612.18627.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "闭环仿真",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18627",
+      "search_text": "lento 1.0: unlocking real-time generalist robot-use agents via minimal-complete interfaces 闭环仿真 多模态 研究 vlm 与机器人硬件之间的 agent-robot 接口，指出缺原语或缺闭环反馈带来近似偏差、冗余 api 与无约束代码放大有限数据方差，呈现倒 u 效应与最小完备接口区间；在该区间内操作收敛为语义空间定位、3d 相对运动与闭环自纠三个核心原语，从而以紧凑模型实现实时通用机器人 agent。 robot-use agents (ruas) built on large proprietary vision-language models (vlms) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote apis, verbose chain-of-thought (cot) code, and growing visual histories. compact open-weight vlms run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. we study the action-and-feedback layer between a vlm and robot hardware, termed the agent-robot interface (ari), and uncover a bias-variance trade-off. missing primitives or closed-loop feedback cause approximation bias, whereas redundant apis and unconstrained coding inflate finite-data learning variance. balancing both reveals an inverted-u effect of aris favoring a minimal-complete ari (min ari) regime near expressivity saturation. within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3d relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. guided by these findings, we introduce lento 1.0, an open-weight rua built on qwen3.8-27b at a concrete min ari via pure-simulation closed-loop sft on 6.6k trajectories without rl or real-robot data. lento internalizes all three capabilities without explicit cot over compact structured inputs and outputs. at runtime, ruainfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. across eight simulation benchmarks spanning four seen and six unseen splits, six general multimodal benchmarks, and three physical robots covering cluttered manipulation, disturbance recovery, and unseen tasks such as sudoku, lento outperforms open-weight ruas and approaches gpt-6 astra while preserving general knowledge, achieving 0.89s network-excluded real-world end-to-end latency, over 10x faster than gpt-6 astra. tsinghua university; striding ai; infinigence; zhongguancun academy yixian zhang, yi nie, zuojun li, huanming zhang, jing wei, zhipeng hu, wenbo li, jiakai zhou, ke cheng, xu fu, zhijun chen, chunyang zhu, xin xu, jiaji rao, xi luo, lei ke, wenhao tang, qiuyi gu, xu chen, rui ao, kangyu li, minhang huang, chao chen, yuzhuo miao, jialin zhang, baodong wu, quanlu zhang, boxun li, wenbo ding, yu wang, feng gao, chao yu cs.ro"
+    },
+    {
+      "arxiv_id": "2612.18597",
+      "title": "Phase-space splatting: Fourier-transform-free Fourier ptychography with Gabor atoms",
+      "authors": "Matthew Chan, Casey Pellizzari, Christopher Metzler",
+      "affiliations": "Department of Computer Science, University of Maryland, College Park, MD, USA; Department of Physics and Meteorology, United States Air Force Academy, CO, USA",
+      "published_date": "2026-12-11",
+      "categories": "eess.IV, cs.CV",
+      "abstract": "Fourier ptychography (FP) is a synthetic aperture imaging technique that recovers high-resolution amplitude and phase images from many low-resolution, intensity-only measurements captured under varied illumination conditions. Today, FP is widely used in digital histopathology and other domains; however, the high computational cost of FP reconstruction has limited its use in real-time applications. To address this challenge, we introduce a novel framework that represents a sample's complex field with a collection of Gabor atoms, rather than pixels. Critically, because the Fourier transform of a Gabor atom, and its product with Gaussians, is itself a Gabor atom, the FP forward model can be evaluated analytically, without costly fast Fourier transforms (FFTs). As a result, our framework reduces the computational costs of FP reconstruction from $O(HW \\log HW)$ to $O(HW)$ for measurements with $HW$ pixels. We demonstrate that at $HW=2048^2$ resolution, this corresponds to a 2.6$\\times$ speedup and a 7.5$\\times$ reduction in memory usage.",
+      "summary_cn": "用 Gabor 原子而非像素表示样本复场：由于 Gabor 原子的傅里叶变换及其与高斯函数之积仍是 Gabor 原子，傅里叶叠层成像的前向模型可解析求值、彻底免去 FFT，把重建复杂度从 O(HW log HW) 降到 O(HW)，在 2048² 分辨率下取得约 2.6 倍加速，并可扩展到相位恢复一类逆问题。",
+      "pdf_filename": "2612.18597.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.18597",
+      "search_text": "phase-space splatting: fourier-transform-free fourier ptychography with gabor atoms  用 gabor 原子而非像素表示样本复场：由于 gabor 原子的傅里叶变换及其与高斯函数之积仍是 gabor 原子，傅里叶叠层成像的前向模型可解析求值、彻底免去 fft，把重建复杂度从 o(hw log hw) 降到 o(hw)，在 2048² 分辨率下取得约 2.6 倍加速，并可扩展到相位恢复一类逆问题。 fourier ptychography (fp) is a synthetic aperture imaging technique that recovers high-resolution amplitude and phase images from many low-resolution, intensity-only measurements captured under varied illumination conditions. today, fp is widely used in digital histopathology and other domains; however, the high computational cost of fp reconstruction has limited its use in real-time applications. to address this challenge, we introduce a novel framework that represents a sample's complex field with a collection of gabor atoms, rather than pixels. critically, because the fourier transform of a gabor atom, and its product with gaussians, is itself a gabor atom, the fp forward model can be evaluated analytically, without costly fast fourier transforms (ffts). as a result, our framework reduces the computational costs of fp reconstruction from $o(hw \\log hw)$ to $o(hw)$ for measurements with $hw$ pixels. we demonstrate that at $hw=2048^2$ resolution, this corresponds to a 2.6$\\times$ speedup and a 7.5$\\times$ reduction in memory usage. department of computer science, university of maryland, college park, md, usa; department of physics and meteorology, united states air force academy, co, usa matthew chan, casey pellizzari, christopher metzler eess.iv, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18550",
+      "title": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
+      "authors": "Yueci Deng, Junhui Chen, Yulong Wu, Menghong Xie, Yang Ju, Tao Wang, Siyuan Chen, Chen Ma, Keqi Ye, Zihao Yang, LiZhe Chen, Jian Chen, Jietao Chen, Lihao Zheng, Yunxin Tai, Yanjun Wei, Sheng Xu, Muzi Wang, Jiadong Lin, Wenda Shi, Xudong Han, Chen Yang, Chunhui Wen, Ruiyi Zhao, Ruixiang Wang, Zhen Yang, Ruixin Wu, Fengkai Liu, Chengkun Li, Kecheng Li, Ruixin Jin, Guiliang Liu, Kui Jia",
+      "affiliations": "DexForce",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO, cs.AI",
+      "abstract": "Physical AI requires learning both how the physical world evolves and how embodied agents can act within it. Scaling these capabilities calls for diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. We present EmbodiChain, a unified platform that connects Generative Simulation with neural policy and dynamics model learning. EmbodiChain unifies Real2Sim and Gen2Sim to construct simulation-ready worlds and expand the range of simulated interactions through structured variations in assets, scenes, and robot motions. DexSim provides high-performance multiphysics simulation and high-fidelity, high-throughput multimodal batch rendering, including differentiable 3D Gaussian Splatting and relightable Gaussian-mesh rendering. The DexUni Solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. A shared task execution layer binds declarative robot task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. The resulting experience supports imitation learning, reinforcement learning, and supervised dynamics modeling. By combining numerical simulation with learned dynamics, EmbodiChain enables model-based prediction, planning, and differentiable policy optimization. Benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. We envision a paradigm in which simulated worlds and embodied intelligence evolve together, enabling Physical AI systems to continually acquire physical knowledge and develop transferable skills through the integration of simulation, learning, and real-world interaction.",
+      "summary_cn": "提出把生成式仿真与策略、动力学学习打通的统一平台：Real2Sim 与 Gen2Sim 构造可仿真世界，并用资产、场景、机器人运动的结构化变体扩充交互；DexSim 提供多物理仿真与高通量多模态批渲染，含可微 3D 高斯泼溅与可重光照高斯-网格渲染，DexUni 支持刚体、关节、形变与流体，共享任务层绑定声明式任务规范。",
+      "pdf_filename": "2612.18550.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS",
+        "生成式仿真",
+        "强化学习",
+        "多模态",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18550",
+      "search_text": "embodichain: generative simulation and model learning for physical ai 3dgs 生成式仿真 强化学习 多模态 具身智能 提出把生成式仿真与策略、动力学学习打通的统一平台：real2sim 与 gen2sim 构造可仿真世界，并用资产、场景、机器人运动的结构化变体扩充交互；dexsim 提供多物理仿真与高通量多模态批渲染，含可微 3d 高斯泼溅与可重光照高斯-网格渲染，dexuni 支持刚体、关节、形变与流体，共享任务层绑定声明式任务规范。 physical ai requires learning both how the physical world evolves and how embodied agents can act within it. scaling these capabilities calls for diverse, physically grounded experience and computational models that support prediction, interaction, and decision-making. we present embodichain, a unified platform that connects generative simulation with neural policy and dynamics model learning. embodichain unifies real2sim and gen2sim to construct simulation-ready worlds and expand the range of simulated interactions through structured variations in assets, scenes, and robot motions. dexsim provides high-performance multiphysics simulation and high-fidelity, high-throughput multimodal batch rendering, including differentiable 3d gaussian splatting and relightable gaussian-mesh rendering. the dexuni solver supports rigid, articulated, deformable, and fluid dynamics through compositional and coupled implicit backends. a shared task execution layer binds declarative robot task specifications to robots and scenes, composes reusable skills, and evaluates physical outcomes. the resulting experience supports imitation learning, reinforcement learning, and supervised dynamics modeling. by combining numerical simulation with learned dynamics, embodichain enables model-based prediction, planning, and differentiable policy optimization. benchmarks and application studies examine simulation performance and fidelity, cross-embodiment task execution, experience generation, and model learning for manipulation and locomotion. we envision a paradigm in which simulated worlds and embodied intelligence evolve together, enabling physical ai systems to continually acquire physical knowledge and develop transferable skills through the integration of simulation, learning, and real-world interaction. dexforce yueci deng, junhui chen, yulong wu, menghong xie, yang ju, tao wang, siyuan chen, chen ma, keqi ye, zihao yang, lizhe chen, jian chen, jietao chen, lihao zheng, yunxin tai, yanjun wei, sheng xu, muzi wang, jiadong lin, wenda shi, xudong han, chen yang, chunhui wen, ruiyi zhao, ruixiang wang, zhen yang, ruixin wu, fengkai liu, chengkun li, kecheng li, ruixin jin, guiliang liu, kui jia cs.ro, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18458",
+      "title": "AnchorWorld: Spatially Controllable 3D World Generation via Optimal Transport",
+      "authors": "Yinghao Li, Lingdong Shen, Jiacheng Li, Siheng Wang, Jiulu Liu, Zhengdao Li",
+      "affiliations": "Peking University; Tsinghua University; Westlake University; Independent Researcher",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "3D world generation aims to create coherent, explorable 3D environments from sparse high-level inputs such as text prompts or spatial layouts, supporting applications including immersive content creation, virtual reality, and autonomous driving simulation. Recent works have scaled pretrained 3D asset generators to worlds by composing local assets or coordinating overlapping windows, reducing reliance on scene-level training data. However, multi-prompt spatial control remains challenging because existing fusion strategies do not explicitly model feature correspondences between prompts: they either assume that matching sequence positions imply semantic correspondence or blend independently computed predictions. Local decoding of overlapping regions can also cause inconsistent Gaussian parameters and boundary artifacts. To address these limitations, we propose AnchorWorld, a training-free framework for spatially controllable 3D world generation from sparse text anchors, integrating three key components: 1) Spatial token transport: We represent contextual tokens as empirical distributions and compute spatially weighted Wasserstein barycenters to establish feature-level correspondences between prompts. 2) Stage-specific world generation: We use transported conditions for sparse-structure generation and prediction blending for structured-latent generation, while overlapping windows update a shared world state. An optional module composes sketch-guided structures between the two stages. 3) Coordinated Gaussian decoding: We align local outputs by world voxel and Gaussian slot, pool raw predictions before nonlinear conversion, and redistribute opacity among overlapping copies. Experiments on diverse multi-anchor scenes demonstrate faithful regional control, coherent semantic transitions, and consistent decoding across overlapping regions.",
+      "summary_cn": "面向文本锚点与草图驱动的空间可控 3D 世界生成，指出已有方法未显式建模提示间特征对应、局部重叠解码导致高斯参数不一致与边界伪影，提出免训练框架，用最优传输建立提示间对应、统一高斯参数解码并保持锚点布局可控，生成的世界以 3D 高斯渲染可直接漫游，服务自动驾驶等仿真。",
+      "pdf_filename": "2612.18458.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18458",
+      "search_text": "anchorworld: spatially controllable 3d world generation via optimal transport 自动驾驶 面向文本锚点与草图驱动的空间可控 3d 世界生成，指出已有方法未显式建模提示间特征对应、局部重叠解码导致高斯参数不一致与边界伪影，提出免训练框架，用最优传输建立提示间对应、统一高斯参数解码并保持锚点布局可控，生成的世界以 3d 高斯渲染可直接漫游，服务自动驾驶等仿真。 3d world generation aims to create coherent, explorable 3d environments from sparse high-level inputs such as text prompts or spatial layouts, supporting applications including immersive content creation, virtual reality, and autonomous driving simulation. recent works have scaled pretrained 3d asset generators to worlds by composing local assets or coordinating overlapping windows, reducing reliance on scene-level training data. however, multi-prompt spatial control remains challenging because existing fusion strategies do not explicitly model feature correspondences between prompts: they either assume that matching sequence positions imply semantic correspondence or blend independently computed predictions. local decoding of overlapping regions can also cause inconsistent gaussian parameters and boundary artifacts. to address these limitations, we propose anchorworld, a training-free framework for spatially controllable 3d world generation from sparse text anchors, integrating three key components: 1) spatial token transport: we represent contextual tokens as empirical distributions and compute spatially weighted wasserstein barycenters to establish feature-level correspondences between prompts. 2) stage-specific world generation: we use transported conditions for sparse-structure generation and prediction blending for structured-latent generation, while overlapping windows update a shared world state. an optional module composes sketch-guided structures between the two stages. 3) coordinated gaussian decoding: we align local outputs by world voxel and gaussian slot, pool raw predictions before nonlinear conversion, and redistribute opacity among overlapping copies. experiments on diverse multi-anchor scenes demonstrate faithful regional control, coherent semantic transitions, and consistent decoding across overlapping regions. peking university; tsinghua university; westlake university; independent researcher yinghao li, lingdong shen, jiacheng li, siheng wang, jiulu liu, zhengdao li cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18392",
+      "title": "Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial Search and Rescue: A Unified Segmentation and Depth Estimation Framework",
+      "authors": "Zarin Anjum Madhiha, Antar Mazumder, Amirul Islam, Md. Ashraful Alam",
+      "affiliations": "Brac University, Dhaka, Bangladesh; Colorado School of Mines, Golden, CO, USA",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "Autonomous aerial vehicles, such as drones, show great promise for search-and-rescue missions in flooded regions, but they must balance payload against flight time. Depth sensors such as Light Detection and Ranging (LiDAR) and RGB-D cameras provide depth information about subjects of interest relative to flood levels, which is crucial for rescue planning, prioritizing victims, and reconstructing the affected zone. However, these heavy sensors drain batteries faster, reducing flight time and coverage, and their data is computationally expensive to process, making 3D object detection impractical in time-critical flood scenarios. In contrast, lightweight 2D cameras with onboard real-time detection consume less power and sustain longer flights, but the absence of depth information hampers autonomous path planning, since the system cannot distinguish the relative heights of subjects to prioritize rescue. In this paper, we address these gaps with a joint segmentation and 3D-mapping framework based on monocular depth estimation, which requires only the drone's image feed to recover the relative depth of victims and artifacts in flood-affected regions. Our pipeline segments four classes in 3D, namely flood, human, vehicle, and house, and computes per-class relative height statistics to support autonomous 3D path planning for search-and-rescue missions. For precise offline 3D maps, we use Roboflow Detection Transformer Segmentation (RF-DETR-Seg-Medium), which achieves the highest mask mAP@50-95 of 67.2% (51.3% on the human class), while the You Only Look Once segmentation model (YOLO11l-seg) enables real-time onboard inference for autonomous search-and-rescue decision-making.",
+      "summary_cn": "用单目 2D 相机替代 LiDAR 与 RGB-D 做洪涝区水深评估：联合分割与三维建图，从分割出的人与物目标估计其相对水面的高度，用于排定救援优先级与重建受灾区域，既避免重传感器耗电与计算昂贵的问题，又保留长航时覆盖能力，可用于无人机自主路径规划。",
+      "pdf_filename": "2612.18392.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "深度估计",
+        "规划",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18392",
+      "search_text": "monocular vision-based flood depth assessment for autonomous aerial search and rescue: a unified segmentation and depth estimation framework 深度估计 规划 点云 用单目 2d 相机替代 lidar 与 rgb-d 做洪涝区水深评估：联合分割与三维建图，从分割出的人与物目标估计其相对水面的高度，用于排定救援优先级与重建受灾区域，既避免重传感器耗电与计算昂贵的问题，又保留长航时覆盖能力，可用于无人机自主路径规划。 autonomous aerial vehicles, such as drones, show great promise for search-and-rescue missions in flooded regions, but they must balance payload against flight time. depth sensors such as light detection and ranging (lidar) and rgb-d cameras provide depth information about subjects of interest relative to flood levels, which is crucial for rescue planning, prioritizing victims, and reconstructing the affected zone. however, these heavy sensors drain batteries faster, reducing flight time and coverage, and their data is computationally expensive to process, making 3d object detection impractical in time-critical flood scenarios. in contrast, lightweight 2d cameras with onboard real-time detection consume less power and sustain longer flights, but the absence of depth information hampers autonomous path planning, since the system cannot distinguish the relative heights of subjects to prioritize rescue. in this paper, we address these gaps with a joint segmentation and 3d-mapping framework based on monocular depth estimation, which requires only the drone's image feed to recover the relative depth of victims and artifacts in flood-affected regions. our pipeline segments four classes in 3d, namely flood, human, vehicle, and house, and computes per-class relative height statistics to support autonomous 3d path planning for search-and-rescue missions. for precise offline 3d maps, we use roboflow detection transformer segmentation (rf-detr-seg-medium), which achieves the highest mask map@50-95 of 67.2% (51.3% on the human class), while the you only look once segmentation model (yolo11l-seg) enables real-time onboard inference for autonomous search-and-rescue decision-making. brac university, dhaka, bangladesh; colorado school of mines, golden, co, usa zarin anjum madhiha, antar mazumder, amirul islam, md. ashraful alam cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18375",
+      "title": "Edge-based Pose Optimization for 3D Foundation Models Revisited",
+      "authors": "Mattia D'Urso, Leonardo Monchieri, Francesco Di Sario, Linfei Pan, Daniel Barath, Marc Pollefeys, Friedrich Fraundorfer",
+      "affiliations": "Graz University of Technology; ETH Zürich; University of Turin; Microsoft",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "Multi-view 3D foundation models (3DFMs) reconstruct scenes in seconds, but their camera poses are less accurate than those of classical Structure-from-Motion (SfM), which relies on feature matching and bundle adjustment. We show that edge alignment, with no keypoint matching or tracks, closes the gap once its ambiguity, discretization, and conditioning are addressed. Our method jointly optimizes the cameras and depth of a frozen 3DFM by aligning image edges with sub-pixel residuals on a coarse-to-fine schedule. It serves offline and online reconstruction and visual relocalization. On ETH3D, it lifts the AUC@1 of VGGT-$Ω$ from 23.1 to 86.4 (87.4 with the featuremetric stage) and matches or exceeds COLMAP+LoMa on every offline pose benchmark at up to 16$\\times$ lower runtime. Applied unchanged to six 3DFMs, it brings all of them above 80 AUC@1 averaged over ETH3D and DTU. Online, it has the lowest trajectory error on six of eight datasets, and in relocalization it matches or exceeds the state of the art. Code is available at https://github.com/mattiadurso/EPO.",
+      "summary_cn": "只用图像边缘对齐、无需关键点匹配与 track，联合优化冻结 3D 基础模型的相机与深度，以亚像素残差和粗到细调度解决边缘对齐的歧义、离散化与条件数问题；在 ETH3D 把 VGGT-Ω 的 AUC@1 从 23.1 提到 86.4，六个 3DFM 平均全部超过 80，在线重建在八个数据集中的六个取得最低轨迹误差，运行时间最多省 16 倍。",
+      "pdf_filename": "2612.18375.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18375",
+      "search_text": "edge-based pose optimization for 3d foundation models revisited 前馈3d重建 只用图像边缘对齐、无需关键点匹配与 track，联合优化冻结 3d 基础模型的相机与深度，以亚像素残差和粗到细调度解决边缘对齐的歧义、离散化与条件数问题；在 eth3d 把 vggt-ω 的 auc@1 从 23.1 提到 86.4，六个 3dfm 平均全部超过 80，在线重建在八个数据集中的六个取得最低轨迹误差，运行时间最多省 16 倍。 multi-view 3d foundation models (3dfms) reconstruct scenes in seconds, but their camera poses are less accurate than those of classical structure-from-motion (sfm), which relies on feature matching and bundle adjustment. we show that edge alignment, with no keypoint matching or tracks, closes the gap once its ambiguity, discretization, and conditioning are addressed. our method jointly optimizes the cameras and depth of a frozen 3dfm by aligning image edges with sub-pixel residuals on a coarse-to-fine schedule. it serves offline and online reconstruction and visual relocalization. on eth3d, it lifts the auc@1 of vggt-$ω$ from 23.1 to 86.4 (87.4 with the featuremetric stage) and matches or exceeds colmap+loma on every offline pose benchmark at up to 16$\\times$ lower runtime. applied unchanged to six 3dfms, it brings all of them above 80 auc@1 averaged over eth3d and dtu. online, it has the lowest trajectory error on six of eight datasets, and in relocalization it matches or exceeds the state of the art. code is available at https://github.com/mattiadurso/epo. graz university of technology; eth zürich; university of turin; microsoft mattia d'urso, leonardo monchieri, francesco di sario, linfei pan, daniel barath, marc pollefeys, friedrich fraundorfer cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18323",
+      "title": "ColorGUI Technical Report: A Robust Real-Device Mobile GUI Agent Built on Model-Harness Co-Evolution",
+      "authors": "Teng Wang, Qiqiang Lin, Hongjiang Chen, Jinxiang Xia, Jiamu Zhou, Xiaoyun Mo, Junjie Wu, Jiaye Wang, Yingyun Cui, Heyuan Huang, Jihong Wang, Xiangmou Qu, Jiaxin Yin, Mingzhi Wang, Jiadeng Huang, Yin Zhao, Haoyu Zhang, Weiwen Liu, Zhuosheng Zhang, Weinan Zhang, Xingyu Lou, Jun Wang",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-12-11",
+      "categories": "cs.AI, cs.LG",
+      "abstract": "Building reliable mobile GUI agents for real-world deployment requires not only strong model capabilities but also continuous adaptation to evolving application environments and execution requirements. We present ColorGUI, a production-oriented mobile GUI agent system built on the co-evolution of the model and Harness. The Harness coordinates knowledge-conditioned planning, stepwise action generation, and asynchronous memory compression, while automated failure-driven knowledge evolution improves task execution through validated standard operating procedures (SOPs) without updating model parameters. To align training and deployment, we establish a Harness-aware data flywheel that collects real-device trajectories across more than 100 applications and continuously adapts training data to model and Harness updates. Our post-training pipeline combines decision-level offline RL, which optimizes the Operator using more than 150K training samples without additional application execution, with online RL, which jointly optimizes the Operator and Compressor through real-device rollouts on about 1.5K verifiable tasks across real applications and trace-grounded mock apps. To assess real-world capabilities and guide system evolution, we construct a user-oriented internal benchmark of 1,000 manually authored tasks across more than 80 applications, with multi-dimensional evaluation and structured failure analysis. Built on a 27B backbone, ColorGUI achieves success rates of 76.7% on our internal benchmark and 86.32% on the GUI-only split of MobileWorld without SOP assistance, outperforming all compared models and agents on both benchmarks. In a separate evaluation on 206 tasks selected through automated failure detection, SOP guidance improves success rate by 4.85 percentage points. Asynchronous dual-screenshot memory compression reduces mean step latency by 28.4%-50.2% over synchronous execution.",
+      "summary_cn": "面向真机移动 GUI agent 的生产系统 ColorGUI：以模型与 Harness 共同演进为核心，Harness 负责知识条件规划、逐步动作生成与异步记忆压缩，并用失败驱动的知识演化沉淀可验证 SOP 而不改参数；配套跨百余应用的真机数据飞轮与决策级离线 RL，27B 模型内部千任务基准达 76.7%、MobileWorld 纯 GUI 分片 86.32%。",
+      "pdf_filename": "2612.18323.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "场景压缩",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18323",
+      "search_text": "colorgui technical report: a robust real-device mobile gui agent built on model-harness co-evolution 场景压缩 规划 面向真机移动 gui agent 的生产系统 colorgui：以模型与 harness 共同演进为核心，harness 负责知识条件规划、逐步动作生成与异步记忆压缩，并用失败驱动的知识演化沉淀可验证 sop 而不改参数；配套跨百余应用的真机数据飞轮与决策级离线 rl，27b 模型内部千任务基准达 76.7%、mobileworld 纯 gui 分片 86.32%。 building reliable mobile gui agents for real-world deployment requires not only strong model capabilities but also continuous adaptation to evolving application environments and execution requirements. we present colorgui, a production-oriented mobile gui agent system built on the co-evolution of the model and harness. the harness coordinates knowledge-conditioned planning, stepwise action generation, and asynchronous memory compression, while automated failure-driven knowledge evolution improves task execution through validated standard operating procedures (sops) without updating model parameters. to align training and deployment, we establish a harness-aware data flywheel that collects real-device trajectories across more than 100 applications and continuously adapts training data to model and harness updates. our post-training pipeline combines decision-level offline rl, which optimizes the operator using more than 150k training samples without additional application execution, with online rl, which jointly optimizes the operator and compressor through real-device rollouts on about 1.5k verifiable tasks across real applications and trace-grounded mock apps. to assess real-world capabilities and guide system evolution, we construct a user-oriented internal benchmark of 1,000 manually authored tasks across more than 80 applications, with multi-dimensional evaluation and structured failure analysis. built on a 27b backbone, colorgui achieves success rates of 76.7% on our internal benchmark and 86.32% on the gui-only split of mobileworld without sop assistance, outperforming all compared models and agents on both benchmarks. in a separate evaluation on 206 tasks selected through automated failure detection, sop guidance improves success rate by 4.85 percentage points. asynchronous dual-screenshot memory compression reduces mean step latency by 28.4%-50.2% over synchronous execution. 未找到单位信息 teng wang, qiqiang lin, hongjiang chen, jinxiang xia, jiamu zhou, xiaoyun mo, junjie wu, jiaye wang, yingyun cui, heyuan huang, jihong wang, xiangmou qu, jiaxin yin, mingzhi wang, jiadeng huang, yin zhao, haoyu zhang, weiwen liu, zhuosheng zhang, weinan zhang, xingyu lou, jun wang cs.ai, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.18269",
+      "title": "Automatic adjoints from a differentiable general circulation model enable global 4D-Var assimilation",
+      "authors": "Sencan Sun, Hongkai Guo, Wenhao Dong, Yanluan Lin",
+      "affiliations": "Ministry of Education Key Laboratory for Earth System Modeling, Department of Earth System Science, Tsinghua University, Beijing, China",
+      "published_date": "2026-12-11",
+      "categories": "physics.ao-ph, physics.comp-ph",
+      "abstract": "Forecasting and state estimation are two halves of one problem: a model that predicts the future should also be able to infer its state from observations. Four-dimensional variational data assimilation (4D-Var), the backbone of leading operational forecasting systems, embodies this ideal, but depends on a hand-coded adjoint model that must be re-derived whenever the model dynamics and physics representation change. Here we present PlaSTiC, a physics-based general circulation model in PyTorch that is differentiable end to end: a spectral dynamical core coupled to surface-flux, turbulence, radiation, convection, land and ocean components, with its adjoint generated automatically by reverse-mode differentiation rather than derived by hand. In a six-month global observing-system simulation experiment, PlaSTiC 4D-Var outperformed two widely used methods, 4D-LETKF and 3D-FGAT, reducing analysis RMSE by 9.1-15.2% and 2.9-55.1% for key atmospheric variables, respectively. It also reconstructed diverse high-impact weather systems more faithfully than either alternative, and single-observation experiments yielded flow-dependent, dynamically coherent increments. These gains carried directly into forecasts, where PlaSTiC 4D-Var sustained lower biases than both established methods at every lead time. Differentiable programming thus facilitates the automatic generation of adjoint models, making 4D-Var easier to develop and maintain.",
+      "summary_cn": "发布全可微的物理大气环流模式 PlaSTiC（PyTorch 实现，谱动力核心耦合地表通量、湍流、辐射、对流、陆面与海洋分量），其伴随模型由反向模式自动微分生成、不必随动力与物理表示变化手工重推；六个月全球观测系统模拟实验中，4D-Var 分析 RMSE 比 4D-LETKF 低 9.1–15.2%，比 3D-FGAT 低 2.9–55.1%，并能重建关键大气变量。",
+      "pdf_filename": "2612.18269.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.18269",
+      "search_text": "automatic adjoints from a differentiable general circulation model enable global 4d-var assimilation  发布全可微的物理大气环流模式 plastic（pytorch 实现，谱动力核心耦合地表通量、湍流、辐射、对流、陆面与海洋分量），其伴随模型由反向模式自动微分生成、不必随动力与物理表示变化手工重推；六个月全球观测系统模拟实验中，4d-var 分析 rmse 比 4d-letkf 低 9.1–15.2%，比 3d-fgat 低 2.9–55.1%，并能重建关键大气变量。 forecasting and state estimation are two halves of one problem: a model that predicts the future should also be able to infer its state from observations. four-dimensional variational data assimilation (4d-var), the backbone of leading operational forecasting systems, embodies this ideal, but depends on a hand-coded adjoint model that must be re-derived whenever the model dynamics and physics representation change. here we present plastic, a physics-based general circulation model in pytorch that is differentiable end to end: a spectral dynamical core coupled to surface-flux, turbulence, radiation, convection, land and ocean components, with its adjoint generated automatically by reverse-mode differentiation rather than derived by hand. in a six-month global observing-system simulation experiment, plastic 4d-var outperformed two widely used methods, 4d-letkf and 3d-fgat, reducing analysis rmse by 9.1-15.2% and 2.9-55.1% for key atmospheric variables, respectively. it also reconstructed diverse high-impact weather systems more faithfully than either alternative, and single-observation experiments yielded flow-dependent, dynamically coherent increments. these gains carried directly into forecasts, where plastic 4d-var sustained lower biases than both established methods at every lead time. differentiable programming thus facilitates the automatic generation of adjoint models, making 4d-var easier to develop and maintain. ministry of education key laboratory for earth system modeling, department of earth system science, tsinghua university, beijing, china sencan sun, hongkai guo, wenhao dong, yanluan lin physics.ao-ph, physics.comp-ph"
+    },
+    {
+      "arxiv_id": "2612.18243",
+      "title": "Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models",
+      "authors": "Zichen Ai, Shaobo Yang, Yuhao Sun, Hongtong Li, Ziyang Ma, Jiatong Du, Shixian Wang, Bin Fang",
+      "affiliations": "Beijing University of Posts and Telecommunications",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "Latent world models support visual planning by predicting action consequences in compact representation spaces. In long-horizon tasks, longer action-conditioned rollouts accumulate model error, while matching a distant goal over a short horizon provides insufficient guidance for intermediate behavior. To guide planning with latent world models toward long-horizon task completion, we propose Future Context Planning (FCP), which uses predicted future context to generate locally executable subgoals consistent with subsequent task progress. A Future Context Generator jointly predicts sparse later states, and an independent Future-Guided Subgoal Solver holds them fixed to condition every velocity update that generates the next target. The frozen world model scores candidate action sequences against this target to select local actions. Observation feedback updates both stages after execution. Across six simulated manipulation and navigation settings, readout analyses show the predictive utility of future context, structural comparisons support decomposed solving, and executed trajectories connect these improvements to subsequent progress and task completion. For manipulation, FCP-Generated improves Scene2 success from 48.67% with SAGE, the strongest evaluated existing baseline, to 70.67%. For navigation on FourRoom at H = 100, FCP-True achieves 100% success compared with 26% for H-JEPA. FCP completes 39 of 50 physical PushT trials.",
+      "summary_cn": "针对潜空间世界模型长程规划中 rollout 误差累积、短视距又难以对齐远目标的问题，提出 Future Context Planning：Future Context Generator 联合预测稀疏未来状态，Future-Guided Subgoal Solver 固定它并反复更新速度生成局部子目标，冻结世界模型据此给候选动作打分，执行后用观测反馈两级；六个操纵与导航环境验证有效。",
+      "pdf_filename": "2612.18243.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18243",
+      "search_text": "imagine beyond, plan the next: future-context planning with latent world models 世界模型 规划 针对潜空间世界模型长程规划中 rollout 误差累积、短视距又难以对齐远目标的问题，提出 future context planning：future context generator 联合预测稀疏未来状态，future-guided subgoal solver 固定它并反复更新速度生成局部子目标，冻结世界模型据此给候选动作打分，执行后用观测反馈两级；六个操纵与导航环境验证有效。 latent world models support visual planning by predicting action consequences in compact representation spaces. in long-horizon tasks, longer action-conditioned rollouts accumulate model error, while matching a distant goal over a short horizon provides insufficient guidance for intermediate behavior. to guide planning with latent world models toward long-horizon task completion, we propose future context planning (fcp), which uses predicted future context to generate locally executable subgoals consistent with subsequent task progress. a future context generator jointly predicts sparse later states, and an independent future-guided subgoal solver holds them fixed to condition every velocity update that generates the next target. the frozen world model scores candidate action sequences against this target to select local actions. observation feedback updates both stages after execution. across six simulated manipulation and navigation settings, readout analyses show the predictive utility of future context, structural comparisons support decomposed solving, and executed trajectories connect these improvements to subsequent progress and task completion. for manipulation, fcp-generated improves scene2 success from 48.67% with sage, the strongest evaluated existing baseline, to 70.67%. for navigation on fourroom at h = 100, fcp-true achieves 100% success compared with 26% for h-jepa. fcp completes 39 of 50 physical pusht trials. beijing university of posts and telecommunications zichen ai, shaobo yang, yuhao sun, hongtong li, ziyang ma, jiatong du, shixian wang, bin fang cs.ro"
+    },
+    {
+      "arxiv_id": "2612.18174",
+      "title": "ZETA-NAV: Zero-Shot Traversability-Aware Navigation for Uncertain Off-Road Environments",
+      "authors": "Karthik Nambiar, Ayushman Saha, Deepanshu Raj, Sujit P B",
+      "affiliations": "Department of Electrical Engineering and Computer Science, Indian Institute of Science Education and Research Bhopal, India",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "Reliable traversability estimation is challenging in off-road environments due to varying terrain conditions and previously unseen obstacles appearing during navigation. This paper presents ZETA-NAV, a zero-shot traversability-aware navigation framework that combines a vision-language model (VLM) with open-vocabulary semantic segmentation to estimate terrain traversability without domain-specific training. The VLM identifies terrain categories and traversability priors, which are localized using open-vocabulary segmentation and combined with LiDAR observations to build navigation costmaps. An uncertainty-driven feedback mechanism monitors the planned path and re-queries the VLM when uncertain regions are detected. The terrain vocabulary is updated with newly identified categories during navigation. ZETA-NAV is evaluated against five baselines in six off-road simulation environments with 150 trials per method. It achieves 100\\% success, zero collisions and 0.95 VLM re-queries per run, reducing VLM re-queries by 90.2\\% compared to fixed-interval querying. Ablation results show that segmentation quality, consistency of VLM predictions, and retention of previous terrain priors all affect navigation performance. Real-world experiments further demonstrate collision-free navigation using onboard RGB camera and LiDAR sensors.",
+      "summary_cn": "面向越野环境地形多变、障碍未知的导航，用视觉语言模型给出地形类别与可通行先验，经开放词表分割定位并与 LiDAR 观测融合构建代价地图，实现零样本可通行性估计；再用不确定性驱动反馈监测规划路径，仅在不确定区域重查 VLM 并在线扩充地形词表，六个仿真环境 150 次试验达 100% 成功、零碰撞。",
+      "pdf_filename": "2612.18174.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "规划",
+        "地形重建",
+        "点云",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18174",
+      "search_text": "zeta-nav: zero-shot traversability-aware navigation for uncertain off-road environments 规划 地形重建 点云 多模态 面向越野环境地形多变、障碍未知的导航，用视觉语言模型给出地形类别与可通行先验，经开放词表分割定位并与 lidar 观测融合构建代价地图，实现零样本可通行性估计；再用不确定性驱动反馈监测规划路径，仅在不确定区域重查 vlm 并在线扩充地形词表，六个仿真环境 150 次试验达 100% 成功、零碰撞。 reliable traversability estimation is challenging in off-road environments due to varying terrain conditions and previously unseen obstacles appearing during navigation. this paper presents zeta-nav, a zero-shot traversability-aware navigation framework that combines a vision-language model (vlm) with open-vocabulary semantic segmentation to estimate terrain traversability without domain-specific training. the vlm identifies terrain categories and traversability priors, which are localized using open-vocabulary segmentation and combined with lidar observations to build navigation costmaps. an uncertainty-driven feedback mechanism monitors the planned path and re-queries the vlm when uncertain regions are detected. the terrain vocabulary is updated with newly identified categories during navigation. zeta-nav is evaluated against five baselines in six off-road simulation environments with 150 trials per method. it achieves 100\\% success, zero collisions and 0.95 vlm re-queries per run, reducing vlm re-queries by 90.2\\% compared to fixed-interval querying. ablation results show that segmentation quality, consistency of vlm predictions, and retention of previous terrain priors all affect navigation performance. real-world experiments further demonstrate collision-free navigation using onboard rgb camera and lidar sensors. department of electrical engineering and computer science, indian institute of science education and research bhopal, india karthik nambiar, ayushman saha, deepanshu raj, sujit p b cs.ro"
+    },
+    {
+      "arxiv_id": "2612.18153",
+      "title": "Multi-Candidate Verbalization as a Reactive Measurement Instrument: Taxonomy, Reconciliation, and Bounds under Homogenization and Knowledge Collapse",
+      "authors": "An-Sheng Jhang",
+      "affiliations": "Dongguan University of Technology",
+      "published_date": "2026-12-11",
+      "categories": "cs.CL, cs.AI",
+      "abstract": "Post-training alignment reduces per-prompt output diversity and concentrates generations on canonical modes, while tightening cross-document information-density dispersion even as pretraining drives within-text uniformity; separately, knowledge collapse and long-tail erosion concerns arise from reliance on AI-mediated knowledge and self-consuming training loops. Multi-Candidate Verbalization (MCV)--including Verbalized Sampling (VS) and weighted multi-estimate prompts--is widely used both as an inference-time anti-collapse intervention and as a measurement instrument for cognitive biases, social stereotypes, and calibration. Treating MCV as a uniform debiasing or anti-collapse cure conflates surface diversity with distributional faithfulness. MCV is a reactive measurement instrument: while it expands surface variation in creative generation, on closed OlympiadBench math training-free distribution elicitation underperformed single-confidence elicitation in Qwen3-4B-Instruct, and VS increases diversity while lowering quality with limited overall benefit on non-creative dialogue/QA (Infinity-Chat, IssueBench). Verbalized and internal probabilities couple tightly with ground truth under synthetic frequency training, yet can diverge from scored token readouts or synthetic target distributions elsewhere. Crucially, instrument reactivity can also bias homogenization diagnostics themselves. To build a comparable measurement foundation, we contribute: (1) a three-axis taxonomy separating elicitation (splitting baselines into D-Choice, D-Prob, and D-Open, plus VS), readout, and reasoning budget; (2) a 2x2xCertainty normative framework; (3) a three-channel token-logprob audit protocol (T_choice, T_prob, T_wt); and (4) a Minimum Reporting Checklist. Shared MCV code and code for related studies are available at https://github.com/asj252/llm-judgment-studies.",
+      "summary_cn": "把多候选生成（含 Verbalized Sampling 与加权多估计提示）重新界定为反应性测量工具，梳理其分类与口径冲突，并给出同质化与知识崩塌下的界：表面多样性扩大不等于分布忠实；在 OlympiadBench 数学与开放对话问答上，VS 提升多样性却降低质量、总体收益有限。",
+      "pdf_filename": "2612.18153.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18153",
+      "search_text": "multi-candidate verbalization as a reactive measurement instrument: taxonomy, reconciliation, and bounds under homogenization and knowledge collapse 大语言模型 把多候选生成（含 verbalized sampling 与加权多估计提示）重新界定为反应性测量工具，梳理其分类与口径冲突，并给出同质化与知识崩塌下的界：表面多样性扩大不等于分布忠实；在 olympiadbench 数学与开放对话问答上，vs 提升多样性却降低质量、总体收益有限。 post-training alignment reduces per-prompt output diversity and concentrates generations on canonical modes, while tightening cross-document information-density dispersion even as pretraining drives within-text uniformity; separately, knowledge collapse and long-tail erosion concerns arise from reliance on ai-mediated knowledge and self-consuming training loops. multi-candidate verbalization (mcv)--including verbalized sampling (vs) and weighted multi-estimate prompts--is widely used both as an inference-time anti-collapse intervention and as a measurement instrument for cognitive biases, social stereotypes, and calibration. treating mcv as a uniform debiasing or anti-collapse cure conflates surface diversity with distributional faithfulness. mcv is a reactive measurement instrument: while it expands surface variation in creative generation, on closed olympiadbench math training-free distribution elicitation underperformed single-confidence elicitation in qwen3-4b-instruct, and vs increases diversity while lowering quality with limited overall benefit on non-creative dialogue/qa (infinity-chat, issuebench). verbalized and internal probabilities couple tightly with ground truth under synthetic frequency training, yet can diverge from scored token readouts or synthetic target distributions elsewhere. crucially, instrument reactivity can also bias homogenization diagnostics themselves. to build a comparable measurement foundation, we contribute: (1) a three-axis taxonomy separating elicitation (splitting baselines into d-choice, d-prob, and d-open, plus vs), readout, and reasoning budget; (2) a 2x2xcertainty normative framework; (3) a three-channel token-logprob audit protocol (t_choice, t_prob, t_wt); and (4) a minimum reporting checklist. shared mcv code and code for related studies are available at https://github.com/asj252/llm-judgment-studies. dongguan university of technology an-sheng jhang cs.cl, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18124",
+      "title": "CardKS: Residual Key-Structure Modeling for Long-Horizon Decisions",
+      "authors": "Zhenxin Lin, Zhouzheng Xu, Yuchen Zou, Wenhao Chen, Jianyu Chen, Anzheng Wang, Yonggao Tang, Hao Huang, Yun Rui, Kai Chen, Haibiao Chen",
+      "affiliations": "AI Product Center, Kingsoft Corporation; Seayoo, Kingsoft Corporation; East China Normal University; Wuhan University; Harbin Institute of Technology, Shenzhen",
+      "published_date": "2026-12-11",
+      "categories": "cs.AI",
+      "abstract": "Imperfect-information games require agents to make long-horizon decisions under partial observability and large, structured action spaces. In combinatorial card games, each action not only determines the immediate play but also reorganizes the remaining resources into different playable combinations. Existing methods commonly rely on learned return-based value models to score legal actions or filter candidate sets. However, learning reliable rankings from sparse, delayed rewards demands extensive self-play, and estimation bias can prematurely exclude structure-preserving actions before the downstream policy can explore them. To address this challenge, we propose CardKS, a residual-structure modeling framework for card games with large combinatorial action spaces. For each legal action, CardKS computes the directly induced residual hand and performs a bounded depth-first search with optimistic upper-bound pruning over its feasible arrangements---disjoint complete covers by legal combinations. A linear structural-value function jointly evaluates remaining group burden, preserved combination assets, and context-dependent control potential, with coefficients calibrated from human-expert decisions to retrieve a compact Top-$K$ candidate support. A candidate-conditioned Actor--Critic then encodes the information state, candidate actions, and explicit residual-structure summaries to learn long-horizon decisions via online PPO self-play. We also construct KSCB, a de-identified human-expert benchmark for GuanDan and DouDizhu, and develop KSPlay for high-throughput rule simulation and parallel evaluation. Extensive experiments across GuanDan, DouDizhu, and Gin Rummy---including equal-budget retrained structural ablations and Top-$K$ sensitivity analyses---demonstrate consistent gains over domain-specialized baselines.",
+      "summary_cn": "面向不完全信息卡牌游戏的大组合动作空间，提出残差结构建模框架 CardKS：对每个合法动作计算直接导致的剩余手牌，在其可行排列上做带乐观上界剪枝的有界深度优先搜索，再用线性结构价值函数联合评估剩余组负担、保留组合与灵活性，从而在稀疏延迟奖励下更稳地为动作排序。",
+      "pdf_filename": "2612.18124.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.18124",
+      "search_text": "cardks: residual key-structure modeling for long-horizon decisions  面向不完全信息卡牌游戏的大组合动作空间，提出残差结构建模框架 cardks：对每个合法动作计算直接导致的剩余手牌，在其可行排列上做带乐观上界剪枝的有界深度优先搜索，再用线性结构价值函数联合评估剩余组负担、保留组合与灵活性，从而在稀疏延迟奖励下更稳地为动作排序。 imperfect-information games require agents to make long-horizon decisions under partial observability and large, structured action spaces. in combinatorial card games, each action not only determines the immediate play but also reorganizes the remaining resources into different playable combinations. existing methods commonly rely on learned return-based value models to score legal actions or filter candidate sets. however, learning reliable rankings from sparse, delayed rewards demands extensive self-play, and estimation bias can prematurely exclude structure-preserving actions before the downstream policy can explore them. to address this challenge, we propose cardks, a residual-structure modeling framework for card games with large combinatorial action spaces. for each legal action, cardks computes the directly induced residual hand and performs a bounded depth-first search with optimistic upper-bound pruning over its feasible arrangements---disjoint complete covers by legal combinations. a linear structural-value function jointly evaluates remaining group burden, preserved combination assets, and context-dependent control potential, with coefficients calibrated from human-expert decisions to retrieve a compact top-$k$ candidate support. a candidate-conditioned actor--critic then encodes the information state, candidate actions, and explicit residual-structure summaries to learn long-horizon decisions via online ppo self-play. we also construct kscb, a de-identified human-expert benchmark for guandan and doudizhu, and develop ksplay for high-throughput rule simulation and parallel evaluation. extensive experiments across guandan, doudizhu, and gin rummy---including equal-budget retrained structural ablations and top-$k$ sensitivity analyses---demonstrate consistent gains over domain-specialized baselines. ai product center, kingsoft corporation; seayoo, kingsoft corporation; east china normal university; wuhan university; harbin institute of technology, shenzhen zhenxin lin, zhouzheng xu, yuchen zou, wenhao chen, jianyu chen, anzheng wang, yonggao tang, hao huang, yun rui, kai chen, haibiao chen cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18122",
+      "title": "Probabilistic Projection for Adaptive Camera Optimization in Gaussian Splatting",
+      "authors": "Kaimin Liao, Luchao Wang, Yaohua Tang, Jing Feng, Zhe Wang, Wei Lin",
+      "affiliations": "Moore Threads AI",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "Camera refinement is essential to Gaussian splatting, but large pose errors can misalign projected splats with image observations and weaken the photometric gradients needed for correction. We introduce ProbProj, a probabilistic projection framework for adaptive camera optimization. ProbProj represents each camera pose with a learnable distribution and propagates its covariance to projected splat centers. Marginalizing their coverage produces spatially varying, anisotropic smoothing with amplitude compensation. Jointly optimizing pose means and covariances allows this smoothing to expand under poor alignment and contract as alignment improves, without a prescribed schedule. The same model supports refinement against a fixed scene and joint camera--scene optimization. Integrations into three pipelines spanning VGGT-initialized refinement and COLMAP-free incremental reconstruction demonstrate improvements in camera accuracy and reconstruction quality. Controlled optimization trajectories illustrate adaptive uncertainty during alignment, while component ablations and camera-perturbation experiments examine its role in tracking and joint reconstruction.",
+      "summary_cn": "针对高斯泼溅中大位姿误差使泼溅投影与图像错位、光度梯度变弱的问题，把每个相机位姿建模为可学习分布并把协方差传播到投影中心，边际化后得到空间变化、各向异性的平滑并按幅度补偿；位姿均值与协方差联合优化，平滑随对齐变好自动收缩、无需预设调度，集成进 VGGT 初始化精修等三条流水线后相机精度与重建质量均提升。",
+      "pdf_filename": "2612.18122.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18122",
+      "search_text": "probabilistic projection for adaptive camera optimization in gaussian splatting 前馈3d重建 3dgs 针对高斯泼溅中大位姿误差使泼溅投影与图像错位、光度梯度变弱的问题，把每个相机位姿建模为可学习分布并把协方差传播到投影中心，边际化后得到空间变化、各向异性的平滑并按幅度补偿；位姿均值与协方差联合优化，平滑随对齐变好自动收缩、无需预设调度，集成进 vggt 初始化精修等三条流水线后相机精度与重建质量均提升。 camera refinement is essential to gaussian splatting, but large pose errors can misalign projected splats with image observations and weaken the photometric gradients needed for correction. we introduce probproj, a probabilistic projection framework for adaptive camera optimization. probproj represents each camera pose with a learnable distribution and propagates its covariance to projected splat centers. marginalizing their coverage produces spatially varying, anisotropic smoothing with amplitude compensation. jointly optimizing pose means and covariances allows this smoothing to expand under poor alignment and contract as alignment improves, without a prescribed schedule. the same model supports refinement against a fixed scene and joint camera--scene optimization. integrations into three pipelines spanning vggt-initialized refinement and colmap-free incremental reconstruction demonstrate improvements in camera accuracy and reconstruction quality. controlled optimization trajectories illustrate adaptive uncertainty during alignment, while component ablations and camera-perturbation experiments examine its role in tracking and joint reconstruction. moore threads ai kaimin liao, luchao wang, yaohua tang, jing feng, zhe wang, wei lin cs.cv"
+    },
+    {
+      "arxiv_id": "2612.18101",
+      "title": "CEMA: Cross-Entity Multimodal Alignment for Local-Life Note Retrieval at AMAP",
+      "authors": "Yi Zou, Siyuan Wang, Zhuang Yan, Pengjie Wang",
+      "affiliations": "AMAP, Alibaba Group, Beijing, China",
+      "published_date": "2026-12-11",
+      "categories": "cs.IR, cs.AI",
+      "abstract": "On mobility and local-service platforms such as AMAP, user-generated photo-and-text notes, physical points of interest, or POIs, and in-store products reflect coupled facets of the same local-life intent. Yet existing retrieval routes separate multimodal content matching from geographic and collaborative signals, leaving these entities disconnected and failing to capture shared experiences across distinct venues or bridge note-to-note and POI-to-note queries. We present CEMA, short for Cross-Entity Multimodal Alignment, a two-stage framework that unifies notes, POIs, and auxiliary product semantics in a shared embedding space. Stage 1 adapts a vision-language backbone through six generative tasks linking note content, venue attributes, spatial cues, and product semantics. Stage 2 trains an independent shared encoder via weighted contrastive alignment over session note clicks, product clicks, and POI navigation paired with structured geographic and category negatives. Daily incremental offline encoding and precomputed neighbor lists enable millisecond identifier-based online retrieval over tens of millions of notes and POIs. Offline experiments across multiple model scales show that CEMA consistently outperforms lexical and pretrained multimodal baselines on both retrieval directions. In an AMAP production A/B test, CEMA delivers statistically significant lifts of 2.94% in card PV_CTR, 2.25% in card UV_CTR, and 2.51% in card clicks per user while improving feed novelty, and has served full production traffic across AMAP homepage discovery feeds for the past three months.",
+      "summary_cn": "面向高德本地生活检索，提出统一笔记、POI 与店内商品的两阶段框架：先用六个生成任务适配视觉语言骨干，对齐笔记内容、场馆属性、空间线索与商品语义；再用加权对比学习训练共享编码器，配合地理与类目负样本；加日增量离线编码与预计算邻居表，实现毫秒级在线多实体检索。",
+      "pdf_filename": "2612.18101.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18101",
+      "search_text": "cema: cross-entity multimodal alignment for local-life note retrieval at amap 多模态 面向高德本地生活检索，提出统一笔记、poi 与店内商品的两阶段框架：先用六个生成任务适配视觉语言骨干，对齐笔记内容、场馆属性、空间线索与商品语义；再用加权对比学习训练共享编码器，配合地理与类目负样本；加日增量离线编码与预计算邻居表，实现毫秒级在线多实体检索。 on mobility and local-service platforms such as amap, user-generated photo-and-text notes, physical points of interest, or pois, and in-store products reflect coupled facets of the same local-life intent. yet existing retrieval routes separate multimodal content matching from geographic and collaborative signals, leaving these entities disconnected and failing to capture shared experiences across distinct venues or bridge note-to-note and poi-to-note queries. we present cema, short for cross-entity multimodal alignment, a two-stage framework that unifies notes, pois, and auxiliary product semantics in a shared embedding space. stage 1 adapts a vision-language backbone through six generative tasks linking note content, venue attributes, spatial cues, and product semantics. stage 2 trains an independent shared encoder via weighted contrastive alignment over session note clicks, product clicks, and poi navigation paired with structured geographic and category negatives. daily incremental offline encoding and precomputed neighbor lists enable millisecond identifier-based online retrieval over tens of millions of notes and pois. offline experiments across multiple model scales show that cema consistently outperforms lexical and pretrained multimodal baselines on both retrieval directions. in an amap production a/b test, cema delivers statistically significant lifts of 2.94% in card pv_ctr, 2.25% in card uv_ctr, and 2.51% in card clicks per user while improving feed novelty, and has served full production traffic across amap homepage discovery feeds for the past three months. amap, alibaba group, beijing, china yi zou, siyuan wang, zhuang yan, pengjie wang cs.ir, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.18077",
+      "title": "DiffusionPack: Offline Bin Packing with Custom Human Preferences",
+      "authors": "Anurag Maurya, Shivam Vats, Gautham Balachandran, Ravi Prakash",
+      "affiliations": "Manav Robotics, Bengaluru, India; Brown University, Providence, RI, USA; BITS Pilani, Pilani, India; Indian Institute of Science, Bengaluru, India",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "The three-dimensional bin packing problem (3D-BPP) is fundamental in robotic palletizing and warehouse automation, where systems must generate compact, feasible layouts that also satisfy user-defined requirements. Existing exact and heuristic methods scale poorly or cannot accommodate dynamic preferences, while learning-based approaches typically require retraining for new constraints. We present DiffusionPack, a planning framework that formulates 3D-BPP as a conditional generation problem and learns the joint distribution of complete packing layouts using a diffusion model. To ensure physical feasibility, diffusion outputs are refined through a projection mechanism guided by point-based heuristics. The method incorporates user guidance at inference: hard constraints are enforced through inpainting, and soft preferences are integrated via guidance functions. Natural language instructions are supported through an LLM that translates user input into constraint specifications. {Real-world experiments on a Franka robot demonstrate the feasibility of our approach to practical robotic packing tasks.",
+      "summary_cn": "把三维装箱表述为条件生成，用扩散模型学习完整布局的联合分布，再以点启发式引导的投影机制保证物理可行；推理时硬约束用 inpainting 施加、软偏好用引导函数表达，自然语言指令由 LLM 译成约束规格，无需重训即可适配新约束，并在 Franka 机器人上完成实机验证。",
+      "pdf_filename": "2612.18077.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "扩散模型",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.18077",
+      "search_text": "diffusionpack: offline bin packing with custom human preferences 扩散模型 大语言模型 把三维装箱表述为条件生成，用扩散模型学习完整布局的联合分布，再以点启发式引导的投影机制保证物理可行；推理时硬约束用 inpainting 施加、软偏好用引导函数表达，自然语言指令由 llm 译成约束规格，无需重训即可适配新约束，并在 franka 机器人上完成实机验证。 the three-dimensional bin packing problem (3d-bpp) is fundamental in robotic palletizing and warehouse automation, where systems must generate compact, feasible layouts that also satisfy user-defined requirements. existing exact and heuristic methods scale poorly or cannot accommodate dynamic preferences, while learning-based approaches typically require retraining for new constraints. we present diffusionpack, a planning framework that formulates 3d-bpp as a conditional generation problem and learns the joint distribution of complete packing layouts using a diffusion model. to ensure physical feasibility, diffusion outputs are refined through a projection mechanism guided by point-based heuristics. the method incorporates user guidance at inference: hard constraints are enforced through inpainting, and soft preferences are integrated via guidance functions. natural language instructions are supported through an llm that translates user input into constraint specifications. {real-world experiments on a franka robot demonstrate the feasibility of our approach to practical robotic packing tasks. manav robotics, bengaluru, india; brown university, providence, ri, usa; bits pilani, pilani, india; indian institute of science, bengaluru, india anurag maurya, shivam vats, gautham balachandran, ravi prakash cs.ro"
+    },
+    {
+      "arxiv_id": "2612.17955",
+      "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",
+      "authors": "Deqing Liu, Yinfeng Gao, Xueyi Liu, Yiqing Zhang, Xun Yang, Wenxin Wen, Zichong Gu, Dong Pan, Ningyu Che, Jie Ling, Qiankun Yu, Qichao Zhang, Dongbin Zhao",
+      "affiliations": "The State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, CAS; School of Artificial Intelligence, UCAS; Guangzhou Zaofu Intelligent Technology Co., Ltd.",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "End-to-end driving policies trained on fixed demonstrations suffer from closed-loop distribution shift, where small errors can lead to unseen safety-critical states. Expert takeover data offer targeted corrections for these failures without unsafe trial and error. However, effectively exploiting these data remains challenging: methods based on preference learning lack active exploration, and pipelines that sequentially apply supervised fine-tuning (SFT) and reinforcement learning (RL) are costly and sensitive to SFT initialization. We therefore propose \\textbf{Takeover-Driven Supervised-Reinforcement Fine-Tuning (TD-SRFT)}, an efficient single-stage post-training framework that leverages expert takeover data. A takeover-triggered collector captures diverse policy-conditioned failures, while expert-anchored SFT stabilizes learning and pseudo-simulation-based RL explores alternative actions. TD-SRFT further introduces \\textbf{Competence-Aware Optimization and Data Adaptation (CODA)} to suppress uninformative RL updates and prioritize underperforming semantic scenarios during single-stage post-training. By coupling a sample-level RL gate with scenario-level adaptive sampling, CODA dynamically balances imitation and exploration as policy competence evolves. Repeated collection and post-training form an iterative curriculum over the policy's remaining failures. On Bench2Drive, TD-SRFT consistently improves both the VLA policy SimLingo and the vision-action (VA) policy TFv5, with the post-trained SimLingo achieving state-of-the-art performance among VLA driving methods. Additional evaluation on Longest6 v2 shows clear gains, while ablations and multi-round experiments validate the framework's efficiency and the benefits of iterative learning.",
+      "summary_cn": "针对端到端驾驶策略闭环分布漂移、专家接管数据难利用的问题，提出单阶段后训练框架 TD-SRFT：接管触发采集器收集策略相关失败样本，专家锚定 SFT 稳定学习，伪仿真 RL 探索替代动作；并以 CODA 的样本级 RL 门控与场景级自适应采样抑制无效更新、优先补足弱场景，闭环评测提升安全性与舒适性。",
+      "pdf_filename": "2612.17955.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17955",
+      "search_text": "learning from expert takeovers: adaptive single-stage post-training for closed-loop autonomous driving 闭环仿真 强化学习 自动驾驶 针对端到端驾驶策略闭环分布漂移、专家接管数据难利用的问题，提出单阶段后训练框架 td-srft：接管触发采集器收集策略相关失败样本，专家锚定 sft 稳定学习，伪仿真 rl 探索替代动作；并以 coda 的样本级 rl 门控与场景级自适应采样抑制无效更新、优先补足弱场景，闭环评测提升安全性与舒适性。 end-to-end driving policies trained on fixed demonstrations suffer from closed-loop distribution shift, where small errors can lead to unseen safety-critical states. expert takeover data offer targeted corrections for these failures without unsafe trial and error. however, effectively exploiting these data remains challenging: methods based on preference learning lack active exploration, and pipelines that sequentially apply supervised fine-tuning (sft) and reinforcement learning (rl) are costly and sensitive to sft initialization. we therefore propose \\textbf{takeover-driven supervised-reinforcement fine-tuning (td-srft)}, an efficient single-stage post-training framework that leverages expert takeover data. a takeover-triggered collector captures diverse policy-conditioned failures, while expert-anchored sft stabilizes learning and pseudo-simulation-based rl explores alternative actions. td-srft further introduces \\textbf{competence-aware optimization and data adaptation (coda)} to suppress uninformative rl updates and prioritize underperforming semantic scenarios during single-stage post-training. by coupling a sample-level rl gate with scenario-level adaptive sampling, coda dynamically balances imitation and exploration as policy competence evolves. repeated collection and post-training form an iterative curriculum over the policy's remaining failures. on bench2drive, td-srft consistently improves both the vla policy simlingo and the vision-action (va) policy tfv5, with the post-trained simlingo achieving state-of-the-art performance among vla driving methods. additional evaluation on longest6 v2 shows clear gains, while ablations and multi-round experiments validate the framework's efficiency and the benefits of iterative learning. the state key laboratory of multimodal artificial intelligence systems, institute of automation, cas; school of artificial intelligence, ucas; guangzhou zaofu intelligent technology co., ltd. deqing liu, yinfeng gao, xueyi liu, yiqing zhang, xun yang, wenxin wen, zichong gu, dong pan, ningyu che, jie ling, qiankun yu, qichao zhang, dongbin zhao cs.ro"
+    },
+    {
+      "arxiv_id": "2612.17896",
+      "title": "MCL-VLA: Multiple Choice Driving with Vision-Language-Action Models",
+      "authors": "Amaia Cardiel, Monika Wysoczańska, Sara Meziane, Ellington Kirby, Éloi Zablocki, Elias Ramzi, Eric Gaussier",
+      "affiliations": "APTIKAL, LIG, Université Grenoble Alpes; Valeo.ai; Sorbonne Université",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "A driving policy must commit to one trajectory at every step, often in ambiguous scenes where several behaviors are valid (e.g., braking now or a bit later). Most driving vision-language-action models (VLAs) predict this trajectory directly, imitating one expert per frame. The alternatives then stay implicit: the model does not compare them before acting, and its choice cannot be inspected. Prior work makes them explicit only in part. Chain-of-thought models can reason about alternatives but still regress a single action. Anchor-based planners score a large vocabulary of trajectories, fixed offline and identical in every scene. Diffusion and flow-matching heads sample a learned density with no guarantee of diverse samples or of identifiable modes. We introduce MCL-VLA, a driving VLA trained with Multiple Choice Learning: a short suffix of learnable queries predicts several trajectories in the same forward pass, while a winner-takes-all loss turns them into anchors that adapt to the scene. Scoring queries, read in the same pass, choose the trajectory to execute, for only 4% more time per step than a single-trajectory model. Without supervision on their roles, the hypotheses specialize by speed (fast, medium and slow), so the model's alternatives can be named and inspected. On the closed-loop Bench2Drive benchmark, MCL-VLA reaches the highest driving score and success rate among image-only VLAs. It also generalizes best among image-only methods in Fail2Drive, and transfers zero-shot to real-world scenes reconstructed in AlpaSim, where fine-tuning on real drives improves it further. Code and checkpoints will be released.",
+      "summary_cn": "让驾驶 VLA 在同一次前向中输出多条候选轨迹：可学习 query 后缀预测若干轨迹，用 winner-takes-all 损失使其成为随场景自适应的锚点，评分 query 在同趟前向中选出执行轨迹，仅比单轨迹模型多 4% 时延。Bench2Drive 闭环中无需行为监督，假设即按快/中/慢自发分化，且选择过程可检视。",
+      "pdf_filename": "2612.17896.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17896",
+      "search_text": "mcl-vla: multiple choice driving with vision-language-action models 闭环仿真 多模态 让驾驶 vla 在同一次前向中输出多条候选轨迹：可学习 query 后缀预测若干轨迹，用 winner-takes-all 损失使其成为随场景自适应的锚点，评分 query 在同趟前向中选出执行轨迹，仅比单轨迹模型多 4% 时延。bench2drive 闭环中无需行为监督，假设即按快/中/慢自发分化，且选择过程可检视。 a driving policy must commit to one trajectory at every step, often in ambiguous scenes where several behaviors are valid (e.g., braking now or a bit later). most driving vision-language-action models (vlas) predict this trajectory directly, imitating one expert per frame. the alternatives then stay implicit: the model does not compare them before acting, and its choice cannot be inspected. prior work makes them explicit only in part. chain-of-thought models can reason about alternatives but still regress a single action. anchor-based planners score a large vocabulary of trajectories, fixed offline and identical in every scene. diffusion and flow-matching heads sample a learned density with no guarantee of diverse samples or of identifiable modes. we introduce mcl-vla, a driving vla trained with multiple choice learning: a short suffix of learnable queries predicts several trajectories in the same forward pass, while a winner-takes-all loss turns them into anchors that adapt to the scene. scoring queries, read in the same pass, choose the trajectory to execute, for only 4% more time per step than a single-trajectory model. without supervision on their roles, the hypotheses specialize by speed (fast, medium and slow), so the model's alternatives can be named and inspected. on the closed-loop bench2drive benchmark, mcl-vla reaches the highest driving score and success rate among image-only vlas. it also generalizes best among image-only methods in fail2drive, and transfers zero-shot to real-world scenes reconstructed in alpasim, where fine-tuning on real drives improves it further. code and checkpoints will be released. aptikal, lig, université grenoble alpes; valeo.ai; sorbonne université amaia cardiel, monika wysoczańska, sara meziane, ellington kirby, éloi zablocki, elias ramzi, eric gaussier cs.cv"
+    },
+    {
+      "arxiv_id": "2612.17894",
+      "title": "RigSplat: Joint Scene and Rig Refinement for Multi-Sensor Driving Simulation",
+      "authors": "Tung Phan-Minh, Yunhao Ba, Hongyu Xu, Eric M. Wolff, Benjamin Snyder",
+      "affiliations": "General Motors",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV, cs.RO",
+      "abstract": "High-fidelity sensor simulation for autonomous driving relies on accurate vehicle poses to align asynchronous camera, lidar, and radar observations. Errors in the poses recorded in public driving datasets degrade reconstruction quality. We find that prior pose refinement methods recover only part of the lost quality. Motivated by this finding, we propose RigSplat, a dynamic Gaussian simulator that addresses pose errors at the rig level. RigSplat jointly refines the scene, the rig motion shared by all sensors, and the camera and lidar mountings. Across PandaSet, Argoverse 2, and nuScenes, RigSplat achieves state-of-the-art held-out camera reconstruction with competitive lidar fidelity. Our rig refinement also generalizes beyond RigSplat, improving held-out PSNR on all three datasets when integrated into SplatAD. For downstream perception, pretrained detectors that use lidar score 2.2-9.3 points higher in nuScenes detection score on RigSplat renders than on SplatAD renders, without fine-tuning. To unify camera, lidar, and radar simulation in a single reconstructed scene, we learn a radar model with the camera-lidar reconstruction and rig held fixed. The resulting radar detections achieve F1 comparable to NeuRadar on a challenging subset of nuScenes. To our knowledge, RigSplat is the first Gaussian splatting driving simulator to render camera, lidar, and radar, covering the main sensor modalities. We will release our nuScenes poses and evaluation protocol.",
+      "summary_cn": "发现公开驾驶数据集记录的位姿误差会显著拖低重建质量，已有位姿精修只挽回部分损失，遂在 rig 层联合优化场景、全传感器共享的车体运动与相机/激光雷达外参；在 PandaSet、Argoverse 2、nuScenes 上取得 SOTA 留出相机重建与有竞争力的激光保真度，并可插入 SplatAD 提升 PSNR，渲染图上检测分数涨 2.2–9.3 点。",
+      "pdf_filename": "2612.17894.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "自动驾驶",
+        "点云",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17894",
+      "search_text": "rigsplat: joint scene and rig refinement for multi-sensor driving simulation 3dgs 4dgs 自动驾驶 点云 仿真器 发现公开驾驶数据集记录的位姿误差会显著拖低重建质量，已有位姿精修只挽回部分损失，遂在 rig 层联合优化场景、全传感器共享的车体运动与相机/激光雷达外参；在 pandaset、argoverse 2、nuscenes 上取得 sota 留出相机重建与有竞争力的激光保真度，并可插入 splatad 提升 psnr，渲染图上检测分数涨 2.2–9.3 点。 high-fidelity sensor simulation for autonomous driving relies on accurate vehicle poses to align asynchronous camera, lidar, and radar observations. errors in the poses recorded in public driving datasets degrade reconstruction quality. we find that prior pose refinement methods recover only part of the lost quality. motivated by this finding, we propose rigsplat, a dynamic gaussian simulator that addresses pose errors at the rig level. rigsplat jointly refines the scene, the rig motion shared by all sensors, and the camera and lidar mountings. across pandaset, argoverse 2, and nuscenes, rigsplat achieves state-of-the-art held-out camera reconstruction with competitive lidar fidelity. our rig refinement also generalizes beyond rigsplat, improving held-out psnr on all three datasets when integrated into splatad. for downstream perception, pretrained detectors that use lidar score 2.2-9.3 points higher in nuscenes detection score on rigsplat renders than on splatad renders, without fine-tuning. to unify camera, lidar, and radar simulation in a single reconstructed scene, we learn a radar model with the camera-lidar reconstruction and rig held fixed. the resulting radar detections achieve f1 comparable to neuradar on a challenging subset of nuscenes. to our knowledge, rigsplat is the first gaussian splatting driving simulator to render camera, lidar, and radar, covering the main sensor modalities. we will release our nuscenes poses and evaluation protocol. general motors tung phan-minh, yunhao ba, hongyu xu, eric m. wolff, benjamin snyder cs.cv, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.17828",
+      "title": "Enabling VGGT for Pose-Free Sparse-View 3D Gaussian Splatting",
+      "authors": "Mahmoud Chick Zaouali, Todd Charter, Homayoun Najjaran",
+      "affiliations": "University of Victoria, Victoria, BC, Canada",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "Pose-free novel view synthesis from sparse views requires both accurate camera estimation and a well-initialized scene representation, yet Structure-from-Motion (SfM) is fragile under limited correspondences. Besides, 3D Gaussian Splatting (3DGS) is highly sensitive to its initialization. Recent feed-forward models such as the Visual Geometry Grounded Transformer (VGGT) jointly predict cameras and dense geometry from unposed images in a single forward pass, making them attractive priors for sparse-view 3DGS initialization. However, directly using VGGT is not straightforward and yields noticeable degraded rendering quality in the sparse-view regime. We present a pipeline that unlocks VGGT for this setting through two complementary contributions. First, we identify a scale-invariance limitation in the 3DGS rasterizer whose fixed near-plane culling is incompatible with VGGT's non-metric predictions, and propose a scale-adaptive near-plane that restores scale-equivariance of near-plane culling. Second, we adopt the Geometry-Grounded Point Transformer (GGPT) with RoMa-v2 matches to address VGGT's residual multi-view inconsistencies, recalibrating it to prioritize rendering quality over point-cloud accuracy. We evaluate on Tanks & Temples (T&T), MVImgNet, and LLFF at 3, 6, and 12 input views, and compare rendering quality and pose accuracy against prior pose-free sparse-view baselines.",
+      "summary_cn": "指出 VGGT 的非度量尺度预测与 3DGS 光栅化器固定的近平面剔除不兼容，提出尺度自适应近平面以恢复剔除的尺度等变性，并用 GGPT 加 RoMa-v2 匹配做跨视角一致性精修，让免位姿稀疏视角 3DGS 初始化真正可用；在 Tanks & Temples、MVImgNet、LLFF 上几何更锐利、相机位姿更准，优于 InstantSplat。",
+      "pdf_filename": "2612.17828.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17828",
+      "search_text": "enabling vggt for pose-free sparse-view 3d gaussian splatting 前馈3d重建 3dgs 指出 vggt 的非度量尺度预测与 3dgs 光栅化器固定的近平面剔除不兼容，提出尺度自适应近平面以恢复剔除的尺度等变性，并用 ggpt 加 roma-v2 匹配做跨视角一致性精修，让免位姿稀疏视角 3dgs 初始化真正可用；在 tanks & temples、mvimgnet、llff 上几何更锐利、相机位姿更准，优于 instantsplat。 pose-free novel view synthesis from sparse views requires both accurate camera estimation and a well-initialized scene representation, yet structure-from-motion (sfm) is fragile under limited correspondences. besides, 3d gaussian splatting (3dgs) is highly sensitive to its initialization. recent feed-forward models such as the visual geometry grounded transformer (vggt) jointly predict cameras and dense geometry from unposed images in a single forward pass, making them attractive priors for sparse-view 3dgs initialization. however, directly using vggt is not straightforward and yields noticeable degraded rendering quality in the sparse-view regime. we present a pipeline that unlocks vggt for this setting through two complementary contributions. first, we identify a scale-invariance limitation in the 3dgs rasterizer whose fixed near-plane culling is incompatible with vggt's non-metric predictions, and propose a scale-adaptive near-plane that restores scale-equivariance of near-plane culling. second, we adopt the geometry-grounded point transformer (ggpt) with roma-v2 matches to address vggt's residual multi-view inconsistencies, recalibrating it to prioritize rendering quality over point-cloud accuracy. we evaluate on tanks & temples (t&t), mvimgnet, and llff at 3, 6, and 12 input views, and compare rendering quality and pose accuracy against prior pose-free sparse-view baselines. university of victoria, victoria, bc, canada mahmoud chick zaouali, todd charter, homayoun najjaran cs.cv"
+    },
+    {
+      "arxiv_id": "2612.17704",
+      "title": "Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning",
+      "authors": "Ramraj Chandradevan, Sayontan Ghosh",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-12-10",
+      "categories": "cs.CL, cs.AI",
+      "abstract": "Dense language models frequently store two related atomic facts yet fail to combine them within a single forward pass, a discrepancy termed the compositionality gap. A prominent mechanistic hypothesis attributes this failure to insufficient remaining depth: the bridge entity is resolved too late in the forward pass for downstream layers to retrieve the second fact, as evidenced by partial repairs when late hidden states are patched back into earlier layers. Pretrained looped language models repeatedly apply a shared layer stack across R iterations, structurally routing intermediate hidden states back into earlier layers. Testing whether native depth recurrence closes this gap, we find that it does not. Across 52,827 real-fact queries and both public pretrained looped families (Ouro-1.4B/2.6B and Huginn-3.5B), additional loops raise single-hop atomic accuracy while conditioned composability fails to surpass dense baselines and drops near zero on co-occurrence-free queries. Under controlled synthetic fine-tuning on fictional facts, latent accuracy remains zero on unseen test compositions even as per-loop probing shows the bridge entity becoming progressively more decodable across loops. Causal interventions across both Ouro and Huginn establish why: each loop recomputes its prediction from prompt-prefix states rather than reusing the previous loop's last-position state, and that last-position state remains unable to drive second-hop prediction even when source-entity re-reading is masked. We conclude that current looped training recipes do not incentivize cross-loop reuse of intermediate factual states: models continue to recompute from prompt tokens across loops, and latent bridge representations, even when formed, fail to trigger the second hop.",
+      "summary_cn": "检验循环语言模型的深度不足假说：模型多次复用同一层栈、结构上把中间隐状态送回浅层，但在 52,827 条真实事实查询与 Ouro-1.4B/2.6B、Huginn-3.5B 上，增加循环只提升单跳原子准确率，两跳条件组合仍不及稠密基线，合成微调后对未见组合的潜空间准确率仍为零。",
+      "pdf_filename": "2612.17704.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.17704",
+      "search_text": "depth without composition: why pretrained looped language models fail latent two-hop reasoning  检验循环语言模型的深度不足假说：模型多次复用同一层栈、结构上把中间隐状态送回浅层，但在 52,827 条真实事实查询与 ouro-1.4b/2.6b、huginn-3.5b 上，增加循环只提升单跳原子准确率，两跳条件组合仍不及稠密基线，合成微调后对未见组合的潜空间准确率仍为零。 dense language models frequently store two related atomic facts yet fail to combine them within a single forward pass, a discrepancy termed the compositionality gap. a prominent mechanistic hypothesis attributes this failure to insufficient remaining depth: the bridge entity is resolved too late in the forward pass for downstream layers to retrieve the second fact, as evidenced by partial repairs when late hidden states are patched back into earlier layers. pretrained looped language models repeatedly apply a shared layer stack across r iterations, structurally routing intermediate hidden states back into earlier layers. testing whether native depth recurrence closes this gap, we find that it does not. across 52,827 real-fact queries and both public pretrained looped families (ouro-1.4b/2.6b and huginn-3.5b), additional loops raise single-hop atomic accuracy while conditioned composability fails to surpass dense baselines and drops near zero on co-occurrence-free queries. under controlled synthetic fine-tuning on fictional facts, latent accuracy remains zero on unseen test compositions even as per-loop probing shows the bridge entity becoming progressively more decodable across loops. causal interventions across both ouro and huginn establish why: each loop recomputes its prediction from prompt-prefix states rather than reusing the previous loop's last-position state, and that last-position state remains unable to drive second-hop prediction even when source-entity re-reading is masked. we conclude that current looped training recipes do not incentivize cross-loop reuse of intermediate factual states: models continue to recompute from prompt tokens across loops, and latent bridge representations, even when formed, fail to trigger the second hop. 未找到单位信息 ramraj chandradevan, sayontan ghosh cs.cl, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.17694",
+      "title": "Active Scene Graphs in CORTEX: a probabilistic cognitive architecture designed around active inference",
+      "authors": "Pablo Bustos, Noé Zapata, Pedro Núñez",
+      "affiliations": "RoboLab, Universidad de Extremadura, Cáceres, Spain",
+      "published_date": "2026-12-10",
+      "categories": "cs.RO",
+      "abstract": "Scene graphs are a common representation of the environment for mobile robots, but the graph is usually a record that perception writes and planning reads: it rarely states how uncertain its nodes are, and it does not act to make them less so. We present the Active Scene Graph, in which the shared working memory of our CORTEX cognitive architecture is rebuilt under active inference. Each node is the belief of a concept agent, which estimates the geometry of its instances by minimising free energy and publishes the view that would most reduce their uncertainty as an offer priced by its expected information, so that one controller ranks the offers of all concepts on one scale. Long-term memories of rooms and objects extend the graph beyond the sensor horizon, and the robot's sensor mounts are represented as beliefs in the same graph. In simulation, the offers of the room and door concepts lead the robot to build non-convex rooms from scratch and to lay out a three-room home from an empty memory, and a room it already knows is recalled instead of duplicated. On the physical robot, the offers of the objects move the robot from one object to the next, and errors injected into the mounts of its LiDARs are recovered from recordings of its ordinary driving. An audit against the design principle supports estimation and pricing by one principle, but finds the object agents over-confident, so their offers cannot yet be trusted to deliver the information they promise.",
+      "summary_cn": "把 CORTEX 认知架构的共享工作记忆重建为主动推理下的主动场景图：每个节点是一个概念 agent 的信念，通过最小化自由能估计几何，并按预期信息量发布最能降低不确定性的观测提议，由单一控制器统一排序；长期记忆与传感器安装位姿也作为信念入图，仿真与实机均验证主动建图与回忆。",
+      "pdf_filename": "2612.17694.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.17694",
+      "search_text": "active scene graphs in cortex: a probabilistic cognitive architecture designed around active inference  把 cortex 认知架构的共享工作记忆重建为主动推理下的主动场景图：每个节点是一个概念 agent 的信念，通过最小化自由能估计几何，并按预期信息量发布最能降低不确定性的观测提议，由单一控制器统一排序；长期记忆与传感器安装位姿也作为信念入图，仿真与实机均验证主动建图与回忆。 scene graphs are a common representation of the environment for mobile robots, but the graph is usually a record that perception writes and planning reads: it rarely states how uncertain its nodes are, and it does not act to make them less so. we present the active scene graph, in which the shared working memory of our cortex cognitive architecture is rebuilt under active inference. each node is the belief of a concept agent, which estimates the geometry of its instances by minimising free energy and publishes the view that would most reduce their uncertainty as an offer priced by its expected information, so that one controller ranks the offers of all concepts on one scale. long-term memories of rooms and objects extend the graph beyond the sensor horizon, and the robot's sensor mounts are represented as beliefs in the same graph. in simulation, the offers of the room and door concepts lead the robot to build non-convex rooms from scratch and to lay out a three-room home from an empty memory, and a room it already knows is recalled instead of duplicated. on the physical robot, the offers of the objects move the robot from one object to the next, and errors injected into the mounts of its lidars are recovered from recordings of its ordinary driving. an audit against the design principle supports estimation and pricing by one principle, but finds the object agents over-confident, so their offers cannot yet be trusted to deliver the information they promise. robolab, universidad de extremadura, cáceres, spain pablo bustos, noé zapata, pedro núñez cs.ro"
+    },
+    {
+      "arxiv_id": "2612.17576",
+      "title": "Lightweight Transformer Autoencoders Efficiently Compress 3D Molecular Structures",
+      "authors": "Alex Souza Carvalho, Alessandro S. Nascimento",
+      "affiliations": "São Carlos Institute of Physics, University of São Paulo, Brazil",
+      "published_date": "2026-12-10",
+      "categories": "cs.LG, q-bio.BM",
+      "abstract": "Diffusion models have emerged as central pillars in structural biology and computational chemistry, underpinning state-of-the-art pipelines for \\emph{de novo} 3D molecular design and structure-based generative modeling. While many generative systems rely on $SE(3)$-equivariant graph neural networks for molecular generation, recent Latent Diffusion Model (LDM) architectures have demonstrated that unconstrained, Transformer-based networks operating over continuous latent spaces can achieve competitive generative performance. Such two-stage frameworks typically pair a high-capacity Variational Autoencoder (VAE) with an accompanying Diffusion Transformer (DiT). Drawing inspiration from the paradigm of Small Language Models (SLMs), rooted in targeted parameter reduction to yield competitive representational capability at lower computational cost, we investigate the parameter and dimensional ablation of the open LDM molecular generator All-atom Diffusion Transformer (ADiT). We construct a controlled hierarchy of ablated VAE configurations, reducing model depth, hidden dimensions, and continuous latent channel bottlenecks down to compact variants of 6.5M and 1.65M parameters. When evaluated on QM9 small molecules and MP20 crystals, our results reveal that an $8\\times$ parameter reduction in the VAE backbone (6.5M parameters) preserves near-perfect reconstruction and achieves downstream crystal generation validity virtually identical to that of the 51M-parameter baseline. In conclusion, we show that even shallow transformer-based VAE models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines.",
+      "summary_cn": "研究潜扩散分子生成器 ADiT 的参数与维度消融：构建受控的 VAE 配置阶梯，逐级压缩模型深度、隐藏维度与连续潜通道，得到 6.5M 与 1.65M 参数的紧凑变体，系统评估生成质量、重构精度与算力开销的权衡，为三维分子生成的小模型化路线给出可复现的经验结论。",
+      "pdf_filename": "2612.17576.pdf",
+      "crawled_date": "2026-12-14",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "场景压缩",
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17576",
+      "search_text": "lightweight transformer autoencoders efficiently compress 3d molecular structures 场景压缩 扩散模型 研究潜扩散分子生成器 adit 的参数与维度消融：构建受控的 vae 配置阶梯，逐级压缩模型深度、隐藏维度与连续潜通道，得到 6.5m 与 1.65m 参数的紧凑变体，系统评估生成质量、重构精度与算力开销的权衡，为三维分子生成的小模型化路线给出可复现的经验结论。 diffusion models have emerged as central pillars in structural biology and computational chemistry, underpinning state-of-the-art pipelines for \\emph{de novo} 3d molecular design and structure-based generative modeling. while many generative systems rely on $se(3)$-equivariant graph neural networks for molecular generation, recent latent diffusion model (ldm) architectures have demonstrated that unconstrained, transformer-based networks operating over continuous latent spaces can achieve competitive generative performance. such two-stage frameworks typically pair a high-capacity variational autoencoder (vae) with an accompanying diffusion transformer (dit). drawing inspiration from the paradigm of small language models (slms), rooted in targeted parameter reduction to yield competitive representational capability at lower computational cost, we investigate the parameter and dimensional ablation of the open ldm molecular generator all-atom diffusion transformer (adit). we construct a controlled hierarchy of ablated vae configurations, reducing model depth, hidden dimensions, and continuous latent channel bottlenecks down to compact variants of 6.5m and 1.65m parameters. when evaluated on qm9 small molecules and mp20 crystals, our results reveal that an $8\\times$ parameter reduction in the vae backbone (6.5m parameters) preserves near-perfect reconstruction and achieves downstream crystal generation validity virtually identical to that of the 51m-parameter baseline. in conclusion, we show that even shallow transformer-based vae models are highly efficient at three-dimensional molecular representation, enabling fast and lightweight molecular generative pipelines. são carlos institute of physics, university of são paulo, brazil alex souza carvalho, alessandro s. nascimento cs.lg, q-bio.bm"
+    },
     {
       "arxiv_id": "2612.17342",
       "title": "MAGE: Metric Agentic Geometry Estimation using Accidental Rulers",
