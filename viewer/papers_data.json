@@ -1,20 +1,20 @@
 {
-  "count": 2754,
+  "count": 2788,
   "crawled_date_min": "2026-06-17",
-  "crawled_date_max": "2026-12-14",
+  "crawled_date_max": "2026-12-15",
   "published_date_min": "2025-12-08",
-  "published_date_max": "2026-12-11",
+  "published_date_max": "2026-12-14",
   "rating_counts": {
-    "S": 814,
-    "A": 960,
-    "B": 455,
-    "C": 525,
+    "S": 825,
+    "A": 969,
+    "B": 458,
+    "C": 536,
     "": 0
   },
   "tags": [
     {
       "name": "3DGS",
-      "count": 550,
+      "count": 558,
       "group": "3DGS/4DGS"
     },
     {
@@ -24,52 +24,52 @@
     },
     {
       "name": "自动驾驶",
-      "count": 472,
+      "count": 480,
       "group": "通用"
     },
     {
       "name": "世界模型",
-      "count": 431,
+      "count": 433,
       "group": "世界模型与仿真"
     },
     {
       "name": "闭环仿真",
-      "count": 423,
+      "count": 430,
       "group": "世界模型与仿真"
     },
     {
       "name": "多模态",
-      "count": 386,
+      "count": 389,
       "group": "通用"
     },
     {
       "name": "大语言模型",
-      "count": 275,
+      "count": 284,
       "group": "通用"
     },
     {
       "name": "点云",
-      "count": 196,
+      "count": 199,
       "group": "通用"
-    },
-    {
-      "name": "强化学习",
-      "count": 184,
-      "group": "世界模型与仿真"
     },
     {
       "name": "前馈3D重建",
-      "count": 184,
+      "count": 187,
       "group": "前馈3D重建"
     },
     {
-      "name": "具身智能",
-      "count": 157,
-      "group": "通用"
+      "name": "强化学习",
+      "count": 186,
+      "group": "世界模型与仿真"
     },
     {
       "name": "仿真器",
-      "count": 156,
+      "count": 163,
+      "group": "通用"
+    },
+    {
+      "name": "具身智能",
+      "count": 158,
       "group": "通用"
     },
     {
@@ -79,23 +79,28 @@
     },
     {
       "name": "扩散模型",
-      "count": 94,
+      "count": 97,
       "group": "世界模型与仿真"
     },
     {
       "name": "4DGS",
-      "count": 81,
+      "count": 84,
       "group": "3DGS/4DGS"
     },
     {
       "name": "视频生成",
-      "count": 80,
+      "count": 83,
       "group": "世界模型与仿真"
     },
     {
       "name": "深度估计",
-      "count": 74,
+      "count": 75,
       "group": "前馈3D重建"
+    },
+    {
+      "name": "NeRF",
+      "count": 59,
+      "group": "通用"
     },
     {
       "name": "SLAM",
@@ -108,13 +113,8 @@
       "group": "3DGS/4DGS"
     },
     {
-      "name": "NeRF",
-      "count": 57,
-      "group": "通用"
-    },
-    {
       "name": "实时渲染",
-      "count": 54,
+      "count": 56,
       "group": "3DGS/4DGS"
     },
     {
@@ -123,14 +123,14 @@
       "group": "世界模型与仿真"
     },
     {
+      "name": "生成式仿真",
+      "count": 31,
+      "group": "世界模型与仿真"
+    },
+    {
       "name": "路面重建",
       "count": 31,
       "group": "地面重建"
-    },
-    {
-      "name": "生成式仿真",
-      "count": 30,
-      "group": "世界模型与仿真"
     },
     {
       "name": "地形重建",
@@ -639,6 +639,678 @@
     }
   ],
   "papers": [
+    {
+      "arxiv_id": "2612.22951",
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "authors": "Canyu Zhao, Xunzhi Xiang, Zhu Yu, Wenbo Hu, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, Hua Geng, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen",
+      "affiliations": "Zhejiang University, China; Tencent ARC Lab, China; Nanjing University, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV, cs.AI",
+      "abstract": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
+      "summary_cn": "提出即时生长式世界模型：编码智能体只按需给出物体级空间意图、搭建三维框与 NPC 程序，世界引擎投影为二维框，流式视频模型据二维框与按位序检索的历史片段生成画面。二维框可从野外视频跟踪学习，无需昂贵三维标注，实现按需构建、用户与 NPC 可持续交互的世界。",
+      "pdf_filename": "2612.22951.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22951",
+      "search_text": "just-in-time worlds: an agentic world model that grows where you go 世界模型 提出即时生长式世界模型：编码智能体只按需给出物体级空间意图、搭建三维框与 npc 程序，世界引擎投影为二维框，流式视频模型据二维框与按位序检索的历史片段生成画面。二维框可从野外视频跟踪学习，无需昂贵三维标注，实现按需构建、用户与 npc 可持续交互的世界。 we aim for a world that is not authored in advance but grows wherever the user goes. such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. based on this insight, we propose jit-world, an agentic world model that connects coding agents and a streaming video model through 2d boxes. agents build 3d boxes and programs for npcs on demand, and a world engine executes them and projects the boxes into 2d under the user's camera. the video model generates each clip from these 2d boxes together with past clips retrieved by camera pose. because 2d boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3d annotations or scene reconstruction. experiments show that jit-world brings on-demand world construction, persistent user and npc interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. by delegating world construction and behavior to coding agents and visual realization to video models, jit-world can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically. zhejiang university, china; tencent arc lab, china; nanjing university, china canyu zhao, xunzhi xiang, zhu yu, wenbo hu, kunhao liu, hao chen, mingyu liu, weijie wang, hua geng, duochao shi, liyang li, ying shan, chunhua shen cs.cv, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.22925",
+      "title": "GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors",
+      "authors": "Qi Wu, Tarasha Khurana, Deva Ramanan, Khiem Vuong",
+      "affiliations": "Carnegie Mellon University, USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Most multi-view feed-forward 3D reconstruction models build on image encoders pretrained through self-distillation (e.g., DINO). We show that video diffusion models offer a stronger foundation for scaling 3D reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. Video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. We introduce GenMap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. Using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3B to 14B parameters exhibit substantially steeper accuracy improvements than DINO-initialized MapAnything models spanning 0.3B to 6.7B. After further training on the same datasets as MapAnything (Apache), our 14B model achieves the best pointmap accuracy in MapAnything's published benchmark, surpassing VGGT-$Ω$, Depth Anything 3, and MapAnything in both two- and four-view reconstruction. It reduces average pointmap error by over 30% relative to MapAnything (Apache) while seeing substantially fewer training images. These results establish video generative pretraining as a practical foundation for scaling feed-forward 3D reconstruction. Project page: https://gen-map.github.io/",
+      "summary_cn": "提出以视频扩散 Transformer 作前馈三维重建骨干，在一次前向中联合预测场景几何、相机位姿、内参与度量尺度，并指出视频生成自监督比 DINO 类自蒸馏更利于随容量扩展。同一数据下 14B 模型取得 MapAnything 公开基准最佳点图精度，平均误差较其降 30% 以上且训练图像更少。",
+      "pdf_filename": "2612.22925.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "视频生成",
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22925",
+      "search_text": "genmap: scaling feed-forward 3d reconstruction with video generative priors 前馈3d重建 视频生成 扩散模型 提出以视频扩散 transformer 作前馈三维重建骨干，在一次前向中联合预测场景几何、相机位姿、内参与度量尺度，并指出视频生成自监督比 dino 类自蒸馏更利于随容量扩展。同一数据下 14b 模型取得 mapanything 公开基准最佳点图精度，平均误差较其降 30% 以上且训练图像更少。 most multi-view feed-forward 3d reconstruction models build on image encoders pretrained through self-distillation (e.g., dino). we show that video diffusion models offer a stronger foundation for scaling 3d reconstruction, delivering greater gains in geometric accuracy as pretrained model capacity increases. video generation provides scalable self-supervision for learning relationships across observations, but transferring these priors to multi-view geometric prediction requires an effective architecture. we introduce genmap, a feed-forward model that combines pretrained video diffusion transformers with direct geometric decoding to jointly predict scene geometry, camera poses, intrinsics, and metric scale from sparse, unposed images in a single forward pass. using the same training data, geometric supervision, and training schedule, video diffusion backbones ranging from 1.3b to 14b parameters exhibit substantially steeper accuracy improvements than dino-initialized mapanything models spanning 0.3b to 6.7b. after further training on the same datasets as mapanything (apache), our 14b model achieves the best pointmap accuracy in mapanything's published benchmark, surpassing vggt-$ω$, depth anything 3, and mapanything in both two- and four-view reconstruction. it reduces average pointmap error by over 30% relative to mapanything (apache) while seeing substantially fewer training images. these results establish video generative pretraining as a practical foundation for scaling feed-forward 3d reconstruction. project page: https://gen-map.github.io/ carnegie mellon university, usa qi wu, tarasha khurana, deva ramanan, khiem vuong cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22924",
+      "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+      "authors": "Khiem Vuong, Nikhil Keetha, Johannes Schönberger, Lorenzo Bertoni, Christian Richardt, Samuel Rota Bulò, Deva Ramanan, Srinivasa Narasimhan, Peter Kontschieder, Peter Hedman",
+      "affiliations": "Carnegie Mellon University, USA; Meta Reality Labs, USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° renders tend to keep the reconstructed points in view and thus continue to guide Surround. As the renders are sparse and lack appearance detail, Surround also takes the input images as context. We further distill Surround into a few-step autoregressive generator that streams long 360° video at up to 6.8 frames per second. Surround outperforms perspective NVS methods as well as a perspective version of itself, and produces temporally consistent videos, which we attribute to generating the whole scene at once. It also surpasses existing 360° generative methods in video quality and camera control, and its videos yield better 3D Gaussian Splatting reconstructions than those of perspective methods.",
+      "summary_cn": "针对稀疏无序透视图像生成可控 360 度视频，对预训练视频扩散模型做最小改动微调，用点云渲染而非 Plucker 射线做条件以获得更准相机控制，并以输入图像补外观。效果优于透视新视角方法与自身透视版本，蒸馏成少步自回归生成器后可以 6.8 帧每秒流式输出长 360 度视频。",
+      "pdf_filename": "2612.22924.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS",
+        "视频生成",
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22924",
+      "search_text": "surround: camera-controllable 360° video generation from sparse views via persistent 3d conditioning 3dgs 视频生成 扩散模型 针对稀疏无序透视图像生成可控 360 度视频，对预训练视频扩散模型做最小改动微调，用点云渲染而非 plucker 射线做条件以获得更准相机控制，并以输入图像补外观。效果优于透视新视角方法与自身透视版本，蒸馏成少步自回归生成器后可以 6.8 帧每秒流式输出长 360 度视频。 generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. existing novel-view synthesis (nvs) methods often combine 3d reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. we propose surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. like recent perspective methods, surround conditions on point-cloud renders instead of plucker rays for more accurate camera control with less post-training. perspective renders become empty when the camera leaves the input field of view, but 360° renders tend to keep the reconstructed points in view and thus continue to guide surround. as the renders are sparse and lack appearance detail, surround also takes the input images as context. we further distill surround into a few-step autoregressive generator that streams long 360° video at up to 6.8 frames per second. surround outperforms perspective nvs methods as well as a perspective version of itself, and produces temporally consistent videos, which we attribute to generating the whole scene at once. it also surpasses existing 360° generative methods in video quality and camera control, and its videos yield better 3d gaussian splatting reconstructions than those of perspective methods. carnegie mellon university, usa; meta reality labs, usa khiem vuong, nikhil keetha, johannes schönberger, lorenzo bertoni, christian richardt, samuel rota bulò, deva ramanan, srinivasa narasimhan, peter kontschieder, peter hedman cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22840",
+      "title": "Reins: Agentic Autonomous Driving",
+      "authors": "Ellington Kirby, Elias Ramzi, Éloi Zablocki, Monika Wysoczanska, Amaia Cardiel, Andrei Bursuc, Alexandre Boulch",
+      "affiliations": "valeo.ai, France; APTIKAL, LIG, Universite Grenoble Alpes, France",
+      "published_date": "2026-12-14",
+      "categories": "cs.RO, cs.CV",
+      "abstract": "Agents autonomously write software and run experiments, yet struggle to drive, a skill most humans learn in hours. We show that with a simple harness and access to tools, they drive competitively from sensor inputs alone. To evaluate Agentic Autonomous Driving, Reins runs a general-purpose agent on existing closed-loop driving benchmarks: the agent looks at the cameras, calls perception tools, writes its own code, and commits to a driving trajectory. In the CARLA simulator, Gemini 4 Neon sets a new camera-only state-of-the-art result on Bench2Drive ahead of GPT-6.2 Sol and Claude Opus 5.5, and sets a new state-of-the-art on Fail2Drive's long-tail scenarios, ahead of every method that drives from sensors, LiDAR included. With privileged perception, every agent drives nearly perfectly. Explaining how the controller executes trajectories matters more than improving perception. Our code is publicly available at https://valeoai.github.io/Reins/",
+      "summary_cn": "提出把通用智能体直接放进闭环驾驶基准做智能体式自动驾驶：智能体看相机、调用感知工具、自写代码并提交轨迹。CARLA 的 Bench2Drive 上 Gemini 4 Neon 刷新纯视觉最优，Fail2Drive 长尾场景超过所有含激光雷达的传感器驱动方法；作者指出如何解释轨迹执行比提升感知更关键。",
+      "pdf_filename": "2612.22840.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "闭环仿真",
+        "自动驾驶",
+        "点云",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22840",
+      "search_text": "reins: agentic autonomous driving 闭环仿真 自动驾驶 点云 仿真器 提出把通用智能体直接放进闭环驾驶基准做智能体式自动驾驶：智能体看相机、调用感知工具、自写代码并提交轨迹。carla 的 bench2drive 上 gemini 4 neon 刷新纯视觉最优，fail2drive 长尾场景超过所有含激光雷达的传感器驱动方法；作者指出如何解释轨迹执行比提升感知更关键。 agents autonomously write software and run experiments, yet struggle to drive, a skill most humans learn in hours. we show that with a simple harness and access to tools, they drive competitively from sensor inputs alone. to evaluate agentic autonomous driving, reins runs a general-purpose agent on existing closed-loop driving benchmarks: the agent looks at the cameras, calls perception tools, writes its own code, and commits to a driving trajectory. in the carla simulator, gemini 4 neon sets a new camera-only state-of-the-art result on bench2drive ahead of gpt-6.2 sol and claude opus 5.5, and sets a new state-of-the-art on fail2drive's long-tail scenarios, ahead of every method that drives from sensors, lidar included. with privileged perception, every agent drives nearly perfectly. explaining how the controller executes trajectories matters more than improving perception. our code is publicly available at https://valeoai.github.io/reins/ valeo.ai, france; aptikal, lig, universite grenoble alpes, france ellington kirby, elias ramzi, éloi zablocki, monika wysoczanska, amaia cardiel, andrei bursuc, alexandre boulch cs.ro, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22765",
+      "title": "Procedural VFX Generation with AI Agents",
+      "authors": "Yuekun Dai, Weifeng Chen, Yijun Li, Xinyu Gong, Dong Liu, Shangchen Zhou, Chen Change Loy",
+      "affiliations": "S-Lab, Nanyang Technological University, Singapore; Adobe",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Professional visual effects (VFX) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. Existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. We introduce VFXGen, an agentic framework that generates editable 2D and 3D VFX directly as executable Adobe After Effects projects. VFXGen exposes projects through a structured JSON representation and decomposes generation into two stages: a Planner converts a text prompt and reference image into a compositional plan, and an Executor realizes the plan as operations and parameters that reconstruct a valid project. With the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with GUI- or MCP-based interaction. Since high-quality artist-authored After Effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from Unreal Engine assets, VFX composition from online tutorials, and executable operations and parameters from After Effects projects. We also establish, to our knowledge, the first benchmark for procedural VFX generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. After fine-tuning, VFXGen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. These results establish structured project generation as a practical alternative to flattened VFX synthesis.",
+      "summary_cn": "提出智能体式程序化视效生成框架：规划器把文字提示与参考图转成构图方案，执行器落地为可执行操作与参数，直接输出可编辑的 After Effects 工程。结构化文件接口使 token 消耗降约 90%、工程复杂度降 70%-84%，并建立首个程序化视效基准，微调后用户偏好 top-1 达 47.8%。",
+      "pdf_filename": "2612.22765.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.22765",
+      "search_text": "procedural vfx generation with ai agents  提出智能体式程序化视效生成框架：规划器把文字提示与参考图转成构图方案，执行器落地为可执行操作与参数，直接输出可编辑的 after effects 工程。结构化文件接口使 token 消耗降约 90%、工程复杂度降 70%-84%，并建立首个程序化视效基准，微调后用户偏好 top-1 达 47.8%。 professional visual effects (vfx) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. we introduce vfxgen, an agentic framework that generates editable 2d and 3d vfx directly as executable adobe after effects projects. vfxgen exposes projects through a structured json representation and decomposes generation into two stages: a planner converts a text prompt and reference image into a compositional plan, and an executor realizes the plan as operations and parameters that reconstruct a valid project. with the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with gui- or mcp-based interaction. since high-quality artist-authored after effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from unreal engine assets, vfx composition from online tutorials, and executable operations and parameters from after effects projects. we also establish, to our knowledge, the first benchmark for procedural vfx generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. after fine-tuning, vfxgen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. these results establish structured project generation as a practical alternative to flattened vfx synthesis. s-lab, nanyang technological university, singapore; adobe yuekun dai, weifeng chen, yijun li, xinyu gong, dong liu, shangchen zhou, chen change loy cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22690",
+      "title": "MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset",
+      "authors": "Nitya Narahari, Prerana Somarapu, Ayush Pandey",
+      "affiliations": "University of California, Merced, USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.RO, cs.MA",
+      "abstract": "Testing autonomous driving systems in simulation depends on scenarios that reflect real traffic. But writing such scenarios by hand is slow and covers only a narrow range of situations. Here, we present an end-to-end pipeline that uses Multi-Agent Reasoning for CARLA Simulations (MARCS) from the Waymo Open Motion Dataset. This pipeline converts annotated real driving scenes into Scenic programs for CARLA. We use the WOMD-Reasoning dataset that describes each scene in natural language as questions and answers. We design four LLM agents, built on GPT 6 Luna, that specify the key elements of the CARLA simulation: an environment agent, an ego vehicle agent, a surrounding vehicle agent and an interaction agent. Each agent works through a fixed YAML template, and our design ensures that the agents perform their required actions on the YAML step by step. A rule-based step then converts the completed YAML into a simulator-ready specification, and a fifth agent writes a Scenic program from this specification by calling a library of verified driving behaviors. We show the application of our pipeline in running successful CARLA simulations for several real driving scenarios in the WOMD-Reasoning dataset. We evaluate our pipeline on 46 four-way junction cases that include complex ego maneuvers such as turning left, turning right and yielding to surrounding vehicles. In 25 of the 26 cases that required a vehicle to yield, the simulation showed the correct yielding behavior. We compare the performance of MARCS with baseline one-shot and few-shot pipelines using frontier LLM models. We find that our pipeline outperforms the baseline Scenic code generation which fails to simulate several simple scenarios. This demonstrates the utility of our multi-agent pipeline in generating verified and reliable 3D simulations of real autonomous driving scenarios.",
+      "summary_cn": "提出从 Waymo Open Motion Dataset 自动生成 CARLA 场景的端到端流水线：四个大模型智能体按固定 YAML 模板分别填写环境、自车、周边车辆与交互要素，第五个智能体再调用经验证的行为库写出 Scenic 程序。46 个十字路口案例全部跑通，26 个需让行案例中 25 个表现出正确让行。",
+      "pdf_filename": "2612.22690.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "自动驾驶",
+        "大语言模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22690",
+      "search_text": "marcs: multi-agent reasoning for carla simulations of autonomous driving from the waymo open motion dataset 自动驾驶 大语言模型 仿真器 提出从 waymo open motion dataset 自动生成 carla 场景的端到端流水线：四个大模型智能体按固定 yaml 模板分别填写环境、自车、周边车辆与交互要素，第五个智能体再调用经验证的行为库写出 scenic 程序。46 个十字路口案例全部跑通，26 个需让行案例中 25 个表现出正确让行。 testing autonomous driving systems in simulation depends on scenarios that reflect real traffic. but writing such scenarios by hand is slow and covers only a narrow range of situations. here, we present an end-to-end pipeline that uses multi-agent reasoning for carla simulations (marcs) from the waymo open motion dataset. this pipeline converts annotated real driving scenes into scenic programs for carla. we use the womd-reasoning dataset that describes each scene in natural language as questions and answers. we design four llm agents, built on gpt 6 luna, that specify the key elements of the carla simulation: an environment agent, an ego vehicle agent, a surrounding vehicle agent and an interaction agent. each agent works through a fixed yaml template, and our design ensures that the agents perform their required actions on the yaml step by step. a rule-based step then converts the completed yaml into a simulator-ready specification, and a fifth agent writes a scenic program from this specification by calling a library of verified driving behaviors. we show the application of our pipeline in running successful carla simulations for several real driving scenarios in the womd-reasoning dataset. we evaluate our pipeline on 46 four-way junction cases that include complex ego maneuvers such as turning left, turning right and yielding to surrounding vehicles. in 25 of the 26 cases that required a vehicle to yield, the simulation showed the correct yielding behavior. we compare the performance of marcs with baseline one-shot and few-shot pipelines using frontier llm models. we find that our pipeline outperforms the baseline scenic code generation which fails to simulate several simple scenarios. this demonstrates the utility of our multi-agent pipeline in generating verified and reliable 3d simulations of real autonomous driving scenarios. university of california, merced, usa nitya narahari, prerana somarapu, ayush pandey cs.ro, cs.ma"
+    },
+    {
+      "arxiv_id": "2612.22613",
+      "title": "DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving",
+      "authors": "Zhenjie Yang, Xinqi Wang, Haochen Tian, Caojun Wang, Shaofeng Zhang, Xiaosong Jia",
+      "affiliations": "Fudan University, China; The University of Hong Kong, China; University of Science and Technology of China, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "World action models (WAMs) generate ego trajectories together with future scene dynamics, enabling them to anticipate the consequences of driving decisions. However, existing WAMs do not use their imagination for self-improvement: it serves only action generation, and post-training in driving relies on external rewards derived from hand-designed rules or separate simulators. Inspired by recursive self-improvement (RSI) in LLM-based agents, we present DriveRSI, an RSI framework built around a single WAM with a mixture-of-transformers (MoT) architecture. The WAM uses role-specific transformer weights and a joint attention for three roles: a policy that proposes candidate trajectories, a simulator that imagines the future associated with each trajectory, and an evaluator that assesses each candidate together with its imagined future. DriveRSI improves itself iteratively through a failure-set-driven two-step process: Failure Mining and Joint Post-Training. Specifically, it first probes the model on the training scenes and collects those on which it still fails, and then post-trains the policy on these scenes with Group Relative Policy Optimization (GRPO), while the evaluator is trained jointly with the policy on the same candidates and corresponding imagined futures. Each round re-selects the failure sets, increases the exploration strength and refines the evaluator, so that the model also improves its own improvement process. With a single trajectory and no video generation at inference time, DriveRSI achieves state-of-the-art (SOTA) results on four benchmarks: NAVSIM navtest with 92.1 PDMS (v1) and 91.8 EPDMS (v2), navhard with 40.1 two-stage EPDMS, and HUGSIM with a zero-shot closed-loop HD-Score of 45.1.",
+      "summary_cn": "指出现有世界动作模型只用想象做动作生成、后训练依赖外部奖励，提出单一混合 Transformer 世界动作模型分别承担策略、模拟器与评估器，并用失败集驱动的失败挖掘加 GRPO 联合后训练实现递归自我提升。仅用单条轨迹、不做视频生成即可在端到端自动驾驶上多轮迭代改进规划。",
+      "pdf_filename": "2612.22613.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "视频生成",
+        "自动驾驶",
+        "大语言模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22613",
+      "search_text": "driversi: recursive self-improvement of world action models for end-to-end autonomous driving 闭环仿真 视频生成 自动驾驶 大语言模型 仿真器 指出现有世界动作模型只用想象做动作生成、后训练依赖外部奖励，提出单一混合 transformer 世界动作模型分别承担策略、模拟器与评估器，并用失败集驱动的失败挖掘加 grpo 联合后训练实现递归自我提升。仅用单条轨迹、不做视频生成即可在端到端自动驾驶上多轮迭代改进规划。 world action models (wams) generate ego trajectories together with future scene dynamics, enabling them to anticipate the consequences of driving decisions. however, existing wams do not use their imagination for self-improvement: it serves only action generation, and post-training in driving relies on external rewards derived from hand-designed rules or separate simulators. inspired by recursive self-improvement (rsi) in llm-based agents, we present driversi, an rsi framework built around a single wam with a mixture-of-transformers (mot) architecture. the wam uses role-specific transformer weights and a joint attention for three roles: a policy that proposes candidate trajectories, a simulator that imagines the future associated with each trajectory, and an evaluator that assesses each candidate together with its imagined future. driversi improves itself iteratively through a failure-set-driven two-step process: failure mining and joint post-training. specifically, it first probes the model on the training scenes and collects those on which it still fails, and then post-trains the policy on these scenes with group relative policy optimization (grpo), while the evaluator is trained jointly with the policy on the same candidates and corresponding imagined futures. each round re-selects the failure sets, increases the exploration strength and refines the evaluator, so that the model also improves its own improvement process. with a single trajectory and no video generation at inference time, driversi achieves state-of-the-art (sota) results on four benchmarks: navsim navtest with 92.1 pdms (v1) and 91.8 epdms (v2), navhard with 40.1 two-stage epdms, and hugsim with a zero-shot closed-loop hd-score of 45.1. fudan university, china; the university of hong kong, china; university of science and technology of china, china zhenjie yang, xinqi wang, haochen tian, caojun wang, shaofeng zhang, xiaosong jia cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22550",
+      "title": "Agentic Controller Design from Quantitative and Natural-Language Feedback",
+      "authors": "Davide Risi, Cristian Brugnara, Manas Mejari, Marco Forgione, Loris Roveda, Dario Piga",
+      "affiliations": "University of Applied Sciences and Arts of Southern Switzerland (SUPSI), Switzerland; IDSIA, Switzerland; Politecnico di Milano, Italy",
+      "published_date": "2026-12-14",
+      "categories": "cs.RO, cs.AI, eess.SY",
+      "abstract": "Desired closed-loop behaviours are often easier to describe in words than to encode in a scalar cost function. For example, a driver may want a vehicle to overtake earlier without making the manoeuvre too aggressive, while a drone operator may accept longer arrival times in exchange for smoother trajectories and more reliable settling. We present ACTA (Autonomous Controller Tuning Agent), a framework in which a human expresses such preferences in natural language and a coding agent based on a large language model translates them into modifications of the controller configuration. At each iteration, the agent proposes a candidate based on the operator's feedback and the record of previous experiments, which is then evaluated in closed loop and inspected by the operator, whose feedback guides subsequent modifications. When closed-loop performance can be measured by a scalar cost, ACTA supports quantitative tuning: the agent uses the cost to guide its proposals, while a predefined acceptance rule accounts for variability in controller synthesis. ACTA is evaluated on three case studies: (i) in-hand cube reorientation with a dexterous hand, where ACTA tunes a reinforcement learning policy and outperforms random search and Bayesian optimization with one third of their training runs; (ii) overtaking in the CARLA driving simulator, where ACTA tunes a model predictive controller and a path planner from qualitative driver feedback to achieve fast and cautious driving styles; and (iii) a multi-quadrotor crossing task, where operator feedback guides trade-offs between settling performance, flight safety, and trajectory smoothness.",
+      "summary_cn": "提出智能体控制器调参框架 ACTA：操作者用自然语言描述期望闭环行为，大模型编码智能体据此修改控制器配置，在闭环中评估后由操作者反馈迭代。灵巧手转立方体任务中调强化学习策略，训练轮数仅为随机搜索与贝叶斯优化的三分之一；CARLA 超车场景可调出快速与谨慎两种驾驶风格。",
+      "pdf_filename": "2612.22550.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "大语言模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22550",
+      "search_text": "agentic controller design from quantitative and natural-language feedback 闭环仿真 强化学习 大语言模型 仿真器 提出智能体控制器调参框架 acta：操作者用自然语言描述期望闭环行为，大模型编码智能体据此修改控制器配置，在闭环中评估后由操作者反馈迭代。灵巧手转立方体任务中调强化学习策略，训练轮数仅为随机搜索与贝叶斯优化的三分之一；carla 超车场景可调出快速与谨慎两种驾驶风格。 desired closed-loop behaviours are often easier to describe in words than to encode in a scalar cost function. for example, a driver may want a vehicle to overtake earlier without making the manoeuvre too aggressive, while a drone operator may accept longer arrival times in exchange for smoother trajectories and more reliable settling. we present acta (autonomous controller tuning agent), a framework in which a human expresses such preferences in natural language and a coding agent based on a large language model translates them into modifications of the controller configuration. at each iteration, the agent proposes a candidate based on the operator's feedback and the record of previous experiments, which is then evaluated in closed loop and inspected by the operator, whose feedback guides subsequent modifications. when closed-loop performance can be measured by a scalar cost, acta supports quantitative tuning: the agent uses the cost to guide its proposals, while a predefined acceptance rule accounts for variability in controller synthesis. acta is evaluated on three case studies: (i) in-hand cube reorientation with a dexterous hand, where acta tunes a reinforcement learning policy and outperforms random search and bayesian optimization with one third of their training runs; (ii) overtaking in the carla driving simulator, where acta tunes a model predictive controller and a path planner from qualitative driver feedback to achieve fast and cautious driving styles; and (iii) a multi-quadrotor crossing task, where operator feedback guides trade-offs between settling performance, flight safety, and trajectory smoothness. university of applied sciences and arts of southern switzerland (supsi), switzerland; idsia, switzerland; politecnico di milano, italy davide risi, cristian brugnara, manas mejari, marco forgione, loris roveda, dario piga cs.ro, cs.ai, eess.sy"
+    },
+    {
+      "arxiv_id": "2612.22525",
+      "title": "EgoWrist: Reconstructing World-Space Hand Interaction from Head and Wrist Videos",
+      "authors": "Naru Suzuki, Takehiko Ohkawa, Satoshi Ikehata, Yoichi Sato, Shuhei Kurita",
+      "affiliations": "The University of Tokyo, Japan; National Institute of Informatics, Japan",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Reconstructing hand motion and contact from egocentric video is important for AR/VR and robot learning. Egocentric hand reconstruction has largely focused on head-mounted video, while human demonstrations for robotics are increasingly recorded with head and wrist cameras. Head views alone often miss fingers and contact regions due to occlusion or a limited field of view; wrist views provide complementary observations. We present EgoWrist, a framework for reconstructing world-space hand motion and estimating dense hand-object contact from synchronized head and dual-wrist RGB videos. EgoWristSynth provides motion-capture-based synthetic supervision for training, while EgoWristReal provides bare-hand recordings with multiview-fitted annotations for evaluation. Our Multi-View Hand Transformer (MVHT) adapts a pretrained single-view prior to fuse information from a variable number of head, wrist, or external views for framewise pose estimation. A contact head predicts dense contact from these features. We initialize camera trajectories with a feed-forward 3D transformer and use image observations and wrist-camera attachment constraints to refine world-space hand motion. On EgoWristReal, our full pipeline achieves the lowest hand-motion errors among the evaluated pipelines and the highest contact F1 and AP under the reported protocols. In conventional multiview settings, MVHT outperforms baselines on ARCTIC, HO3D, and OakInk.",
+      "summary_cn": "从同步头部与双腕 RGB 视频重建世界坐标手部运动并估计稠密手物接触：构建合成与真实两套数据，多视图手部 Transformer 融合可变数量视角做逐帧位姿，接触头预测稠密接触，并用前馈三维 Transformer 初始化相机轨迹后据腕部附着约束精化。真实集上手部运动误差最低、接触 F1 与 AP 最高。",
+      "pdf_filename": "2612.22525.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "B",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.22525",
+      "search_text": "egowrist: reconstructing world-space hand interaction from head and wrist videos  从同步头部与双腕 rgb 视频重建世界坐标手部运动并估计稠密手物接触：构建合成与真实两套数据，多视图手部 transformer 融合可变数量视角做逐帧位姿，接触头预测稠密接触，并用前馈三维 transformer 初始化相机轨迹后据腕部附着约束精化。真实集上手部运动误差最低、接触 f1 与 ap 最高。 reconstructing hand motion and contact from egocentric video is important for ar/vr and robot learning. egocentric hand reconstruction has largely focused on head-mounted video, while human demonstrations for robotics are increasingly recorded with head and wrist cameras. head views alone often miss fingers and contact regions due to occlusion or a limited field of view; wrist views provide complementary observations. we present egowrist, a framework for reconstructing world-space hand motion and estimating dense hand-object contact from synchronized head and dual-wrist rgb videos. egowristsynth provides motion-capture-based synthetic supervision for training, while egowristreal provides bare-hand recordings with multiview-fitted annotations for evaluation. our multi-view hand transformer (mvht) adapts a pretrained single-view prior to fuse information from a variable number of head, wrist, or external views for framewise pose estimation. a contact head predicts dense contact from these features. we initialize camera trajectories with a feed-forward 3d transformer and use image observations and wrist-camera attachment constraints to refine world-space hand motion. on egowristreal, our full pipeline achieves the lowest hand-motion errors among the evaluated pipelines and the highest contact f1 and ap under the reported protocols. in conventional multiview settings, mvht outperforms baselines on arctic, ho3d, and oakink. the university of tokyo, japan; national institute of informatics, japan naru suzuki, takehiko ohkawa, satoshi ikehata, yoichi sato, shuhei kurita cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22444",
+      "title": "MambaSplat-4D: Rotation-Invariant 4D Classification of Gaussian Splatting Sequences",
+      "authors": "Alessandro Verdiesen, H. Peter Hofstee, Zaid Al-Ars",
+      "affiliations": "Delft University of Technology, Netherlands",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "While 3D Gaussian Splatting (3DGS) has revolutionized real-time rendering, its potential for spatial-temporal understanding remains underexplored. Feed-forward 3DGS now enables near-real-time per-frame reconstruction from multi-view images, making temporal sequences of Gaussian Splats a practical representation for dynamic scene modeling, yet existing methods either use point clouds, lack guaranteed rotation invariance, or cannot handle temporal sequences. We present MambaSplat-4D, a rotation-invariant architecture operating directly on the full 14-parameter feed-forward 3DGS representation (position, quaternion, scale, opacity, and DC color) in three stages: a Gaussian Lifting procedure maps all coefficients into an equivariant feature space, where a Vector Neuron transformer captures inter-Gaussian relationships; the VN-In bridge, a learned equivariant-frame projection at the spatial-temporal boundary, converts these features into rotation-invariant scalars, recovering up to the $3C-3$ independent $\\mathrm{SO}(3)$ invariants when the pooled feature is full-rank; and a Mamba state-space model encodes temporal dynamics in linear time, enabling efficient classification of dynamic Gaussian Splat sequences. The projection is invariant for any learned frame, so predictions are invariant by construction under arbitrary (per-frame) $\\mathrm{SO}(3)$ rotations. On static 3DGS benchmarks VN-In is level with the VNStdFeature bridge at a matched ~27k bridge budget, and on temporal 4D benchmarks it reaches VNStdFeature's accuracy with 75x fewer bridge parameters. To enable evaluation of temporal 3DGS classification, we release AeroSplat-4D, a synthetic dataset pairing temporal 4DGS sequences with aerial object classes, with its generation pipeline, the MambaSplat-4D architecture, and evaluations.",
+      "summary_cn": "提出直接作用于前馈三维高斯全部 14 个参数、具旋转不变性的四维分类框架：高斯提升把系数映射到等变特征空间，向量神经元 Transformer 建模高斯间关系，VN-In 桥接转为 SO(3) 不变量，Mamba 状态空间线性时间编码时序，从而对任意逐帧旋转的泼溅序列稳定分类。",
+      "pdf_filename": "2612.22444.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "实时渲染",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22444",
+      "search_text": "mambasplat-4d: rotation-invariant 4d classification of gaussian splatting sequences 3dgs 4dgs 实时渲染 点云 提出直接作用于前馈三维高斯全部 14 个参数、具旋转不变性的四维分类框架：高斯提升把系数映射到等变特征空间，向量神经元 transformer 建模高斯间关系，vn-in 桥接转为 so(3) 不变量，mamba 状态空间线性时间编码时序，从而对任意逐帧旋转的泼溅序列稳定分类。 while 3d gaussian splatting (3dgs) has revolutionized real-time rendering, its potential for spatial-temporal understanding remains underexplored. feed-forward 3dgs now enables near-real-time per-frame reconstruction from multi-view images, making temporal sequences of gaussian splats a practical representation for dynamic scene modeling, yet existing methods either use point clouds, lack guaranteed rotation invariance, or cannot handle temporal sequences. we present mambasplat-4d, a rotation-invariant architecture operating directly on the full 14-parameter feed-forward 3dgs representation (position, quaternion, scale, opacity, and dc color) in three stages: a gaussian lifting procedure maps all coefficients into an equivariant feature space, where a vector neuron transformer captures inter-gaussian relationships; the vn-in bridge, a learned equivariant-frame projection at the spatial-temporal boundary, converts these features into rotation-invariant scalars, recovering up to the $3c-3$ independent $\\mathrm{so}(3)$ invariants when the pooled feature is full-rank; and a mamba state-space model encodes temporal dynamics in linear time, enabling efficient classification of dynamic gaussian splat sequences. the projection is invariant for any learned frame, so predictions are invariant by construction under arbitrary (per-frame) $\\mathrm{so}(3)$ rotations. on static 3dgs benchmarks vn-in is level with the vnstdfeature bridge at a matched ~27k bridge budget, and on temporal 4d benchmarks it reaches vnstdfeature's accuracy with 75x fewer bridge parameters. to enable evaluation of temporal 3dgs classification, we release aerosplat-4d, a synthetic dataset pairing temporal 4dgs sequences with aerial object classes, with its generation pipeline, the mambasplat-4d architecture, and evaluations. delft university of technology, netherlands alessandro verdiesen, h. peter hofstee, zaid al-ars cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22321",
+      "title": "DAMN-GS: Decoupled Appearance and Motion for Non-rigid Gaussian Splatting",
+      "authors": "Mahtab Dahaghin, David Svitov, Alessio Del Bue, Vittorio Murino, Bodo Rosenhahn",
+      "affiliations": "University of Genoa, Italy; Istituto Italiano di Tecnologia, Italy; Leibniz Universitat Hannover, Germany",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV, cs.GR",
+      "abstract": "Dynamic Gaussian splatting captures fine appearance detail with dense Gaussians, but querying a deformation field for each Gaussian per frame makes motion computation scale with appearance density. Organizing motion around scene structure allows many detail primitives to share a compact deformation model. We introduce DAMN-GS, a dynamic scene representation built from Quads, each comprising a deformable rectangular parent and nested Gaussians. We first reconstruct coarse geometry with the parents, then initialize Gaussians in their local frames. Each parent receives one deformation-field query per frame for rigid motion, while four learned corner controls define a spatially varying local warp that the Gaussians follow analytically. The same warp mechanism makes a trained scene editable without retraining. When a part is re-posed, the surrounding Quads follow, and each Quad absorbs residual non-rigid motion by warping its corners, allowing surfaces to stretch and bend, with fewer artifacts on average than prior editable methods. DAMN-GS outperforms state-of-the-art methods in average PSNR on D-NeRF with 13.5x fewer deformation queries than Grid4D, and at a matched number of Gaussians renders faster on every scene and is more accurate on average. For compact deployment, fitted cubic B-splines can replace the deformation field after training. The fitted global trajectories occupy 2.5x less storage than the deformation field they replace, with an average PSNR decrease of 0.36 dB on D-NeRF. Project page: https://mahtaabdn.github.io/damn-gs-page/.",
+      "summary_cn": "指出动态高斯为每个高斯每帧查询形变场使运动计算随外观密度增长，提出 Quad 结构：可形变矩形父节点每帧只查一次形变场获得刚体运动，四角控制定义局部扭曲，嵌套高斯解析跟随。D-NeRF 上平均 PSNR 最优且形变查询比 Grid4D 少 13.5 倍，训练后可用 B 样条替代形变场省 2.5 倍存储。",
+      "pdf_filename": "2612.22321.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "NeRF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22321",
+      "search_text": "damn-gs: decoupled appearance and motion for non-rigid gaussian splatting 3dgs 4dgs nerf 指出动态高斯为每个高斯每帧查询形变场使运动计算随外观密度增长，提出 quad 结构：可形变矩形父节点每帧只查一次形变场获得刚体运动，四角控制定义局部扭曲，嵌套高斯解析跟随。d-nerf 上平均 psnr 最优且形变查询比 grid4d 少 13.5 倍，训练后可用 b 样条替代形变场省 2.5 倍存储。 dynamic gaussian splatting captures fine appearance detail with dense gaussians, but querying a deformation field for each gaussian per frame makes motion computation scale with appearance density. organizing motion around scene structure allows many detail primitives to share a compact deformation model. we introduce damn-gs, a dynamic scene representation built from quads, each comprising a deformable rectangular parent and nested gaussians. we first reconstruct coarse geometry with the parents, then initialize gaussians in their local frames. each parent receives one deformation-field query per frame for rigid motion, while four learned corner controls define a spatially varying local warp that the gaussians follow analytically. the same warp mechanism makes a trained scene editable without retraining. when a part is re-posed, the surrounding quads follow, and each quad absorbs residual non-rigid motion by warping its corners, allowing surfaces to stretch and bend, with fewer artifacts on average than prior editable methods. damn-gs outperforms state-of-the-art methods in average psnr on d-nerf with 13.5x fewer deformation queries than grid4d, and at a matched number of gaussians renders faster on every scene and is more accurate on average. for compact deployment, fitted cubic b-splines can replace the deformation field after training. the fitted global trajectories occupy 2.5x less storage than the deformation field they replace, with an average psnr decrease of 0.36 db on d-nerf. project page: https://mahtaabdn.github.io/damn-gs-page/. university of genoa, italy; istituto italiano di tecnologia, italy; leibniz universitat hannover, germany mahtab dahaghin, david svitov, alessio del bue, vittorio murino, bodo rosenhahn cs.cv, cs.gr"
+    },
+    {
+      "arxiv_id": "2612.22247",
+      "title": "bands_solver_gpu: a fast GPU plane-wave Maxwell eigensolver with bottom-up and a Chebyshev frequency-window solver and MPB backwards compatible",
+      "authors": "Francisco Hernandez Alejandre, Luis S. Froufe-Pérez, Frank Scheffold",
+      "affiliations": "University of Fribourg, Switzerland",
+      "published_date": "2026-12-14",
+      "categories": "physics.optics, physics.comp-ph",
+      "abstract": "We developed a Python package that computes photonic band structures and electromagnetic modes of periodic dielectric structures on NVIDIA GPUs. It solves the same transverse plane-wave Maxwell eigenproblem as MPB (MIT Photonic Bands) for which we offer compatibility for native MPB input files in the Scheme language (ctl files) and full compatibility with the modern Python interface. We introduce two different solver modes: a deflated block LOBPCG (locally optimal block preconditioned conjugate gradient) for classical bottom-up band structure calculations and a window frequency solver which uses a Chebyshev filter diagonalization, a method used in electronic-structure calculations that, to our knowledge, had not been applied to photonic bands. When the solver's vectors do not fit in the GPU, they are kept in host memory and sent through one or several cards. For an amorphous network of dielectric rods comprising 10,000 vertices at a resolution of $256^3$, computing every band from the lowest, as MPB does, would require 2.76 TB of memory. The window solver requires only 215 GB and finds 191 states around the gap in 21.14h on four RTX 4090 cards.",
+      "summary_cn": "发布面向周期介质结构的 GPU 平面波 Maxwell 本征求解器，在经典自底向上 LOBPCG 之外引入电子结构计算常用的 Chebyshev 滤波对角化做频率窗求解，兼容 MPB 的 Scheme 与 Python 接口，向量超出显存时驻留主机内存。一万顶点非晶结构中逐带求解需 2.76 TB 内存，窗求解仅需 215 GB。",
+      "pdf_filename": "2612.22247.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.22247",
+      "search_text": "bands_solver_gpu: a fast gpu plane-wave maxwell eigensolver with bottom-up and a chebyshev frequency-window solver and mpb backwards compatible  发布面向周期介质结构的 gpu 平面波 maxwell 本征求解器，在经典自底向上 lobpcg 之外引入电子结构计算常用的 chebyshev 滤波对角化做频率窗求解，兼容 mpb 的 scheme 与 python 接口，向量超出显存时驻留主机内存。一万顶点非晶结构中逐带求解需 2.76 tb 内存，窗求解仅需 215 gb。 we developed a python package that computes photonic band structures and electromagnetic modes of periodic dielectric structures on nvidia gpus. it solves the same transverse plane-wave maxwell eigenproblem as mpb (mit photonic bands) for which we offer compatibility for native mpb input files in the scheme language (ctl files) and full compatibility with the modern python interface. we introduce two different solver modes: a deflated block lobpcg (locally optimal block preconditioned conjugate gradient) for classical bottom-up band structure calculations and a window frequency solver which uses a chebyshev filter diagonalization, a method used in electronic-structure calculations that, to our knowledge, had not been applied to photonic bands. when the solver's vectors do not fit in the gpu, they are kept in host memory and sent through one or several cards. for an amorphous network of dielectric rods comprising 10,000 vertices at a resolution of $256^3$, computing every band from the lowest, as mpb does, would require 2.76 tb of memory. the window solver requires only 215 gb and finds 191 states around the gap in 21.14h on four rtx 4090 cards. university of fribourg, switzerland francisco hernandez alejandre, luis s. froufe-pérez, frank scheffold physics.optics, physics.comp-ph"
+    },
+    {
+      "arxiv_id": "2612.22227",
+      "title": "GeoPilot: Pretrained Geometry Transformers as Endpoint Predictors for Iterative 3D Reconstruction",
+      "authors": "Qianliang Wu, Yaqing Ding, Guangwei Gao, Weiping Ding, Jianjun Qian",
+      "affiliations": "Nantong University, China; Southeast University, China; Nanjing University of Science and Technology, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Pretrained geometry transformers learn strong geometric priors for estimating camera poses and scene geometry from multiple images in a single forward pass. Can these same priors guide iterative refinement of the reconstruction? We introduce \\textbf{GeoPilot}, which turns a frozen geometry transformer into a camera pose endpoint predictor. At each iteration, we use the current poses to transform local point maps into a common coordinate frame. We encode the resulting 3D coordinates as additional rotations in the positional encoding of cross-view attention. Given the images and this geometric feedback, the transformer predicts target poses. A separate sampler updates the current poses using these predictions. We analyze how geometric feedback and successive endpoint predictions affect pose refinement. We evaluate GeoPilot on camera pose estimation and multi-view reconstruction across multiple benchmarks. We test how Pi3 responds to changes in the input geometry and where to apply feedback in Pi3 and VGGT. With Pi3, we compare seven deterministic and stochastic samplers on uniform and nonuniform time grids and vary the number of predictor calls. Our experiments show that different sampling trajectories can lead to different endpoint predictions, even with the same input images and pretrained weights. These findings suggest that pretrained geometry transformers can serve as endpoint predictors for iterative reconstruction without additional training.",
+      "summary_cn": "把冻结的预训练几何 Transformer 当作相机位姿端点预测器：每轮用当前位姿把局部点图变换到公共坐标系，将三维坐标编码为跨视图注意力位置编码的额外旋转，再由采样器据预测更新位姿。无需额外训练即在 ETH3D、HiRoom 等基准降低位姿与重建误差，并揭示采样轨迹会改变端点预测。",
+      "pdf_filename": "2612.22227.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22227",
+      "search_text": "geopilot: pretrained geometry transformers as endpoint predictors for iterative 3d reconstruction 前馈3d重建 把冻结的预训练几何 transformer 当作相机位姿端点预测器：每轮用当前位姿把局部点图变换到公共坐标系，将三维坐标编码为跨视图注意力位置编码的额外旋转，再由采样器据预测更新位姿。无需额外训练即在 eth3d、hiroom 等基准降低位姿与重建误差，并揭示采样轨迹会改变端点预测。 pretrained geometry transformers learn strong geometric priors for estimating camera poses and scene geometry from multiple images in a single forward pass. can these same priors guide iterative refinement of the reconstruction? we introduce \\textbf{geopilot}, which turns a frozen geometry transformer into a camera pose endpoint predictor. at each iteration, we use the current poses to transform local point maps into a common coordinate frame. we encode the resulting 3d coordinates as additional rotations in the positional encoding of cross-view attention. given the images and this geometric feedback, the transformer predicts target poses. a separate sampler updates the current poses using these predictions. we analyze how geometric feedback and successive endpoint predictions affect pose refinement. we evaluate geopilot on camera pose estimation and multi-view reconstruction across multiple benchmarks. we test how pi3 responds to changes in the input geometry and where to apply feedback in pi3 and vggt. with pi3, we compare seven deterministic and stochastic samplers on uniform and nonuniform time grids and vary the number of predictor calls. our experiments show that different sampling trajectories can lead to different endpoint predictions, even with the same input images and pretrained weights. these findings suggest that pretrained geometry transformers can serve as endpoint predictors for iterative reconstruction without additional training. nantong university, china; southeast university, china; nanjing university of science and technology, china qianliang wu, yaqing ding, guangwei gao, weiping ding, jianjun qian cs.cv"
+    },
+    {
+      "arxiv_id": "2612.22103",
+      "title": "VGGM-Nexus: Unified Visual Geometry-Grounded Model",
+      "authors": "Chen Zhao, Edgar Sucar, Zihang Lai, Eldar Insafutdinov, Yushi Lan, Andrea Vedaldi",
+      "affiliations": "University of Oxford, UK; FAR, Amazon",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV, cs.RO",
+      "abstract": "Visual geometry-grounded transformers provide a powerful foundation for spatial perception by reconstructing 3D scenes in a feed-forward manner. However, most existing approaches target static scenes and cannot be applied to dynamic reconstruction. Recent extensions include dynamic scenes but remain computationally inefficient for point tracking or dense high-resolution reconstruction. To address these gaps, we introduce VGGM-Nexus, an efficient and unified visual geometry-grounded model. VGGM-Nexus builds upon a new query-based paradigm that predicts a patch of 3D points from a root query at a specified target time. To achieve this, we introduce a sparse-to-dense prediction head that enables efficient prediction through two mechanisms: point-to-patch expansion, which progressively upsamples sparse queries into a dense point field; and target attention, which retrieves time-specific evidence from the selected observation. Using only public datasets, VGGM-Nexus achieves leading accuracy and computational efficiency while remaining competitive with task-specific methods, as demonstrated by extensive experiments on 3D point tracking, camera pose estimation, multi-view reconstruction, and depth estimation.",
+      "summary_cn": "针对几何基础模型多限于静态场景、动态扩展在点跟踪与稠密重建上算力开销大的问题，提出基于查询范式的统一视觉几何模型：由根查询预测指定目标时刻的三维点块，并以点块扩展与目标注意力构成的稀疏到稠密预测头上采样。仅用公开数据即在点跟踪、位姿估计、多视图重建与深度估计上兼顾精度与效率。",
+      "pdf_filename": "2612.22103.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "深度估计"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.22103",
+      "search_text": "vggm-nexus: unified visual geometry-grounded model 深度估计 针对几何基础模型多限于静态场景、动态扩展在点跟踪与稠密重建上算力开销大的问题，提出基于查询范式的统一视觉几何模型：由根查询预测指定目标时刻的三维点块，并以点块扩展与目标注意力构成的稀疏到稠密预测头上采样。仅用公开数据即在点跟踪、位姿估计、多视图重建与深度估计上兼顾精度与效率。 visual geometry-grounded transformers provide a powerful foundation for spatial perception by reconstructing 3d scenes in a feed-forward manner. however, most existing approaches target static scenes and cannot be applied to dynamic reconstruction. recent extensions include dynamic scenes but remain computationally inefficient for point tracking or dense high-resolution reconstruction. to address these gaps, we introduce vggm-nexus, an efficient and unified visual geometry-grounded model. vggm-nexus builds upon a new query-based paradigm that predicts a patch of 3d points from a root query at a specified target time. to achieve this, we introduce a sparse-to-dense prediction head that enables efficient prediction through two mechanisms: point-to-patch expansion, which progressively upsamples sparse queries into a dense point field; and target attention, which retrieves time-specific evidence from the selected observation. using only public datasets, vggm-nexus achieves leading accuracy and computational efficiency while remaining competitive with task-specific methods, as demonstrated by extensive experiments on 3d point tracking, camera pose estimation, multi-view reconstruction, and depth estimation. university of oxford, uk; far, amazon chen zhao, edgar sucar, zihang lai, eldar insafutdinov, yushi lan, andrea vedaldi cs.cv, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.21800",
+      "title": "Panoptes: An open source multi-camera 3D digital image correlation framework for in vivo geometry and deformation measurement",
+      "authors": "Roland Surlis, Kevin Moerman",
+      "affiliations": "University of Galway, Ireland",
+      "published_date": "2026-12-14",
+      "categories": "physics.med-ph",
+      "abstract": "Three-dimensional digital image correlation (DIC) is established in experimental biomechanics, but application to whole limb segments is limited by the field of view of a single stereo camera pair and out-of-plane motion during human movement. Extending coverage requires multiple synchronised cameras and a reconstruction workflow capable of combining and tracking material between stereo-pair surfaces. This work presents Panoptes, an open-source, multi-camera 3D DIC framework based on Raspberry Pi High Quality camera modules and StereoPi boards. The framework integrates synchronised image acquisition, hardware and software triggering, and reconstruction across an arbitrary number of stereo-pairs. An existing open-source DIC processing pipeline, MultiDIC, is extended to generate continuous surface meshes, transfer displacement between overlapping stereo-pair reconstructions, and merge these into a single closed surface while preserving measured detail. The framework was demonstrated using sixteen- and twenty-camera configurations, with the latter providing full circumferential limb coverage. Performance was evaluated using rigid-body translations imposed by a micrometre stage and a speckled limb phantom of known geometry. Rigid-body translations were recovered with a mean error of 0.0058 and a standard deviation of 0.0193 mm, while phantom geometry was reconstructed with a mean normal surface deviation of -0.082 mm. Three in vivo demonstrations comprised forearm pronation-supination, plantar flexion driven by triceps surae contraction, and transtibial residual-limb shape capture. All hardware designs, acquisition software, and processing code are released as open-source resources.",
+      "summary_cn": "提出开源多相机三维数字图像相关框架 Panoptes，基于树莓派高清相机与 StereoPi 实现多立体对同步采集与触发，并扩展 MultiDIC 生成连续表面网格、跨重叠区传递位移、合并为闭合曲面。刚性平移恢复误差均值 0.0058 mm，幻影几何法向偏差均值 -0.082 mm，验证了多相机拼接用于整段肢体测量的可行性。",
+      "pdf_filename": "2612.21800.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.21800",
+      "search_text": "panoptes: an open source multi-camera 3d digital image correlation framework for in vivo geometry and deformation measurement  提出开源多相机三维数字图像相关框架 panoptes，基于树莓派高清相机与 stereopi 实现多立体对同步采集与触发，并扩展 multidic 生成连续表面网格、跨重叠区传递位移、合并为闭合曲面。刚性平移恢复误差均值 0.0058 mm，幻影几何法向偏差均值 -0.082 mm，验证了多相机拼接用于整段肢体测量的可行性。 three-dimensional digital image correlation (dic) is established in experimental biomechanics, but application to whole limb segments is limited by the field of view of a single stereo camera pair and out-of-plane motion during human movement. extending coverage requires multiple synchronised cameras and a reconstruction workflow capable of combining and tracking material between stereo-pair surfaces. this work presents panoptes, an open-source, multi-camera 3d dic framework based on raspberry pi high quality camera modules and stereopi boards. the framework integrates synchronised image acquisition, hardware and software triggering, and reconstruction across an arbitrary number of stereo-pairs. an existing open-source dic processing pipeline, multidic, is extended to generate continuous surface meshes, transfer displacement between overlapping stereo-pair reconstructions, and merge these into a single closed surface while preserving measured detail. the framework was demonstrated using sixteen- and twenty-camera configurations, with the latter providing full circumferential limb coverage. performance was evaluated using rigid-body translations imposed by a micrometre stage and a speckled limb phantom of known geometry. rigid-body translations were recovered with a mean error of 0.0058 and a standard deviation of 0.0193 mm, while phantom geometry was reconstructed with a mean normal surface deviation of -0.082 mm. three in vivo demonstrations comprised forearm pronation-supination, plantar flexion driven by triceps surae contraction, and transtibial residual-limb shape capture. all hardware designs, acquisition software, and processing code are released as open-source resources. university of galway, ireland roland surlis, kevin moerman physics.med-ph"
+    },
+    {
+      "arxiv_id": "2612.21798",
+      "title": "Spatial learning for visually impaired students based on rapid 3D reconstruction",
+      "authors": "Shiqi Huang, Chenhe Fan, Zihan Wang, Bojian Li, Yachun Fan, Jianwei Guo",
+      "affiliations": "Beijing Normal University, China; Xi'an University of Posts and Telecommunications, China; National University of Singapore, Singapore",
+      "published_date": "2026-12-14",
+      "categories": "cs.HC",
+      "abstract": "Pre-visit spatial learning helps visually impaired students understand unfamiliar educational environments and prepare for independent mobility. However, creating accessible learning materials requires substantial manual effort. We address the task of generating auditory spatial learning materials from a single monocular indoor video. We reconstruct navigable space, plan feasible routes, and generate auditory instructions describing movements, spatial relationships, and landmarks. We propose a framework that combines feed-forward 3D reconstruction, automatic route planning, generative panoramic rendering, and geometry-constrained instruction generation. The reconstructed scene provides traversable regions for A*-based route planning, while path smoothing and turn analysis determine key waypoints for RGB-D panoramic rendering. At these waypoints, Qwen3-VL extracts candidate environmental cues, which are incorporated into a geometry-derived action sequence through rule-based composition and consistency checks. This design separates geometric navigation constraints from semantic descriptions, ensuring that generated instructions remain aligned with the route. Experiments across three indoor environments and 600 routes demonstrate the feasibility of the workflow, with 88.33% of routes classified as fully correct and sufficiently supported under model-based verification. A preliminary study involving 12 blindfolded sighted adults suggests improvements in turn-order recall and perceived instruction memorability. These findings support the potential of video-based auditory materials for pre-visit spatial learning, although their effectiveness for visually impaired students requires further evaluation. The data used in this study are publicly available at https://github.com/shiqi1717123/video-to-spatial-learning.",
+      "summary_cn": "面向视障学生出行前空间学习，提出从单目室内视频自动生成听觉导览材料：前馈三维重建给出可通行区域，A* 规划并平滑路线、分析转弯得到关键路点，再用 Qwen3-VL 抽取地标并按几何约束组合成指令。三个室内环境 600 条路线中 88.33% 被判定完全正确。",
+      "pdf_filename": "2612.21798.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "前馈3D重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21798",
+      "search_text": "spatial learning for visually impaired students based on rapid 3d reconstruction 前馈3d重建 面向视障学生出行前空间学习，提出从单目室内视频自动生成听觉导览材料：前馈三维重建给出可通行区域，a* 规划并平滑路线、分析转弯得到关键路点，再用 qwen3-vl 抽取地标并按几何约束组合成指令。三个室内环境 600 条路线中 88.33% 被判定完全正确。 pre-visit spatial learning helps visually impaired students understand unfamiliar educational environments and prepare for independent mobility. however, creating accessible learning materials requires substantial manual effort. we address the task of generating auditory spatial learning materials from a single monocular indoor video. we reconstruct navigable space, plan feasible routes, and generate auditory instructions describing movements, spatial relationships, and landmarks. we propose a framework that combines feed-forward 3d reconstruction, automatic route planning, generative panoramic rendering, and geometry-constrained instruction generation. the reconstructed scene provides traversable regions for a*-based route planning, while path smoothing and turn analysis determine key waypoints for rgb-d panoramic rendering. at these waypoints, qwen3-vl extracts candidate environmental cues, which are incorporated into a geometry-derived action sequence through rule-based composition and consistency checks. this design separates geometric navigation constraints from semantic descriptions, ensuring that generated instructions remain aligned with the route. experiments across three indoor environments and 600 routes demonstrate the feasibility of the workflow, with 88.33% of routes classified as fully correct and sufficiently supported under model-based verification. a preliminary study involving 12 blindfolded sighted adults suggests improvements in turn-order recall and perceived instruction memorability. these findings support the potential of video-based auditory materials for pre-visit spatial learning, although their effectiveness for visually impaired students requires further evaluation. the data used in this study are publicly available at https://github.com/shiqi1717123/video-to-spatial-learning. beijing normal university, china; xi'an university of posts and telecommunications, china; national university of singapore, singapore shiqi huang, chenhe fan, zihan wang, bojian li, yachun fan, jianwei guo cs.hc"
+    },
+    {
+      "arxiv_id": "2612.21786",
+      "title": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination",
+      "authors": "Yinghao Li, Shaojuan Wu, Yanyan Wang, Shike Li, Chenchen Zhang, Yang Gao",
+      "affiliations": "Shanxi University, China; Anhui Provincial Key Laboratory of Security Artificial Intelligence, China; Quancheng Laboratory, China; Beijing Institute of Technology, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.MA, cs.AI, cs.CL",
+      "abstract": "LLM agents coordinating for users hold private constraints and costs, yet avoiding literal private disclosures can hide that one feasible choice is far costlier than another. We test whether qualitative burden, expressed as coarse non-numeric disruption levels, bridges binary feasibility and exact private displacement costs in CalBench, a cooperative calendar-scheduling benchmark with discrete costs. Holding scheduling fixed across seven models, we vary report content, representation, guidance, and recipient visibility, tracing messages to slot choices and outcomes. On five complete model grids, required qualitative-burden reports steer agents toward cheaper feasible slots and lower completed-meeting regret relative to feasibility-only reporting. A guided four-label card cuts completed-meeting regret by 36% to 71% across three API models and keeps significant gains on four of five grids under a moderate unscheduled-meeting penalty ($λ=10$). Fixed cards raise burden-reporting consistency when free-form reporting is sparse, though regret differences over free-form text are model-dependent and non-significant. Shared labels improve agreement and shorten discussion. Literal lexicon audits show fewer private-detail mentions under qualitative reporting, while labels intentionally disclose coarse burden tiers rather than offering formal privacy guarantees.",
+      "summary_cn": "研究多智能体协作中私人成本该披露到什么粒度：在 CalBench 日历调度基准上变换报告内容、表示形式与可见性，发现要求定性负担等级可把智能体导向更省成本的可行时段，四标签卡片使会面遗憾下降 36%-71%，共享标签还提升一致并减少私人细节提及。",
+      "pdf_filename": "2612.21786.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21786",
+      "search_text": "what should agents disclose? a controlled study of cost-aware multi-agent llm coordination 大语言模型 研究多智能体协作中私人成本该披露到什么粒度：在 calbench 日历调度基准上变换报告内容、表示形式与可见性，发现要求定性负担等级可把智能体导向更省成本的可行时段，四标签卡片使会面遗憾下降 36%-71%，共享标签还提升一致并减少私人细节提及。 llm agents coordinating for users hold private constraints and costs, yet avoiding literal private disclosures can hide that one feasible choice is far costlier than another. we test whether qualitative burden, expressed as coarse non-numeric disruption levels, bridges binary feasibility and exact private displacement costs in calbench, a cooperative calendar-scheduling benchmark with discrete costs. holding scheduling fixed across seven models, we vary report content, representation, guidance, and recipient visibility, tracing messages to slot choices and outcomes. on five complete model grids, required qualitative-burden reports steer agents toward cheaper feasible slots and lower completed-meeting regret relative to feasibility-only reporting. a guided four-label card cuts completed-meeting regret by 36% to 71% across three api models and keeps significant gains on four of five grids under a moderate unscheduled-meeting penalty ($λ=10$). fixed cards raise burden-reporting consistency when free-form reporting is sparse, though regret differences over free-form text are model-dependent and non-significant. shared labels improve agreement and shorten discussion. literal lexicon audits show fewer private-detail mentions under qualitative reporting, while labels intentionally disclose coarse burden tiers rather than offering formal privacy guarantees. shanxi university, china; anhui provincial key laboratory of security artificial intelligence, china; quancheng laboratory, china; beijing institute of technology, china yinghao li, shaojuan wu, yanyan wang, shike li, chenchen zhang, yang gao cs.ma, cs.ai, cs.cl"
+    },
+    {
+      "arxiv_id": "2612.21785",
+      "title": "Mining Sparse Intent Prototypes from Desktop Activity for Proactive Agent Intervention",
+      "authors": "Tingyu Cao, Yuanbo Tang, Yan Tang, Keer Hu, Huaze Tang, Yang Li",
+      "affiliations": "Tsinghua Shenzhen International Graduate School, Tsinghua University, China; Tiantong Storm Technology Co. Ltd., China; The Chinese University of Hong Kong, Shenzhen, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.AI, cs.HC, cs.LG",
+      "abstract": "Most LLM agents remain reactive: they act only after an explicit instruction. A proactive agent must instead decide, before the user asks, both when to intervene (When-to-Assist) and what help to provide (What-to-Assist), and a mistimed intervention is itself disruptive. Existing methods reason directly from screen text, application histories, or retrieved episodes, and lack a situational representation that serves prediction and auditing at once. We introduce Simplex Info-Max Prototype Learning (SIMPL), a dictionary learner that represents desktop context as a normalized mixture over a few nameable intent prototypes: recurring situations organized around a goal that persists over a short activity history. Prototype structure and names are learnable from unlabeled activity; given a labeled training fold, we attach per-prototype help rates and intent distributions, and may shape the dictionary with an optional When-label term. On ProAgentBench, the default lambda_cal=0.3 configuration injects high-weight prototypes and an activity-calibrated help score into a single LLM call, raising When accuracy from 67.3% to 88.4%, ahead of six protocol-matched memory baselines. What-to-Assist relies mainly on the current context and still trails instance memories. Explicit prototypes therefore improve the When decision and make its base prior decomposable card by card.",
+      "summary_cn": "针对大模型智能体的主动干预时机问题，提出稀疏意图原型学习：把桌面上下文表示为少数可命名意图原型上的归一化混合，原型结构与名称可从无标注活动学得，并给各原型附帮助率。ProAgentBench 上干预时机判定准确率由 67.3% 升至 88.4%，优于六个同等协议的记忆基线。",
+      "pdf_filename": "2612.21785.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21785",
+      "search_text": "mining sparse intent prototypes from desktop activity for proactive agent intervention 大语言模型 针对大模型智能体的主动干预时机问题，提出稀疏意图原型学习：把桌面上下文表示为少数可命名意图原型上的归一化混合，原型结构与名称可从无标注活动学得，并给各原型附帮助率。proagentbench 上干预时机判定准确率由 67.3% 升至 88.4%，优于六个同等协议的记忆基线。 most llm agents remain reactive: they act only after an explicit instruction. a proactive agent must instead decide, before the user asks, both when to intervene (when-to-assist) and what help to provide (what-to-assist), and a mistimed intervention is itself disruptive. existing methods reason directly from screen text, application histories, or retrieved episodes, and lack a situational representation that serves prediction and auditing at once. we introduce simplex info-max prototype learning (simpl), a dictionary learner that represents desktop context as a normalized mixture over a few nameable intent prototypes: recurring situations organized around a goal that persists over a short activity history. prototype structure and names are learnable from unlabeled activity; given a labeled training fold, we attach per-prototype help rates and intent distributions, and may shape the dictionary with an optional when-label term. on proagentbench, the default lambda_cal=0.3 configuration injects high-weight prototypes and an activity-calibrated help score into a single llm call, raising when accuracy from 67.3% to 88.4%, ahead of six protocol-matched memory baselines. what-to-assist relies mainly on the current context and still trails instance memories. explicit prototypes therefore improve the when decision and make its base prior decomposable card by card. tsinghua shenzhen international graduate school, tsinghua university, china; tiantong storm technology co. ltd., china; the chinese university of hong kong, shenzhen, china tingyu cao, yuanbo tang, yan tang, keer hu, huaze tang, yang li cs.ai, cs.hc, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.21776",
+      "title": "Slurmtainer: Safer Agentic Supercomputer Use in Userland",
+      "authors": "Jeffrey Kelling, René Widera, Julian Lenz, Nikhil Rao, Sunita Chandrasekaran, Richard Pausch, Michael Bussmann",
+      "affiliations": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR), Germany; Chemnitz University of Technology, Germany; Center for Advanced Systems Understanding (CASUS), Germany; University of Delaware, USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.DC, cs.AI, cs.MA, physics.comp-ph",
+      "abstract": "Autonomous agents driven by large language models increasingly do research-adjacent tasks, and work best where a machine can check their work. Supercomputing is the next frontier: setting up a software stack, tuning a simulation or applying a published method are tasks that researchers defer because they cost time, not because they are hard. Letting an agent do them, however, means handing it an account on a shared machine. Today's harnesses run arbitrary code and cannot prevent damage or exfiltration of unrelated data. On a compute cluster, an agent with access to the scheduler inherits the user's entire allocation without a rate limit. We present Slurmtainer, a userland wrapper that keeps an agent in a container yet still lets it drive Slurm: the agent submits, monitors and cancels container-wrapped jobs through a node-local server, while a per-client token bounds access to both compute resources and data. If the cluster allows jobs to submit further jobs (nested submission), the same token---and therefore the same ceilings---applies to those nested jobs. The jail---the container sandbox around the client---holds no live scheduler credential, but the cluster's scheduler stays the authority. It runs without administrator privileges on small clusters and leadership-class supercomputers like Frontier alike. We demonstrate our implementation by having an agent deploy and run a distributed simulation and in-transit model-training workflow.",
+      "summary_cn": "提出用户态封装 Slurmtainer：把大模型智能体关进容器，同时允许其经节点本地服务提交、监控、取消容器化作业，用按客户端令牌限制算力与数据访问，嵌套提交同样受限，且无需管理员权限。已在 Frontier 级超算上演示智能体自动部署并运行分布式仿真与在途训练流程。",
+      "pdf_filename": "2612.21776.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21776",
+      "search_text": "slurmtainer: safer agentic supercomputer use in userland 大语言模型 提出用户态封装 slurmtainer：把大模型智能体关进容器，同时允许其经节点本地服务提交、监控、取消容器化作业，用按客户端令牌限制算力与数据访问，嵌套提交同样受限，且无需管理员权限。已在 frontier 级超算上演示智能体自动部署并运行分布式仿真与在途训练流程。 autonomous agents driven by large language models increasingly do research-adjacent tasks, and work best where a machine can check their work. supercomputing is the next frontier: setting up a software stack, tuning a simulation or applying a published method are tasks that researchers defer because they cost time, not because they are hard. letting an agent do them, however, means handing it an account on a shared machine. today's harnesses run arbitrary code and cannot prevent damage or exfiltration of unrelated data. on a compute cluster, an agent with access to the scheduler inherits the user's entire allocation without a rate limit. we present slurmtainer, a userland wrapper that keeps an agent in a container yet still lets it drive slurm: the agent submits, monitors and cancels container-wrapped jobs through a node-local server, while a per-client token bounds access to both compute resources and data. if the cluster allows jobs to submit further jobs (nested submission), the same token---and therefore the same ceilings---applies to those nested jobs. the jail---the container sandbox around the client---holds no live scheduler credential, but the cluster's scheduler stays the authority. it runs without administrator privileges on small clusters and leadership-class supercomputers like frontier alike. we demonstrate our implementation by having an agent deploy and run a distributed simulation and in-transit model-training workflow. helmholtz-zentrum dresden-rossendorf (hzdr), germany; chemnitz university of technology, germany; center for advanced systems understanding (casus), germany; university of delaware, usa jeffrey kelling, rené widera, julian lenz, nikhil rao, sunita chandrasekaran, richard pausch, michael bussmann cs.dc, cs.ai, cs.ma, physics.comp-ph"
+    },
+    {
+      "arxiv_id": "2612.21626",
+      "title": "RCGOcc: Scale-Adaptive Gaussian Splatting for Radar-Camera 3D Occupancy Prediction",
+      "authors": "Geunju Baek, Geonho Bang, Dongyoung Lee, Eunho Lee, Wonjun Jeong, Jun Won Choi",
+      "affiliations": "Seoul National University, Republic of Korea",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Reliable 3D semantic occupancy prediction is essential for autonomous driving. Despite recent advances in camera-based methods, depth ambiguity and adverse imaging conditions remain challenging, motivating radar-camera fusion to exploit radar's direct range measurements and environmental robustness. However, existing radar-camera occupancy methods primarily focus on multimodal fusion, leaving spatial representations and temporal fusion insufficiently tailored to occupancy prediction. Consequently, representational capacity is allocated according to occupied volume rather than the geometric detail required by scene elements, while temporal fusion either fails to align moving objects or retains only part of the scene. We propose RCGOcc, a Gaussian-based radar-camera framework with Scale-aware Gaussian Splitting (SGS), Multi-Scale Splatting (MSS), and Group-wise Temporal Merging (GTM). SGS and MSS construct a scale-adaptive representation: SGS allocates different numbers of primitives according to object scale, while MSS iteratively applies SGS at progressively finer voxel resolutions and fuses the resulting features across voxel scales. GTM aligns past Gaussians using ego motion and predicted velocities, then merges redundant Gaussians within each scale group into a compact set. RCGOcc achieves state-of-the-art performance on OmniHD-Scenes, outperforming the previous best radar-camera method by +4.4 SC IoU and +4.0 mIoU, and further demonstrates its applicability to conventional radar on Occ3D-nuScenes.",
+      "summary_cn": "面向自动驾驶雷达相机三维语义占据预测，指出表示容量按占据体积而非几何细节分配、时序融合对运动物体对齐不足，提出尺度自适应高斯：按物体尺度分配图元数、多尺度泼溅逐级融合、依自车运动与预测速度对齐再分组合并冗余高斯。在 OmniHD-Scenes 上较最佳雷达相机方法提升 4.4 SC IoU 与 4.0 mIoU。",
+      "pdf_filename": "2612.21626.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "自动驾驶",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21626",
+      "search_text": "rcgocc: scale-adaptive gaussian splatting for radar-camera 3d occupancy prediction 3dgs 自动驾驶 多模态 面向自动驾驶雷达相机三维语义占据预测，指出表示容量按占据体积而非几何细节分配、时序融合对运动物体对齐不足，提出尺度自适应高斯：按物体尺度分配图元数、多尺度泼溅逐级融合、依自车运动与预测速度对齐再分组合并冗余高斯。在 omnihd-scenes 上较最佳雷达相机方法提升 4.4 sc iou 与 4.0 miou。 reliable 3d semantic occupancy prediction is essential for autonomous driving. despite recent advances in camera-based methods, depth ambiguity and adverse imaging conditions remain challenging, motivating radar-camera fusion to exploit radar's direct range measurements and environmental robustness. however, existing radar-camera occupancy methods primarily focus on multimodal fusion, leaving spatial representations and temporal fusion insufficiently tailored to occupancy prediction. consequently, representational capacity is allocated according to occupied volume rather than the geometric detail required by scene elements, while temporal fusion either fails to align moving objects or retains only part of the scene. we propose rcgocc, a gaussian-based radar-camera framework with scale-aware gaussian splitting (sgs), multi-scale splatting (mss), and group-wise temporal merging (gtm). sgs and mss construct a scale-adaptive representation: sgs allocates different numbers of primitives according to object scale, while mss iteratively applies sgs at progressively finer voxel resolutions and fuses the resulting features across voxel scales. gtm aligns past gaussians using ego motion and predicted velocities, then merges redundant gaussians within each scale group into a compact set. rcgocc achieves state-of-the-art performance on omnihd-scenes, outperforming the previous best radar-camera method by +4.4 sc iou and +4.0 miou, and further demonstrates its applicability to conventional radar on occ3d-nuscenes. seoul national university, republic of korea geunju baek, geonho bang, dongyoung lee, eunho lee, wonjun jeong, jun won choi cs.cv"
+    },
+    {
+      "arxiv_id": "2612.21437",
+      "title": "Fast4DGS: Optimizing 4D Gaussian Splatting in Minutes",
+      "authors": "Yunqi Gao, Zhanfeng Liao, Jiajun Zhang, Guoqing Zheng, Wei Min, Leyuan Liu, Yebin Liu",
+      "affiliations": "Central China Normal University, China; Tsinghua University, China; Changchun Institute of Optics, Fine Mechanics and Physics, Chinese Academy of Sciences, China; Shadow AI",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "4D Gaussian Splatting (4DGS) enables high-quality dynamic novel-view synthesis with real-time rendering, yet reconstruction remains slow due to large-scale spatiotemporal optimization. Existing 4DGS methods largely rely on iteration-intensive first-order optimizers such as Adam. Although recent work has explored second-order optimization to accelerate static 3DGS, extending them to 4DGS is non-trivial: global solvers are prohibitively expensive, whereas attribute-wise local solvers ignore structured couplings induced by motion and temporal visibility. To this end, we present Fast4DGS, a structure-aware second-order optimization framework for efficient 4DGS reconstruction. Our observation is that the local Hessian of each dynamic Gaussian exhibits a clear block structure, with dominant second-order interactions concentrated within a few parameter groups and weaker interactions across groups. We therefore partition each Gaussian parameters into compact blocks and solve the resulting local Newton systems in parallel across Gaussians, preserving dominant couplings without forming the global Hessian. To stabilize stochastic local updates across views and time, we introduce spatiotemporal selected-tile supervision, which traces the Gaussians contributing to high-error tiles and leverages their projections in neighboring observations to provide complementary constraints. Finally, we reuse these error-weighted contribution statistics for contribution-aware density control, focusing densification on persistently under-reconstructed regions and pruning ineffective Gaussians. Experiments on multiple benchmarks demonstrate that Fast4DGS achieves a 5x optimization speedup over prior arts while maintaining competitive rendering quality.",
+      "summary_cn": "针对四维高斯重建时空优化慢的问题，观察到每个动态高斯的局部 Hessian 呈块状结构，提出按参数分块并行求解牛顿系统而不构造全局 Hessian，并用时空选块监督与贡献感知密度控制稳定更新。把四维高斯重建从小时级压缩到分钟级，速度显著优于 Adam 等一阶优化。",
+      "pdf_filename": "2612.21437.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "实时渲染"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21437",
+      "search_text": "fast4dgs: optimizing 4d gaussian splatting in minutes 3dgs 4dgs 实时渲染 针对四维高斯重建时空优化慢的问题，观察到每个动态高斯的局部 hessian 呈块状结构，提出按参数分块并行求解牛顿系统而不构造全局 hessian，并用时空选块监督与贡献感知密度控制稳定更新。把四维高斯重建从小时级压缩到分钟级，速度显著优于 adam 等一阶优化。 4d gaussian splatting (4dgs) enables high-quality dynamic novel-view synthesis with real-time rendering, yet reconstruction remains slow due to large-scale spatiotemporal optimization. existing 4dgs methods largely rely on iteration-intensive first-order optimizers such as adam. although recent work has explored second-order optimization to accelerate static 3dgs, extending them to 4dgs is non-trivial: global solvers are prohibitively expensive, whereas attribute-wise local solvers ignore structured couplings induced by motion and temporal visibility. to this end, we present fast4dgs, a structure-aware second-order optimization framework for efficient 4dgs reconstruction. our observation is that the local hessian of each dynamic gaussian exhibits a clear block structure, with dominant second-order interactions concentrated within a few parameter groups and weaker interactions across groups. we therefore partition each gaussian parameters into compact blocks and solve the resulting local newton systems in parallel across gaussians, preserving dominant couplings without forming the global hessian. to stabilize stochastic local updates across views and time, we introduce spatiotemporal selected-tile supervision, which traces the gaussians contributing to high-error tiles and leverages their projections in neighboring observations to provide complementary constraints. finally, we reuse these error-weighted contribution statistics for contribution-aware density control, focusing densification on persistently under-reconstructed regions and pruning ineffective gaussians. experiments on multiple benchmarks demonstrate that fast4dgs achieves a 5x optimization speedup over prior arts while maintaining competitive rendering quality. central china normal university, china; tsinghua university, china; changchun institute of optics, fine mechanics and physics, chinese academy of sciences, china; shadow ai yunqi gao, zhanfeng liao, jiajun zhang, guoqing zheng, wei min, leyuan liu, yebin liu cs.cv"
+    },
+    {
+      "arxiv_id": "2612.21400",
+      "title": "Better Starts, Better Splats: Rethinking Initialization during 3D Gaussian Densification",
+      "authors": "Yusong Qin, Lizheng Zu, Ruo Qi, Yue Cao, Linhui Dai, Yanshan Li",
+      "affiliations": "Shenzhen University, China; Harbin Engineering University, China",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "3D Gaussian Splatting (3DGS) adds Gaussians to regions that are difficult to reconstruct, yet the added Gaussians may struggle to fit local details. When their centers coincide, the same pixels can dominate the initial position gradients of a new Gaussian and its reference. Even as their centers separate, pixels on the same structure can continue to drive both updates, leaving nearby details with little influence on the new Gaussian. We call this optimization redundancy. To address this issue, we coordinate spatial initialization with subsequent position updates. We propose a Gaussian Navigator that uses the distribution of neighboring centers to estimate a locally less occupied direction and places the reference and new Gaussians apart while preserving their centroid, so that nearby details can influence their position updates. We also propose an Update Calibrator that uses each new or recycled Gaussian's position-update count since its latest initialization for Adam's bias correction. This correction reduces early position updates so each Gaussian responds to image gradients with steps matched to its optimization history. The full method achieves the highest mean PSNR among the evaluated methods on Mip-NeRF 360, Tanks & Temples, and Deep Blending. Across 13 scenes, it reduces RGB MSE on pixels with high ground-truth luminance gradients by an average of 5.65% over 3DGS-MCMC and 13.63% over 3DGS. Code is available at https://github.com/qinqinzi779977/3DGS.",
+      "summary_cn": "针对三维高斯致密化中新高斯与参考高斯被同一批像素梯度主导、局部细节难以拟合的优化冗余，提出高斯导航器按邻域中心分布把新高斯置于局部占用更低方向，并用更新校准器修正 Adam 偏差。Mip-NeRF 360 等 13 个场景平均 PSNR 最高，高梯度像素 RGB MSE 较三维高斯降 13.63%。",
+      "pdf_filename": "2612.21400.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS",
+        "NeRF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.21400",
+      "search_text": "better starts, better splats: rethinking initialization during 3d gaussian densification 3dgs nerf 针对三维高斯致密化中新高斯与参考高斯被同一批像素梯度主导、局部细节难以拟合的优化冗余，提出高斯导航器按邻域中心分布把新高斯置于局部占用更低方向，并用更新校准器修正 adam 偏差。mip-nerf 360 等 13 个场景平均 psnr 最高，高梯度像素 rgb mse 较三维高斯降 13.63%。 3d gaussian splatting (3dgs) adds gaussians to regions that are difficult to reconstruct, yet the added gaussians may struggle to fit local details. when their centers coincide, the same pixels can dominate the initial position gradients of a new gaussian and its reference. even as their centers separate, pixels on the same structure can continue to drive both updates, leaving nearby details with little influence on the new gaussian. we call this optimization redundancy. to address this issue, we coordinate spatial initialization with subsequent position updates. we propose a gaussian navigator that uses the distribution of neighboring centers to estimate a locally less occupied direction and places the reference and new gaussians apart while preserving their centroid, so that nearby details can influence their position updates. we also propose an update calibrator that uses each new or recycled gaussian's position-update count since its latest initialization for adam's bias correction. this correction reduces early position updates so each gaussian responds to image gradients with steps matched to its optimization history. the full method achieves the highest mean psnr among the evaluated methods on mip-nerf 360, tanks & temples, and deep blending. across 13 scenes, it reduces rgb mse on pixels with high ground-truth luminance gradients by an average of 5.65% over 3dgs-mcmc and 13.63% over 3dgs. code is available at https://github.com/qinqinzi779977/3dgs. shenzhen university, china; harbin engineering university, china yusong qin, lizheng zu, ruo qi, yue cao, linhui dai, yanshan li cs.cv"
+    },
+    {
+      "arxiv_id": "2612.21189",
+      "title": "The UDV Card Deck: A Collaborative Design Framework to Facilitate Urban Visualization Conversations",
+      "authors": "Damla Çay, Till Nagel, Sebastian Meier",
+      "affiliations": "Moholy-Nagy University of Art and Design, Hungary; Technische Hochschule Mannheim, Germany; Potsdam University of Applied Sciences, Germany",
+      "published_date": "2026-12-13",
+      "categories": "cs.HC",
+      "abstract": "This article presents the urban data visualization (UDV) card deck, a tool designed to facilitate reflective discussions and inform the collaborative design process of urban data visualization. The UDV card deck was developed to bridge the gap between theoretical knowledge and practice in workshop settings, fostering inclusive and reflective approaches to visualization design. Drawing from urban visualization design literature and the results from a series of expert workshops, these cards summarize key considerations when designing urban data visualizations. The card deck guides different activities in an engaging, collaborative, and structured format, promoting inclusion of diverse urban actors. We introduce the card deck and its goals, demonstrate its use in four case studies, and discuss our findings. Feedback from workshop participants indicates that the urban data visualization card deck can serve as a supportive and reflective tool for urban data visualization researchers, designers, and practitioners.",
+      "summary_cn": "提出城市数据可视化卡牌工具，把文献结论与专家工作坊成果浓缩为设计要点卡片，用于工作坊中引导反思性讨论与协作设计，让多元城市参与者共同介入可视化设计。通过四个案例展示用法，参与者反馈该卡牌可作为支持性、反思性的设计媒介。",
+      "pdf_filename": "2612.21189.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.21189",
+      "search_text": "the udv card deck: a collaborative design framework to facilitate urban visualization conversations  提出城市数据可视化卡牌工具，把文献结论与专家工作坊成果浓缩为设计要点卡片，用于工作坊中引导反思性讨论与协作设计，让多元城市参与者共同介入可视化设计。通过四个案例展示用法，参与者反馈该卡牌可作为支持性、反思性的设计媒介。 this article presents the urban data visualization (udv) card deck, a tool designed to facilitate reflective discussions and inform the collaborative design process of urban data visualization. the udv card deck was developed to bridge the gap between theoretical knowledge and practice in workshop settings, fostering inclusive and reflective approaches to visualization design. drawing from urban visualization design literature and the results from a series of expert workshops, these cards summarize key considerations when designing urban data visualizations. the card deck guides different activities in an engaging, collaborative, and structured format, promoting inclusion of diverse urban actors. we introduce the card deck and its goals, demonstrate its use in four case studies, and discuss our findings. feedback from workshop participants indicates that the urban data visualization card deck can serve as a supportive and reflective tool for urban data visualization researchers, designers, and practitioners. moholy-nagy university of art and design, hungary; technische hochschule mannheim, germany; potsdam university of applied sciences, germany damla çay, till nagel, sebastian meier cs.hc"
+    },
+    {
+      "arxiv_id": "2612.20875",
+      "title": "Fast World Models Without Losing Sight of Objects",
+      "authors": "Xingdong Li, Junyu Chen, Jiaxiang Zhou, Fangming Zhao, Xiaofei Yue, Ziming Zhao",
+      "affiliations": "Zhejiang University, China; Beijing Institute of Technology, China",
+      "published_date": "2026-12-13",
+      "categories": "cs.LG",
+      "abstract": "Latent world models built on Joint-Embedding Predictive Architectures (JEPAs) let embodied agents plan directly in a learned feature space, but current designs trade planning speed against object-level detail. Object-centric models keep objects separate, but plan slowly and blur boundaries on coarse patch grids; holistic models plan quickly, but lose objects under occlusion. We show that this trade-off is not inherent, because the two limits arise at separate stages that require different inductive biases. Perception on continuous images needs local spatial precision and multi-scale detail to separate objects from occluders, whereas dynamics and planning over unordered objects benefit from relational attention over compact states. We introduce StreamST-WM, an object-centric world model built around this separation. A feature-pyramid tokenizer follows each object as a pixel-aligned tube and summarizes it into a compact appearance-and-geometry token; a factorized predictor forecasts the whole planning horizon in one pass and matches slots directly on the GPU. Trained offline with simulator masks or prompt-free SAM 2 pseudo-masks, the model runs from raw RGB video alone at test time. Across occluded 2D manipulation, 3D multi-object rollouts, and complex video discovery on a consumer GPU, StreamST-WM plans roughly 30 times faster than a slot-based JEPA baseline and improves closed-loop occluded control over mask-free and same-supervision baselines. Single-factor controls confirm that compact tokens and single-pass prediction drive the speed, while the pyramid tokenizer cuts occluded pose error sixfold and makes the model nine times smaller than a matched ViT control.",
+      "summary_cn": "指出 JEPA 潜空间世界模型中物体中心建模慢、整体建模在遮挡下丢物体，论证两类瓶颈分处感知与动力学阶段，提出 StreamST-WM：金字塔 tokenizer 把每个物体汇成外观几何 token，因子化预测器一次前向覆盖整个规划时域。消费级 GPU 上规划比槽位式 JEPA 快约 30 倍，并改善遮挡下闭环控制。",
+      "pdf_filename": "2612.20875.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "闭环仿真",
+        "具身智能",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20875",
+      "search_text": "fast world models without losing sight of objects 世界模型 闭环仿真 具身智能 仿真器 指出 jepa 潜空间世界模型中物体中心建模慢、整体建模在遮挡下丢物体，论证两类瓶颈分处感知与动力学阶段，提出 streamst-wm：金字塔 tokenizer 把每个物体汇成外观几何 token，因子化预测器一次前向覆盖整个规划时域。消费级 gpu 上规划比槽位式 jepa 快约 30 倍，并改善遮挡下闭环控制。 latent world models built on joint-embedding predictive architectures (jepas) let embodied agents plan directly in a learned feature space, but current designs trade planning speed against object-level detail. object-centric models keep objects separate, but plan slowly and blur boundaries on coarse patch grids; holistic models plan quickly, but lose objects under occlusion. we show that this trade-off is not inherent, because the two limits arise at separate stages that require different inductive biases. perception on continuous images needs local spatial precision and multi-scale detail to separate objects from occluders, whereas dynamics and planning over unordered objects benefit from relational attention over compact states. we introduce streamst-wm, an object-centric world model built around this separation. a feature-pyramid tokenizer follows each object as a pixel-aligned tube and summarizes it into a compact appearance-and-geometry token; a factorized predictor forecasts the whole planning horizon in one pass and matches slots directly on the gpu. trained offline with simulator masks or prompt-free sam 2 pseudo-masks, the model runs from raw rgb video alone at test time. across occluded 2d manipulation, 3d multi-object rollouts, and complex video discovery on a consumer gpu, streamst-wm plans roughly 30 times faster than a slot-based jepa baseline and improves closed-loop occluded control over mask-free and same-supervision baselines. single-factor controls confirm that compact tokens and single-pass prediction drive the speed, while the pyramid tokenizer cuts occluded pose error sixfold and makes the model nine times smaller than a matched vit control. zhejiang university, china; beijing institute of technology, china xingdong li, junyu chen, jiaxiang zhou, fangming zhao, xiaofei yue, ziming zhao cs.lg"
+    },
+    {
+      "arxiv_id": "2612.20390",
+      "title": "How Does It Know Me? Interpreting and Negotiating Longitudinal Personalization",
+      "authors": "Zhigang Ni, Season Ji, Weinan Shi, Chun Yu",
+      "affiliations": "Communication University of China, China; Tsinghua University, China",
+      "published_date": "2026-12-13",
+      "categories": "cs.HC",
+      "abstract": "Longitudinal assistants accumulate context and representations of their users, yet people may struggle to understand why an expected result does not appear or how to reshape an interpretation. We examine these experiences through a twelve-day deployment of Octopus, which uses everyday recordings and goals elicited through profile-building dialogue to generate short personalized suggestion cards. Twelve exit interviews and targeted record checks show three difficulties. Participants struggled to explain absent results and decide what to try next. They recognized concerns in representations while contesting scope, emphasis, or rationale. In one retained case, accepting a card changed a profile priority without specifying what was endorsed. Participants also found value in recording review and dialogue before a card appeared. We argue that longitudinal personalization becomes an interaction object in its own right: people negotiate how the system interprets them and how it interprets their responses.",
+      "summary_cn": "通过十二天部署研究长期个性化助手：系统用日常录音与画像对话生成个性化建议卡，结合十二次退出访谈与记录核查，发现用户难以解释结果为何缺席、会质疑画像的范围与依据，接受卡片还可能悄然改变画像优先级。作者据此把长期个性化视为需要协商的交互对象。",
+      "pdf_filename": "2612.20390.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.20390",
+      "search_text": "how does it know me? interpreting and negotiating longitudinal personalization  通过十二天部署研究长期个性化助手：系统用日常录音与画像对话生成个性化建议卡，结合十二次退出访谈与记录核查，发现用户难以解释结果为何缺席、会质疑画像的范围与依据，接受卡片还可能悄然改变画像优先级。作者据此把长期个性化视为需要协商的交互对象。 longitudinal assistants accumulate context and representations of their users, yet people may struggle to understand why an expected result does not appear or how to reshape an interpretation. we examine these experiences through a twelve-day deployment of octopus, which uses everyday recordings and goals elicited through profile-building dialogue to generate short personalized suggestion cards. twelve exit interviews and targeted record checks show three difficulties. participants struggled to explain absent results and decide what to try next. they recognized concerns in representations while contesting scope, emphasis, or rationale. in one retained case, accepting a card changed a profile priority without specifying what was endorsed. participants also found value in recording review and dialogue before a card appeared. we argue that longitudinal personalization becomes an interaction object in its own right: people negotiate how the system interprets them and how it interprets their responses. communication university of china, china; tsinghua university, china zhigang ni, season ji, weinan shi, chun yu cs.hc"
+    },
+    {
+      "arxiv_id": "2612.20223",
+      "title": "Estimating Local Average Treatment Effects Under Weak Monotonicity",
+      "authors": "Thomas Carr",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-12-12",
+      "categories": "econ.EM",
+      "abstract": "Weak monotonicity arises when monotonicity holds conditional on observable covariates. Both compliers, who are induced to opt in to treatment by the instrument, and defiers, who are induced to opt out, can be present, but each observable group can include only one of the two. In this case, the instrumental variable still identifies a local average treatment effect, but conventional two-stage least squares does not consistently estimate it. An oracle with knowledge of the observable characteristics of defiers can correct the two-stage least squares estimator by reversing the ordering of the instrument for defiers. I propose a feasible version of this estimator where estimated treatment probabilities are used to classify observable groups as compliers or defiers. I adopt a flexible semiparametric specification for the treatment probability and show that this does not slow the convergence rate of the estimator. I characterise the feasible estimator's asymptotic distribution and establish conditions under which it is asymptotically equivalent to an oracle estimator with knowledge of complier and defier groups. I provide a consistent estimator for the standard error of the feasible estimator, enabling inference. I evaluate the finite sample properties of the feasible estimator by simulation, and find that it can outperform the oracle estimator in terms of mean squared error for some data generating processes. I apply the estimator to the data of Card (1993). Compared to conventional two-stage least squares estimates, the point estimates obtained by our estimator differ in sign and are insignificant. These results suggest that the instrument of Card (1993) is weak.",
+      "summary_cn": "研究弱单调性下的局部平均处理效应识别：单调性仅在可观测协变量条件下成立时两阶段最小二乘不再一致，作者用估计的处理概率把各组判为顺从者或违抗者，据此翻转工具变量排序构造可行估计量，给出渐近分布与一致标准误。模拟中部分数据生成过程优于 oracle，用于 Card(1993) 发现原工具变量偏弱。",
+      "pdf_filename": "2612.20223.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.20223",
+      "search_text": "estimating local average treatment effects under weak monotonicity  研究弱单调性下的局部平均处理效应识别：单调性仅在可观测协变量条件下成立时两阶段最小二乘不再一致，作者用估计的处理概率把各组判为顺从者或违抗者，据此翻转工具变量排序构造可行估计量，给出渐近分布与一致标准误。模拟中部分数据生成过程优于 oracle，用于 card(1993) 发现原工具变量偏弱。 weak monotonicity arises when monotonicity holds conditional on observable covariates. both compliers, who are induced to opt in to treatment by the instrument, and defiers, who are induced to opt out, can be present, but each observable group can include only one of the two. in this case, the instrumental variable still identifies a local average treatment effect, but conventional two-stage least squares does not consistently estimate it. an oracle with knowledge of the observable characteristics of defiers can correct the two-stage least squares estimator by reversing the ordering of the instrument for defiers. i propose a feasible version of this estimator where estimated treatment probabilities are used to classify observable groups as compliers or defiers. i adopt a flexible semiparametric specification for the treatment probability and show that this does not slow the convergence rate of the estimator. i characterise the feasible estimator's asymptotic distribution and establish conditions under which it is asymptotically equivalent to an oracle estimator with knowledge of complier and defier groups. i provide a consistent estimator for the standard error of the feasible estimator, enabling inference. i evaluate the finite sample properties of the feasible estimator by simulation, and find that it can outperform the oracle estimator in terms of mean squared error for some data generating processes. i apply the estimator to the data of card (1993). compared to conventional two-stage least squares estimates, the point estimates obtained by our estimator differ in sign and are insignificant. these results suggest that the instrument of card (1993) is weak. 未找到单位信息 thomas carr econ.em"
+    },
+    {
+      "arxiv_id": "2612.20084",
+      "title": "IndoorUAV-v2: Benchmarking Indoor Vision-Language UAV Navigation at Larger Scale and Higher Fidelity",
+      "authors": "Yu Liu, Bosijin Zhang, Hubert Lim, Xu Liu, Xida Liu, Manni Cui, Zhouhui Lian",
+      "affiliations": "Peking University, China; Huazhong University of Science and Technology, China",
+      "published_date": "2026-12-12",
+      "categories": "cs.RO, cs.CV",
+      "abstract": "Enabling UAVs to follow natural-language instructions and navigate safely through complex indoor environments remains a challenge. Although IndoorUAV provides an initial benchmark for indoor aerial vision-language navigation (VLN), its limited scene diversity and data scale, together with the absence of collision and aerodynamic modeling, restrict realistic training and evaluation. This paper introduces IndoorUAV-v2, a large-scale benchmark that combines diverse realistic indoor environments with physics-based flight simulation. Specifically, 10,000 indoor scenes are reconstructed using 2D Gaussian Splatting and paired with metric-aligned collision geometry. These scenes are integrated into Unreal Engine 5 to support continuous six-degree-of-freedom flight dynamics and rigid-body collision detection. An automated data construction pipeline further generates 2.7 million long-horizon, cross-region VLN tasks and 3.1 million fine-grained vision-language-action (VLA) tasks, accompanied by hierarchical instruction annotations. By integrating route planning with action execution, NavMaster is proposed as a competitive baseline that couples a high-level multimodal route planner with an action-level arbitration policy. Extensive experiments evaluate and compare NavMaster with representative navigation methods on the proposed benchmark. The results reveal persistent difficulties in precise instruction following and collision-free flight under continuous dynamics. To our knowledge, IndoorUAV-v2 is the largest dataset to date for indoor vision-language UAV navigation, providing a scalable testbed with greater scene diversity and physical fidelity for training and evaluation. Our code and data will be publicly available.",
+      "summary_cn": "构建大规模室内无人机视觉语言导航基准：一万个室内场景经二维高斯泼溅重建并配度量对齐碰撞几何，接入 UE5 支持六自由度飞行动力学与刚体碰撞，自动生成 270 万 VLN 与 310 万 VLA 任务。提出 NavMaster 基线，实验显示连续动力学下精确跟随指令与无碰撞飞行仍困难。",
+      "pdf_filename": "2612.20084.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "3DGS",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20084",
+      "search_text": "indooruav-v2: benchmarking indoor vision-language uav navigation at larger scale and higher fidelity 3dgs 多模态 构建大规模室内无人机视觉语言导航基准：一万个室内场景经二维高斯泼溅重建并配度量对齐碰撞几何，接入 ue5 支持六自由度飞行动力学与刚体碰撞，自动生成 270 万 vln 与 310 万 vla 任务。提出 navmaster 基线，实验显示连续动力学下精确跟随指令与无碰撞飞行仍困难。 enabling uavs to follow natural-language instructions and navigate safely through complex indoor environments remains a challenge. although indooruav provides an initial benchmark for indoor aerial vision-language navigation (vln), its limited scene diversity and data scale, together with the absence of collision and aerodynamic modeling, restrict realistic training and evaluation. this paper introduces indooruav-v2, a large-scale benchmark that combines diverse realistic indoor environments with physics-based flight simulation. specifically, 10,000 indoor scenes are reconstructed using 2d gaussian splatting and paired with metric-aligned collision geometry. these scenes are integrated into unreal engine 5 to support continuous six-degree-of-freedom flight dynamics and rigid-body collision detection. an automated data construction pipeline further generates 2.7 million long-horizon, cross-region vln tasks and 3.1 million fine-grained vision-language-action (vla) tasks, accompanied by hierarchical instruction annotations. by integrating route planning with action execution, navmaster is proposed as a competitive baseline that couples a high-level multimodal route planner with an action-level arbitration policy. extensive experiments evaluate and compare navmaster with representative navigation methods on the proposed benchmark. the results reveal persistent difficulties in precise instruction following and collision-free flight under continuous dynamics. to our knowledge, indooruav-v2 is the largest dataset to date for indoor vision-language uav navigation, providing a scalable testbed with greater scene diversity and physical fidelity for training and evaluation. our code and data will be publicly available. peking university, china; huazhong university of science and technology, china yu liu, bosijin zhang, hubert lim, xu liu, xida liu, manni cui, zhouhui lian cs.ro, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.20062",
+      "title": "Agentic Continual Pre-training for Data Science Agents",
+      "authors": "Bingnan Xiao, Shupeng Kang, Mingjun Ma, Keke Han, Jun Xu, Huan Rao, Dong Peng, Liang Chen",
+      "affiliations": "Fudan University, China; Ant AI Security Lab, China",
+      "published_date": "2026-12-12",
+      "categories": "cs.AI, cs.CL",
+      "abstract": "Large language models (LLMs) are increasingly used as data-science agents that perform tasks by analyzing complex datasets. Data-science agents connect analysis procedures to the meaning and structure of the data and revise their analyses in response to execution feedback, and are typically developed through supervised fine-tuning (SFT) and reinforcement learning (RL). In this paper, we introduce Agentic Continual Pre-training (Agentic CPT) to train models on data analysis tasks before post-training. We first generate capability cards from analysis code and its input data, and run selected questions from the cards on the same data to collect tool-interaction trajectories. We apply Agentic CPT to Qwen3.5-4B and Qwen3.5-9B. Evaluation on DABStep and CoDA-Bench shows effective improvements over the corresponding models trained without CPT, indicating that data-science agents significantly benefit from learning analysis knowledge and tool interaction through Agentic CPT.",
+      "summary_cn": "提出智能体式持续预训练：由分析代码与输入数据生成能力卡，再用卡片问题在同一数据上采集工具交互轨迹，在 SFT 与强化学习之前注入数据分析知识与工具使用能力。应用于 Qwen3.5-4B/9B，在 DABStep 与 CoDA-Bench 上稳定超过未做该阶段预训练的对应模型。",
+      "pdf_filename": "2612.20062.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "强化学习",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20062",
+      "search_text": "agentic continual pre-training for data science agents 强化学习 大语言模型 提出智能体式持续预训练：由分析代码与输入数据生成能力卡，再用卡片问题在同一数据上采集工具交互轨迹，在 sft 与强化学习之前注入数据分析知识与工具使用能力。应用于 qwen3.5-4b/9b，在 dabstep 与 coda-bench 上稳定超过未做该阶段预训练的对应模型。 large language models (llms) are increasingly used as data-science agents that perform tasks by analyzing complex datasets. data-science agents connect analysis procedures to the meaning and structure of the data and revise their analyses in response to execution feedback, and are typically developed through supervised fine-tuning (sft) and reinforcement learning (rl). in this paper, we introduce agentic continual pre-training (agentic cpt) to train models on data analysis tasks before post-training. we first generate capability cards from analysis code and its input data, and run selected questions from the cards on the same data to collect tool-interaction trajectories. we apply agentic cpt to qwen3.5-4b and qwen3.5-9b. evaluation on dabstep and coda-bench shows effective improvements over the corresponding models trained without cpt, indicating that data-science agents significantly benefit from learning analysis knowledge and tool interaction through agentic cpt. fudan university, china; ant ai security lab, china bingnan xiao, shupeng kang, mingjun ma, keke han, jun xu, huan rao, dong peng, liang chen cs.ai, cs.cl"
+    },
+    {
+      "arxiv_id": "2612.20007",
+      "title": "ROS-EVS: Reliable Off-Trajectory Supervision for Extrapolative View Synthesis for Autonomous Driving",
+      "authors": "Miaoxin Shen, Yunong Mao, Lei He",
+      "affiliations": "Tsinghua University, China; University of Chinese Academy of Sciences, China; Inner Mongolia University, China",
+      "published_date": "2026-12-12",
+      "categories": "cs.CV",
+      "abstract": "Extrapolative view synthesis (EVS) is essential for closed-loop autonomous driving training and evaluation, yet reliable off-trajectory rendering remains challenging due to geometric inaccuracies and viewpoint-dependent visibility changes beyond the recorded trajectory. Existing methods attempt to improve extrapolative rendering with LiDAR constraints, depth priors, or pseudo-view supervision. However, the problem remains fundamentally unresolved: sparse and inconsistent source geometry fails to provide the reliable geometric support required under viewpoint displacement, while visibility changes further induce supervision errors and occlusion artifacts. To tackle these limitations, we propose Reliable Off-Trajectory Supervision for Extrapolative View Synthesis (ROS-EVS), a framework that addresses both unreliable source geometry and visibility-inconsistent supervision. It establishes reliable geometry through complementary Gaussian seeding and selective depth calibration, then generates off-trajectory supervision with boundary-preserving surfaces and target-view visibility reasoning, enabling robust extrapolative rendering beyond the recorded trajectory. Our method achieves state-of-the-art (SOTA) extrapolation performance on Waymo and CARLA across both quantitative and qualitative evaluations, consistently outperforming the evaluated publicly reproducible baselines and achieving the best overall extrapolation performance, demonstrating the effectiveness of ROS-EVS for robust off-trajectory view synthesis.",
+      "summary_cn": "面向闭环自动驾驶训练所需的轨迹外视角合成，指出来源几何稀疏不可靠与可见性变化引发监督错误，提出互补高斯播种与选择性深度校准建立可靠几何，再用保边界表面与目标视角可见性推理生成轨迹外监督。在 Waymo 与 CARLA 上取得最优外推渲染结果。",
+      "pdf_filename": "2612.20007.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "自动驾驶",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20007",
+      "search_text": "ros-evs: reliable off-trajectory supervision for extrapolative view synthesis for autonomous driving 闭环仿真 自动驾驶 点云 面向闭环自动驾驶训练所需的轨迹外视角合成，指出来源几何稀疏不可靠与可见性变化引发监督错误，提出互补高斯播种与选择性深度校准建立可靠几何，再用保边界表面与目标视角可见性推理生成轨迹外监督。在 waymo 与 carla 上取得最优外推渲染结果。 extrapolative view synthesis (evs) is essential for closed-loop autonomous driving training and evaluation, yet reliable off-trajectory rendering remains challenging due to geometric inaccuracies and viewpoint-dependent visibility changes beyond the recorded trajectory. existing methods attempt to improve extrapolative rendering with lidar constraints, depth priors, or pseudo-view supervision. however, the problem remains fundamentally unresolved: sparse and inconsistent source geometry fails to provide the reliable geometric support required under viewpoint displacement, while visibility changes further induce supervision errors and occlusion artifacts. to tackle these limitations, we propose reliable off-trajectory supervision for extrapolative view synthesis (ros-evs), a framework that addresses both unreliable source geometry and visibility-inconsistent supervision. it establishes reliable geometry through complementary gaussian seeding and selective depth calibration, then generates off-trajectory supervision with boundary-preserving surfaces and target-view visibility reasoning, enabling robust extrapolative rendering beyond the recorded trajectory. our method achieves state-of-the-art (sota) extrapolation performance on waymo and carla across both quantitative and qualitative evaluations, consistently outperforming the evaluated publicly reproducible baselines and achieving the best overall extrapolation performance, demonstrating the effectiveness of ros-evs for robust off-trajectory view synthesis. tsinghua university, china; university of chinese academy of sciences, china; inner mongolia university, china miaoxin shen, yunong mao, lei he cs.cv"
+    },
+    {
+      "arxiv_id": "2612.19636",
+      "title": "LapDiGS: Real-Time Anatomy-Consistent Laparoscopic Simulation via Video Diffusion and Relightable Gaussian Splatting",
+      "authors": "Xuanwei Chang, Fangjie Li, Ayberk Acar, Jie Ying Wu",
+      "affiliations": "Vanderbilt University, USA",
+      "published_date": "2026-12-12",
+      "categories": "cs.CV",
+      "abstract": "Generating training data through surgical simulation provides an alternative to collecting data from real laparoscopic procedures. However, the visual domain gap between simulated and real surgical scenes limits the use of synthetic data for robotic learning. Existing image and video translation methods can improve visual realism, but maintaining temporal and geometric consistency while enabling real-time interaction remains challenging. We propose a sim-to-real framework that uses video diffusion for appearance initialization and Gaussian Splatting for real-time laparoscopic rendering. We adapt a video diffusion model to real laparoscopic videos and introduce four control branches for depth, edge, optical flow, and semantic segmentation. The generated multi-view observations are used to jointly optimize tissue-specific Gaussian representations, material properties, and illumination parameters. By binding Gaussians to the simulator meshes, the learned tissue appearance follows tissue deformation and changes in illumination without repeated diffusion inference. Our method improves the visual realism of the original simulator output and achieves the highest long-term point tracking accuracy among the seven evaluated methods. After 48 frames, 84.97% of continuously visible points are tracked within 3 pixels of their ground-truth positions on average (Percentage of Correct Keypoints, PCK@3px). COLMAP reconstruction from our rendered images achieves the lowest Chamfer distance to the ground truth anatomical surface. Our framework enables real-time interactive simulation at 17.57 and 30.28 frames per second (FPS) using one and four NVIDIA RTX A6000 GPUs, respectively. This framework provides a simulation environment for robotic learning with realistic visual observations and access to geometric ground truth. Our code will be made publicly available upon acceptance.",
+      "summary_cn": "面向腹腔镜手术仿真，用视频扩散补全组织的非刚体形变外观，并将可重光照高斯绑定到仿真网格，以深度、边缘、光流与语义四路控制联合优化组织高斯、材质与光照。渲染真实感优于原仿真器，48 帧后 84.97% 持续可见点跟踪误差在 3 像素内，为七个方法中最高。",
+      "pdf_filename": "2612.19636.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "3DGS",
+        "扩散模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.19636",
+      "search_text": "lapdigs: real-time anatomy-consistent laparoscopic simulation via video diffusion and relightable gaussian splatting 3dgs 扩散模型 仿真器 面向腹腔镜手术仿真，用视频扩散补全组织的非刚体形变外观，并将可重光照高斯绑定到仿真网格，以深度、边缘、光流与语义四路控制联合优化组织高斯、材质与光照。渲染真实感优于原仿真器，48 帧后 84.97% 持续可见点跟踪误差在 3 像素内，为七个方法中最高。 generating training data through surgical simulation provides an alternative to collecting data from real laparoscopic procedures. however, the visual domain gap between simulated and real surgical scenes limits the use of synthetic data for robotic learning. existing image and video translation methods can improve visual realism, but maintaining temporal and geometric consistency while enabling real-time interaction remains challenging. we propose a sim-to-real framework that uses video diffusion for appearance initialization and gaussian splatting for real-time laparoscopic rendering. we adapt a video diffusion model to real laparoscopic videos and introduce four control branches for depth, edge, optical flow, and semantic segmentation. the generated multi-view observations are used to jointly optimize tissue-specific gaussian representations, material properties, and illumination parameters. by binding gaussians to the simulator meshes, the learned tissue appearance follows tissue deformation and changes in illumination without repeated diffusion inference. our method improves the visual realism of the original simulator output and achieves the highest long-term point tracking accuracy among the seven evaluated methods. after 48 frames, 84.97% of continuously visible points are tracked within 3 pixels of their ground-truth positions on average (percentage of correct keypoints, pck@3px). colmap reconstruction from our rendered images achieves the lowest chamfer distance to the ground truth anatomical surface. our framework enables real-time interactive simulation at 17.57 and 30.28 frames per second (fps) using one and four nvidia rtx a6000 gpus, respectively. this framework provides a simulation environment for robotic learning with realistic visual observations and access to geometric ground truth. our code will be made publicly available upon acceptance. vanderbilt university, usa xuanwei chang, fangjie li, ayberk acar, jie ying wu cs.cv"
+    },
+    {
+      "arxiv_id": "2612.19520",
+      "title": "ChassisHarness: Physics-Aware Safe Coordination of Autonomous Driving and Intelligent Chassis",
+      "authors": "Yuan Ji, Ruihai Ma, Junzhi Zhang, Chen Lv",
+      "affiliations": "Nanyang Technological University, Singapore; Tsinghua University, China",
+      "published_date": "2026-12-12",
+      "categories": "cs.RO",
+      "abstract": "Autonomous driving (AD) stacks and over-actuated intelligent chassis systems remain structurally decoupled: upstream planners typically generate kinematic paths under nominal road-adhesion assumptions, whereas downstream chassis actuators (active front steering (AFS), direct yaw-moment control (DYC), anti-lock braking systems (ABS), and active suspension) must jointly contend for a coupled tire friction circle. Although foundation-model driving agents promise predictive semantic reasoning, generic software harnesses based on schema checks and fixed timeouts cannot bound nonlinear tire dynamics under visual hallucinations or heavy-tailed inference delays. To bridge this gap, this paper proposes ChassisHarness, a physics-aware control-theoretic harness framework instantiating Agent = Model + Harness + Skills across decoupled timescales for AD-chassis coordination. Its deterministic safety kernel unifies four orthogonal pillars---capability estimation, control barrier filtering, dwell-time switching stability, and latency-aware fallback---while publishing real-time physical capability envelopes upward to ground semantic replanning. Closed-loop stability and safety are validated in CarSim co-simulation, including live open-weight LLM trials. Under inference stalls, visual hallucinations, and brake degradation, ChassisHarness eliminates vehicle spin-outs (0/60 versus 40.0%-70.0% without a harness), achieves collision-free, in-lane passage across all paired benchmarks where reactive safety filters drift off-lane, and remains non-intrusive on nominal dry asphalt.",
+      "summary_cn": "指出规划器与智能底盘解耦、无法约束耦合轮胎摩擦圆的问题，提出物理感知控制理论护具，用能力估计、控制障碍函数滤波、驻留时间切换与延迟感知回退构成确定性安全核。CarSim 闭环含大模型在环实验，推理卡顿、视觉幻觉与制动退化下侧滑事故由 40%-70% 降至 0/60。",
+      "pdf_filename": "2612.19520.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "闭环仿真",
+        "自动驾驶",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.19520",
+      "search_text": "chassisharness: physics-aware safe coordination of autonomous driving and intelligent chassis 闭环仿真 自动驾驶 大语言模型 指出规划器与智能底盘解耦、无法约束耦合轮胎摩擦圆的问题，提出物理感知控制理论护具，用能力估计、控制障碍函数滤波、驻留时间切换与延迟感知回退构成确定性安全核。carsim 闭环含大模型在环实验，推理卡顿、视觉幻觉与制动退化下侧滑事故由 40%-70% 降至 0/60。 autonomous driving (ad) stacks and over-actuated intelligent chassis systems remain structurally decoupled: upstream planners typically generate kinematic paths under nominal road-adhesion assumptions, whereas downstream chassis actuators (active front steering (afs), direct yaw-moment control (dyc), anti-lock braking systems (abs), and active suspension) must jointly contend for a coupled tire friction circle. although foundation-model driving agents promise predictive semantic reasoning, generic software harnesses based on schema checks and fixed timeouts cannot bound nonlinear tire dynamics under visual hallucinations or heavy-tailed inference delays. to bridge this gap, this paper proposes chassisharness, a physics-aware control-theoretic harness framework instantiating agent = model + harness + skills across decoupled timescales for ad-chassis coordination. its deterministic safety kernel unifies four orthogonal pillars---capability estimation, control barrier filtering, dwell-time switching stability, and latency-aware fallback---while publishing real-time physical capability envelopes upward to ground semantic replanning. closed-loop stability and safety are validated in carsim co-simulation, including live open-weight llm trials. under inference stalls, visual hallucinations, and brake degradation, chassisharness eliminates vehicle spin-outs (0/60 versus 40.0%-70.0% without a harness), achieves collision-free, in-lane passage across all paired benchmarks where reactive safety filters drift off-lane, and remains non-intrusive on nominal dry asphalt. nanyang technological university, singapore; tsinghua university, china yuan ji, ruihai ma, junzhi zhang, chen lv cs.ro"
+    },
+    {
+      "arxiv_id": "2612.19398",
+      "title": "Human-in-the-loop instance dataset curation for sticky-trap pest imagery using segmentation proposals and active learning",
+      "authors": "Hasan Jahanifar, Hasan Mirzakhaninafchi, Wesley M. Porter, Denis O. Kiobia, Glen C. Rains",
+      "affiliations": "University of Georgia, USA",
+      "published_date": "2026-12-11",
+      "categories": "cs.CV",
+      "abstract": "Preparing instance-mask datasets from dense sticky-trap images requires reliable object boundaries and consistent class decisions. We present a candidate-first, human-in-the-loop workflow that connects SAM2 mask proposals, handcrafted and ResNet-derived features, XGBoost scores, and recorded review decisions. We studied cotton jassid (Amrasca biguttula) on one yellow-card type photographed in two nearby cotton fields during one imaging campaign. In a retrospective audit of 10,097 labelled candidates from ten cards, checkpoint r92 achieved average precision (AP) of 0.974 and precision, recall, and F1 of 0.901, 0.966, and 0.932 at threshold 0.50. These values describe classification within the archived proposal and feature pool, not independent model selection. A five-card diagnostic audit separated proposal coverage of 737/740 insects from final point coverage of 622/740. On a non-independent three-card subset containing 416 reference polygons, automated output before corrective review achieved instance precision, recall, and F1 of 0.862, 0.825, and 0.843. Mean intersection over union (IoU) and Dice were 0.747 and 0.852 across 343 matched pairs. A controlled ablation showed the largest engineered-feature AP loss after colour removal, but no clear benefit from adding deep features to the manual-feature subset. In an unmatched, single-annotator pilot, log-based time estimates were 74.0-90.3% lower for candidate review than for bounding-box job activity; equivalent final quality and total cost were not established. A separate fixed-pool simulation favoured uncertainty sampling at the 200-2,000-label budgets, which exclude upstream supervision already represented in the input. The study provides a traceable curation workflow and separate measures of quality and effort, rather than a new detector architecture or evidence of prospective annotation performance or cross-domain transfer.",
+      "summary_cn": "面向粘虫板害虫图像构建实例分割数据集，提出候选优先的人机协同流程：SAM2 生成掩膜候选，结合手工与 ResNet 特征及 XGBoost 打分，并记录人工复核决策。约一万条候选上分类 AP 达 0.974，自动输出实例 F1 为 0.843，复核工时估计下降 74%-90%，验证候选优先流程在密集小目标标注中的可用性。",
+      "pdf_filename": "2612.19398.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.19398",
+      "search_text": "human-in-the-loop instance dataset curation for sticky-trap pest imagery using segmentation proposals and active learning  面向粘虫板害虫图像构建实例分割数据集，提出候选优先的人机协同流程：sam2 生成掩膜候选，结合手工与 resnet 特征及 xgboost 打分，并记录人工复核决策。约一万条候选上分类 ap 达 0.974，自动输出实例 f1 为 0.843，复核工时估计下降 74%-90%，验证候选优先流程在密集小目标标注中的可用性。 preparing instance-mask datasets from dense sticky-trap images requires reliable object boundaries and consistent class decisions. we present a candidate-first, human-in-the-loop workflow that connects sam2 mask proposals, handcrafted and resnet-derived features, xgboost scores, and recorded review decisions. we studied cotton jassid (amrasca biguttula) on one yellow-card type photographed in two nearby cotton fields during one imaging campaign. in a retrospective audit of 10,097 labelled candidates from ten cards, checkpoint r92 achieved average precision (ap) of 0.974 and precision, recall, and f1 of 0.901, 0.966, and 0.932 at threshold 0.50. these values describe classification within the archived proposal and feature pool, not independent model selection. a five-card diagnostic audit separated proposal coverage of 737/740 insects from final point coverage of 622/740. on a non-independent three-card subset containing 416 reference polygons, automated output before corrective review achieved instance precision, recall, and f1 of 0.862, 0.825, and 0.843. mean intersection over union (iou) and dice were 0.747 and 0.852 across 343 matched pairs. a controlled ablation showed the largest engineered-feature ap loss after colour removal, but no clear benefit from adding deep features to the manual-feature subset. in an unmatched, single-annotator pilot, log-based time estimates were 74.0-90.3% lower for candidate review than for bounding-box job activity; equivalent final quality and total cost were not established. a separate fixed-pool simulation favoured uncertainty sampling at the 200-2,000-label budgets, which exclude upstream supervision already represented in the input. the study provides a traceable curation workflow and separate measures of quality and effort, rather than a new detector architecture or evidence of prospective annotation performance or cross-domain transfer. university of georgia, usa hasan jahanifar, hasan mirzakhaninafchi, wesley m. porter, denis o. kiobia, glen c. rains cs.cv"
+    },
+    {
+      "arxiv_id": "2612.19363",
+      "title": "Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car",
+      "authors": "Bhanuteja Vadlamudi, Aron Distelzweig, Faris Janjoš, Andreas Look",
+      "affiliations": "Coburg University, Germany; Robert Bosch GmbH, Germany",
+      "published_date": "2026-12-11",
+      "categories": "cs.RO",
+      "abstract": "When a neural network fails in a specific situation, the usual remedy is to collect more data of that situation and to retrain the network. Weight-space programming (WSP) offers an alternative. A large language model (LLM) agent reads the weights of the trained network, works out what individual parts of the network do, and then edits a few weights directly, without gradient descent. In this paper, we apply WSP to neural networks in the context of autonomous driving, in open and closed loop. We study UniAD, because it is one of the most widely used end-to-end planners, and Qwen-Drive, because vision-language driving is a promising new direction in the autonomous driving community. On the nuScenes benchmark, WSP lowers UniAD's open-loop planning error by 9%, but this improvement does not carry over to closed-loop driving in the HUGSIM simulator. When the agent instead edits UniAD directly in closed loop in HUGSIM, driving also improves on held-out scenarios, which show other streets but the same types of traffic. We then ask a harder question: do edits also transfer to traffic conditions that the agent has never seen? To this end, an agent tunes UniAD in only one of HUGSIM's four traffic types (easy, medium, hard and extreme), and we test the result in the other three. We find that gains transfer to a similar traffic type, but not to dissimilar ones. Lastly, we apply WSP to Qwen-Drive on a real 1:6 model car. In a replay of recorded drives, the edits make the car start from standstill in 92% of the frames instead of 17%, and stay behind the stop line at a red light in 81% instead of 79%. We also test the edited network in closed loop on the car itself.",
+      "summary_cn": "提出权重空间编程：让大模型智能体读懂 UniAD、Qwen-Drive 内部功能后直接手改少量权重，不做梯度重训。nuScenes 开环规划误差降 9% 却不迁移到 HUGSIM 闭环，改在闭环中编辑可跨街景迁移、跨差异较大的交通类型则不能；1:6 真车起步成功率由 17% 升至 92%，并据此指出开环指标无法替代闭环评测。",
+      "pdf_filename": "2612.19363.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "自动驾驶",
+        "多模态",
+        "大语言模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.19363",
+      "search_text": "weight-space programming for autonomous driving: from benchmarks to a real car 闭环仿真 自动驾驶 多模态 大语言模型 仿真器 提出权重空间编程：让大模型智能体读懂 uniad、qwen-drive 内部功能后直接手改少量权重，不做梯度重训。nuscenes 开环规划误差降 9% 却不迁移到 hugsim 闭环，改在闭环中编辑可跨街景迁移、跨差异较大的交通类型则不能；1:6 真车起步成功率由 17% 升至 92%，并据此指出开环指标无法替代闭环评测。 when a neural network fails in a specific situation, the usual remedy is to collect more data of that situation and to retrain the network. weight-space programming (wsp) offers an alternative. a large language model (llm) agent reads the weights of the trained network, works out what individual parts of the network do, and then edits a few weights directly, without gradient descent. in this paper, we apply wsp to neural networks in the context of autonomous driving, in open and closed loop. we study uniad, because it is one of the most widely used end-to-end planners, and qwen-drive, because vision-language driving is a promising new direction in the autonomous driving community. on the nuscenes benchmark, wsp lowers uniad's open-loop planning error by 9%, but this improvement does not carry over to closed-loop driving in the hugsim simulator. when the agent instead edits uniad directly in closed loop in hugsim, driving also improves on held-out scenarios, which show other streets but the same types of traffic. we then ask a harder question: do edits also transfer to traffic conditions that the agent has never seen? to this end, an agent tunes uniad in only one of hugsim's four traffic types (easy, medium, hard and extreme), and we test the result in the other three. we find that gains transfer to a similar traffic type, but not to dissimilar ones. lastly, we apply wsp to qwen-drive on a real 1:6 model car. in a replay of recorded drives, the edits make the car start from standstill in 92% of the frames instead of 17%, and stay behind the stop line at a red light in 81% instead of 79%. we also test the edited network in closed loop on the car itself. coburg university, germany; robert bosch gmbh, germany bhanuteja vadlamudi, aron distelzweig, faris janjoš, andreas look cs.ro"
+    },
+    {
+      "arxiv_id": "2612.19361",
+      "title": "Taming Uncertainty in Critical Scenario Generation for Testing Automated Driving Systems",
+      "authors": "Selma Grosse, Adam Molin, Dejan Ničković, Alessio Gambi, Cristinel Mateis",
+      "affiliations": "DENSO AUTOMOTIVE Deutschland GmbH, Germany; AIT Austrian Institute of Technology GmbH, Austria",
+      "published_date": "2026-12-11",
+      "categories": "cs.SE",
+      "abstract": "Scenario-based testing in simulation has become a cornerstone of industrial practice for systematically assessing autonomous driving systems across diverse and relevant situations. Generating critical scenarios is central to this methodology, yet it remains challenging due to the inherent uncertainties resulting from scenario parameterization. While parameterization is essential for modeling unpredictable factors, like weather, an excess of parameters hampers testing effectiveness. To address these challenges, this paper introduces a methodology that guides testers in selecting scenario parameters and managing the associated uncertainties. Our approach integrates specification-driven and optimization-based test generation with sensitivity analysis, enabling testers to assess the impact of scenario parameters on scenario criticality. We implemented our approach using well-established industry technologies and evaluated it in a highway case study on three reference search-based scenario generation methods with varying degrees of exploitativeness. Results from our evaluation suggest that reducing the parameter-induced uncertainty can improve the ability of some testing methods to identify critical scenarios while maintaining the diversity of input parameter values.",
+      "summary_cn": "针对自动驾驶仿真测试中场景参数不确定性泛滥的问题，把规范驱动与优化式测试生成同敏感性分析结合，指导测试者筛选参数并量化其对各场景危险度的影响。高速公路案例中用三种搜索式生成器验证：压低参数不确定性可提升部分方法发现危险场景的能力，同时保持参数取值多样性。",
+      "pdf_filename": "2612.19361.pdf",
+      "crawled_date": "2026-12-15",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "生成式仿真",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.19361",
+      "search_text": "taming uncertainty in critical scenario generation for testing automated driving systems 生成式仿真 自动驾驶 针对自动驾驶仿真测试中场景参数不确定性泛滥的问题，把规范驱动与优化式测试生成同敏感性分析结合，指导测试者筛选参数并量化其对各场景危险度的影响。高速公路案例中用三种搜索式生成器验证：压低参数不确定性可提升部分方法发现危险场景的能力，同时保持参数取值多样性。 scenario-based testing in simulation has become a cornerstone of industrial practice for systematically assessing autonomous driving systems across diverse and relevant situations. generating critical scenarios is central to this methodology, yet it remains challenging due to the inherent uncertainties resulting from scenario parameterization. while parameterization is essential for modeling unpredictable factors, like weather, an excess of parameters hampers testing effectiveness. to address these challenges, this paper introduces a methodology that guides testers in selecting scenario parameters and managing the associated uncertainties. our approach integrates specification-driven and optimization-based test generation with sensitivity analysis, enabling testers to assess the impact of scenario parameters on scenario criticality. we implemented our approach using well-established industry technologies and evaluated it in a highway case study on three reference search-based scenario generation methods with varying degrees of exploitativeness. results from our evaluation suggest that reducing the parameter-induced uncertainty can improve the ability of some testing methods to identify critical scenarios while maintaining the diversity of input parameter values. denso automotive deutschland gmbh, germany; ait austrian institute of technology gmbh, austria selma grosse, adam molin, dejan ničković, alessio gambi, cristinel mateis cs.se"
+    },
     {
       "arxiv_id": "2612.19032",
       "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
