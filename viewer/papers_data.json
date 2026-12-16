@@ -1,80 +1,80 @@
 {
-  "count": 2788,
+  "count": 2823,
   "crawled_date_min": "2026-06-17",
-  "crawled_date_max": "2026-12-15",
+  "crawled_date_max": "2026-12-16",
   "published_date_min": "2025-12-08",
-  "published_date_max": "2026-12-14",
+  "published_date_max": "2026-12-15",
   "rating_counts": {
-    "S": 825,
-    "A": 969,
-    "B": 458,
-    "C": 536,
+    "S": 836,
+    "A": 978,
+    "B": 463,
+    "C": 546,
     "": 0
   },
   "tags": [
     {
       "name": "3DGS",
-      "count": 558,
+      "count": 563,
       "group": "3DGS/4DGS"
     },
     {
       "name": "规划",
-      "count": 521,
+      "count": 527,
       "group": "世界模型与仿真"
     },
     {
       "name": "自动驾驶",
-      "count": 480,
+      "count": 486,
       "group": "通用"
     },
     {
       "name": "世界模型",
-      "count": 433,
+      "count": 437,
       "group": "世界模型与仿真"
     },
     {
       "name": "闭环仿真",
-      "count": 430,
+      "count": 432,
       "group": "世界模型与仿真"
     },
     {
       "name": "多模态",
-      "count": 389,
+      "count": 395,
       "group": "通用"
     },
     {
       "name": "大语言模型",
-      "count": 284,
+      "count": 287,
       "group": "通用"
     },
     {
       "name": "点云",
-      "count": 199,
+      "count": 200,
       "group": "通用"
     },
     {
       "name": "前馈3D重建",
-      "count": 187,
+      "count": 191,
       "group": "前馈3D重建"
     },
     {
       "name": "强化学习",
-      "count": 186,
+      "count": 189,
       "group": "世界模型与仿真"
     },
     {
       "name": "仿真器",
-      "count": 163,
+      "count": 164,
       "group": "通用"
     },
     {
       "name": "具身智能",
-      "count": 158,
+      "count": 160,
       "group": "通用"
     },
     {
       "name": "场景压缩",
-      "count": 116,
+      "count": 120,
       "group": "3DGS/4DGS"
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "name": "4DGS",
-      "count": 84,
+      "count": 86,
       "group": "3DGS/4DGS"
     },
     {
@@ -94,23 +94,23 @@
     },
     {
       "name": "深度估计",
-      "count": 75,
+      "count": 77,
       "group": "前馈3D重建"
+    },
+    {
+      "name": "SLAM",
+      "count": 60,
+      "group": "通用"
+    },
+    {
+      "name": "动态场景重建",
+      "count": 60,
+      "group": "3DGS/4DGS"
     },
     {
       "name": "NeRF",
       "count": 59,
       "group": "通用"
-    },
-    {
-      "name": "SLAM",
-      "count": 59,
-      "group": "通用"
-    },
-    {
-      "name": "动态场景重建",
-      "count": 58,
-      "group": "3DGS/4DGS"
     },
     {
       "name": "实时渲染",
@@ -134,7 +134,7 @@
     },
     {
       "name": "地形重建",
-      "count": 24,
+      "count": 25,
       "group": "地面重建"
     },
     {
@@ -640,6 +640,683 @@
   ],
   "papers": [
     {
+      "arxiv_id": "2612.25145",
+      "title": "MapSplat: Feed-Forward Geometry Beyond Visible Surfaces",
+      "authors": "Mehar Khurana, Nikhil Keetha, Khiem Vuong, Marcel Schreiber, Tarasha Khurana, Deva Ramanan",
+      "affiliations": "Carnegie Mellon University; Robert Bosch GmbH, Corporate Research",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Multi-view feed-forward networks have revolutionized the field of geometric reconstruction, typically by predicting depth (or point) maps and cameras for each of N input views. These methods are inherently 2.5D in that they are trained to predict only visible surfaces in each input view, with no signal to infer occluded geometry. We introduce MapSplat, an approach for extending feed-forward geometry engines to predict partially-occluded surfaces, or \"2.6D\" reconstructions. Our key insight is that instead of supervising individual 3D point predictions, we can instead predict 3D (Gaussian) primitives that can be differentiably rendered into depth maps and supervised with depth map losses beyond the visible extent. Because our 3D primitives are no longer individually supervised via a 1:1 mapping, they can potentially learn to model occluded geometry. To encourage this behavior, we train our models with rendering losses across N input views and K additional nearby views. From this perspective, differentiable rendering can be seen as a mechanism for \"cheaply\" scaling multi-view geometry predictions from N views into as if it were N+K inputs. In practice, we train MapSplat by adding a lightweight Gaussian prediction head to an existing N-view geometry predictor (MapAnything) and efficiently applying N+K depth rendering losses via splatting. While only requiring a small-scale training on ScanNet++V2, MapSplat achieves a 24% improvement in novel-region depth estimation over existing geometry estimators when evaluated on ScanNet++V2, ETH3D, and TartanAirV2.",
+      "summary_cn": "指出多视角前馈重建本质是2.5D——只监督每视角可见表面，无法推断被遮挡几何。论证不必逐点1:1监督，而应预测可微渲染的3D高斯基元，用N个输入视角加K个邻近视角的渲染深度损失监督，从而把几何预测扩成2.6D。仅在ScanNet++V2小规模训练，三个数据集上新区域深度估计提升24%。",
+      "pdf_filename": "2612.25145.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "深度估计"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.25145",
+      "search_text": "mapsplat: feed-forward geometry beyond visible surfaces 前馈3d重建 深度估计 指出多视角前馈重建本质是2.5d——只监督每视角可见表面，无法推断被遮挡几何。论证不必逐点1:1监督，而应预测可微渲染的3d高斯基元，用n个输入视角加k个邻近视角的渲染深度损失监督，从而把几何预测扩成2.6d。仅在scannet++v2小规模训练，三个数据集上新区域深度估计提升24%。 multi-view feed-forward networks have revolutionized the field of geometric reconstruction, typically by predicting depth (or point) maps and cameras for each of n input views. these methods are inherently 2.5d in that they are trained to predict only visible surfaces in each input view, with no signal to infer occluded geometry. we introduce mapsplat, an approach for extending feed-forward geometry engines to predict partially-occluded surfaces, or \"2.6d\" reconstructions. our key insight is that instead of supervising individual 3d point predictions, we can instead predict 3d (gaussian) primitives that can be differentiably rendered into depth maps and supervised with depth map losses beyond the visible extent. because our 3d primitives are no longer individually supervised via a 1:1 mapping, they can potentially learn to model occluded geometry. to encourage this behavior, we train our models with rendering losses across n input views and k additional nearby views. from this perspective, differentiable rendering can be seen as a mechanism for \"cheaply\" scaling multi-view geometry predictions from n views into as if it were n+k inputs. in practice, we train mapsplat by adding a lightweight gaussian prediction head to an existing n-view geometry predictor (mapanything) and efficiently applying n+k depth rendering losses via splatting. while only requiring a small-scale training on scannet++v2, mapsplat achieves a 24% improvement in novel-region depth estimation over existing geometry estimators when evaluated on scannet++v2, eth3d, and tartanairv2. carnegie mellon university; robert bosch gmbh, corporate research mehar khurana, nikhil keetha, khiem vuong, marcel schreiber, tarasha khurana, deva ramanan cs.cv"
+    },
+    {
+      "arxiv_id": "2612.25124",
+      "title": "Reconstruct to Recognize: Geometric Pretraining as a Foundation for Visual Disambiguation",
+      "authors": "Kevin Sheridan, Andrea Cohen, True Price, Akash Bapat, Luc Oth",
+      "affiliations": "Meta Reality Labs",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Visual disambiguation ,differentiating images of similar structures or places, remains a critical challenge in 3D reconstruction from photo collections. Recent works have successfully used geometrically pretrained representations as a foundation for pairwise visual disambiguation. However, their effectiveness for the task remains insufficiently understood. We introduce R2R, a method for multi-view visual disambiguation that leverages geometric pretraining at its core. Through data and model scaling ablations, we show that pairwise visual disambiguation performance predictably improves with the pairwise reconstruction performance of the pretrained backbone. We also explore how geometric pretraining impacts out-of-domain generalization for pairwise visual disambiguation and its implications for data efficiency. We demonstrate the effectiveness of multi-view visual disambiguation for the task of outlier frame rejection, where R2R is 4x faster while being more precise than the next best method. Additionally, we show that R2R's built-in multi-view guided matching can be used to improve camera pose estimation AUC at 3° by 28%.",
+      "summary_cn": "研究几何预训练表征能否支撑视觉消歧(区分相似结构或地点的图像)：数据与模型规模消融显示，成对重建能力越强的骨干其成对消歧也按可预测规律越好，并分析其域外泛化与数据效率。用于离群帧剔除时比次优方法快4倍且更精确，内置多视角引导匹配可把位姿估计AUC@3°提升28%。",
+      "pdf_filename": "2612.25124.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.25124",
+      "search_text": "reconstruct to recognize: geometric pretraining as a foundation for visual disambiguation  研究几何预训练表征能否支撑视觉消歧(区分相似结构或地点的图像)：数据与模型规模消融显示，成对重建能力越强的骨干其成对消歧也按可预测规律越好，并分析其域外泛化与数据效率。用于离群帧剔除时比次优方法快4倍且更精确，内置多视角引导匹配可把位姿估计auc@3°提升28%。 visual disambiguation ,differentiating images of similar structures or places, remains a critical challenge in 3d reconstruction from photo collections. recent works have successfully used geometrically pretrained representations as a foundation for pairwise visual disambiguation. however, their effectiveness for the task remains insufficiently understood. we introduce r2r, a method for multi-view visual disambiguation that leverages geometric pretraining at its core. through data and model scaling ablations, we show that pairwise visual disambiguation performance predictably improves with the pairwise reconstruction performance of the pretrained backbone. we also explore how geometric pretraining impacts out-of-domain generalization for pairwise visual disambiguation and its implications for data efficiency. we demonstrate the effectiveness of multi-view visual disambiguation for the task of outlier frame rejection, where r2r is 4x faster while being more precise than the next best method. additionally, we show that r2r's built-in multi-view guided matching can be used to improve camera pose estimation auc at 3° by 28%. meta reality labs kevin sheridan, andrea cohen, true price, akash bapat, luc oth cs.cv"
+    },
+    {
+      "arxiv_id": "2612.25117",
+      "title": "World Model Planning for Autonomous Mobile Energy Storage in Distribution Network Restoration",
+      "authors": "Taoyuan Yu, Kui Wang, Jian Zhong, Zongdian Li, Tao Yu, Chen Chen",
+      "affiliations": "Institute of Science Tokyo; Nanyang Technological University; Zhejiang University; Xi'an Jiaotong University",
+      "published_date": "2026-12-15",
+      "categories": "eess.SY",
+      "abstract": "Autonomous electric vehicles (AVs) offer zero dispatch delay for rapid critical load restoration during distribution outages. However, the dispatcher must operate under telemetry packet loss and delay while contending with reduced vehicle mobility from traffic signals darkened by outages and operational design domain (ODD) limits. We formulate AV dispatch on a coupled power, road, and fleet system as a partially observable Markov decision process (POMDP) and propose a world model planner grounded in network physics. A recurrent state-space model (RSSM) trained on logged episodes samples belief particles of the hidden system states from lossy telemetry. Candidate plans are scored across particles using a single step of network physics plus the continuation value from complete-information mixed-integer linear programming (MILP), while a trust region retains an expected-state MILP anchor unless most particles favor switching. On a coupled IEEE 33-bus and Sioux Falls testbed, the planner reduces weighted energy not served (wENS) by 52.9 kWh, or 14.7\\%, compared with rolling MILP on stale telemetry, outperforms learned filtering and recurrent multi-agent reinforcement learning (MARL), closes 56\\% of the gap to a complete-information oracle, and transfers to an IEEE 69-bus system without retuning. Further diagnostics confirm that physical plan scoring restores true decision rankings where purely neural value estimates rank nearly at random.",
+      "summary_cn": "把配电停电恢复中的自主移动储能调度建成POMDP，用RSSM从有丢包延迟的量测中采样隐状态粒子；候选方案在粒子上用单步网络物理加MILP完备信息续值打分，并用信赖域保留期望态MILP锚点。IEEE 33节点加Sioux Falls测试台上wENS比陈旧遥测滚动MILP降14.7%，补上到完全信息oracle差距的56%，并免调参迁移到69节点系统。",
+      "pdf_filename": "2612.25117.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型",
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.25117",
+      "search_text": "world model planning for autonomous mobile energy storage in distribution network restoration 世界模型 强化学习 把配电停电恢复中的自主移动储能调度建成pomdp，用rssm从有丢包延迟的量测中采样隐状态粒子；候选方案在粒子上用单步网络物理加milp完备信息续值打分，并用信赖域保留期望态milp锚点。ieee 33节点加sioux falls测试台上wens比陈旧遥测滚动milp降14.7%，补上到完全信息oracle差距的56%，并免调参迁移到69节点系统。 autonomous electric vehicles (avs) offer zero dispatch delay for rapid critical load restoration during distribution outages. however, the dispatcher must operate under telemetry packet loss and delay while contending with reduced vehicle mobility from traffic signals darkened by outages and operational design domain (odd) limits. we formulate av dispatch on a coupled power, road, and fleet system as a partially observable markov decision process (pomdp) and propose a world model planner grounded in network physics. a recurrent state-space model (rssm) trained on logged episodes samples belief particles of the hidden system states from lossy telemetry. candidate plans are scored across particles using a single step of network physics plus the continuation value from complete-information mixed-integer linear programming (milp), while a trust region retains an expected-state milp anchor unless most particles favor switching. on a coupled ieee 33-bus and sioux falls testbed, the planner reduces weighted energy not served (wens) by 52.9 kwh, or 14.7\\%, compared with rolling milp on stale telemetry, outperforms learned filtering and recurrent multi-agent reinforcement learning (marl), closes 56\\% of the gap to a complete-information oracle, and transfers to an ieee 69-bus system without retuning. further diagnostics confirm that physical plan scoring restores true decision rankings where purely neural value estimates rank nearly at random. institute of science tokyo; nanyang technological university; zhejiang university; xi'an jiaotong university taoyuan yu, kui wang, jian zhong, zongdian li, tao yu, chen chen eess.sy"
+    },
+    {
+      "arxiv_id": "2612.25045",
+      "title": "NavMoments: Benchmarking Open-World Navigation Reasoning in Vision-Language Models",
+      "authors": "Zeyu Jiang, Xinhao Liu, Yubin Kuang, Yunsheng Tian, Jiayuan Mao, Jitendra Malik, Chen Feng",
+      "affiliations": "Amazon; New York University; Staer AB",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV, cs.RO",
+      "abstract": "Vision-language models (VLMs) are increasingly used for robot navigation, yet evaluating them in the open world remains difficult: indoor simulations lack real-world visual complexity, real-robot trials are costly to scale, and episode-level success rates hide individual decision errors. We introduce NavMoments, a benchmark that decomposes navigation into step-level decisions across three core questions: where the robot can go now, where it should go next, and whether it remains on track. NavMoments spans six tasks and over 10K questions drawn from both real-world recordings and indoor simulators. To evaluate open-ended path planning without relying on reference trajectories, we annotate about 20K real frames with layered image-space masks of traversable terrain, embodiment-specific obstacles, and occluded ground. Evaluating sixteen proprietary and open-weight VLMs, we find that while simulation broadly preserves model rankings, it obscures critical failure modes that emerge on real footage. In real scenes, only six models outperform image-blind baselines across all tasks, and the strongest open-weight models still trail leading proprietary ones by 14 to 38 percentage points. Even the top-performing models frequently fail on partially occluded paths and need an estimated 6 to 110 seconds per decision, highlighting challenges in accurate open-world reasoning and real-time deployment.",
+      "summary_cn": "把开放世界导航评测拆成现在能去哪、下一步该去哪、是否仍在线三类步级决策，含六个任务1万余问，并对约2万真实帧标注可通行地形、具身相关障碍与遮挡地面的分层mask以摆脱参考轨迹。评测16个VLM发现仿真基本保序却掩盖真实画面的失效模式，真实场景仅6个模型全面超图像盲基线，最强开源仍落后闭源14–38点。",
+      "pdf_filename": "2612.25045.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "地形重建",
+        "多模态",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.25045",
+      "search_text": "navmoments: benchmarking open-world navigation reasoning in vision-language models 地形重建 多模态 具身智能 把开放世界导航评测拆成现在能去哪、下一步该去哪、是否仍在线三类步级决策，含六个任务1万余问，并对约2万真实帧标注可通行地形、具身相关障碍与遮挡地面的分层mask以摆脱参考轨迹。评测16个vlm发现仿真基本保序却掩盖真实画面的失效模式，真实场景仅6个模型全面超图像盲基线，最强开源仍落后闭源14–38点。 vision-language models (vlms) are increasingly used for robot navigation, yet evaluating them in the open world remains difficult: indoor simulations lack real-world visual complexity, real-robot trials are costly to scale, and episode-level success rates hide individual decision errors. we introduce navmoments, a benchmark that decomposes navigation into step-level decisions across three core questions: where the robot can go now, where it should go next, and whether it remains on track. navmoments spans six tasks and over 10k questions drawn from both real-world recordings and indoor simulators. to evaluate open-ended path planning without relying on reference trajectories, we annotate about 20k real frames with layered image-space masks of traversable terrain, embodiment-specific obstacles, and occluded ground. evaluating sixteen proprietary and open-weight vlms, we find that while simulation broadly preserves model rankings, it obscures critical failure modes that emerge on real footage. in real scenes, only six models outperform image-blind baselines across all tasks, and the strongest open-weight models still trail leading proprietary ones by 14 to 38 percentage points. even the top-performing models frequently fail on partially occluded paths and need an estimated 6 to 110 seconds per decision, highlighting challenges in accurate open-world reasoning and real-time deployment. amazon; new york university; staer ab zeyu jiang, xinhao liu, yubin kuang, yunsheng tian, jiayuan mao, jitendra malik, chen feng cs.cv, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.25011",
+      "title": "BADAS-3-Edge: A Driving World Model That Runs on the Dashcam",
+      "authors": "Roni Goldshmidt, Yossi Kindi, Hamish Scott, Lorenzo Niccolini",
+      "affiliations": "Empiric Earth",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV, cs.CL",
+      "abstract": "Driving world models learn rich representations of how scenes evolve, and models built on them can anticipate collisions, predict future trajectories and estimate ego-motion from a single dashcam. Their size, input resolution and per-frame window recomputation, however, put them far beyond the inexpensive processors inside production dashcams. We present BADAS-3-Edge, a 29M-parameter causal video transformer that carries all four outputs of the 1.04B-parameter BADAS-3.0 model (collision risk, six candidate trajectories with a selector, ego pose and speed) onto a dashcam with a 1 GB NPU. The student is initialised from an in-domain driving world model and distilled from the teacher. A key-value cache and two phase-shifted, weight-shared streams replace the window recomputation and give one output per frame at 8 Hz; over an hour of sustained operation on the camera no step exceeded the frame period. The student ranks collision risk within a few hundredths of AP of models ten to thirty-six times larger, and selecting one of its candidate plans, rather than averaging them, doubles the number of reconstructed real crashes it passes. Controlled studies show that the in-domain world-model prior matters as much as depth for a model this small, and that training through the cache recovers most of the trajectory accuracy that a window-trained model loses when it streams. The student is offered as a hosted model.",
+      "summary_cn": "把1.04B驾驶世界模型的四类输出(碰撞风险、六条候选轨迹加选择器、自车位姿与速度)蒸馏到29M因果视频Transformer，跑在1GB NPU的行车记录仪上：用KV cache加两路相移权重共享流替代逐帧重算，8Hz每帧输出，持续一小时无超时。碰撞风险AP与十倍至三十六倍大模型相差几百分之一，选一条候选而非平均使重建真实碰撞通过数翻倍。",
+      "pdf_filename": "2612.25011.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.25011",
+      "search_text": "badas-3-edge: a driving world model that runs on the dashcam 世界模型 把1.04b驾驶世界模型的四类输出(碰撞风险、六条候选轨迹加选择器、自车位姿与速度)蒸馏到29m因果视频transformer，跑在1gb npu的行车记录仪上：用kv cache加两路相移权重共享流替代逐帧重算，8hz每帧输出，持续一小时无超时。碰撞风险ap与十倍至三十六倍大模型相差几百分之一，选一条候选而非平均使重建真实碰撞通过数翻倍。 driving world models learn rich representations of how scenes evolve, and models built on them can anticipate collisions, predict future trajectories and estimate ego-motion from a single dashcam. their size, input resolution and per-frame window recomputation, however, put them far beyond the inexpensive processors inside production dashcams. we present badas-3-edge, a 29m-parameter causal video transformer that carries all four outputs of the 1.04b-parameter badas-3.0 model (collision risk, six candidate trajectories with a selector, ego pose and speed) onto a dashcam with a 1 gb npu. the student is initialised from an in-domain driving world model and distilled from the teacher. a key-value cache and two phase-shifted, weight-shared streams replace the window recomputation and give one output per frame at 8 hz; over an hour of sustained operation on the camera no step exceeded the frame period. the student ranks collision risk within a few hundredths of ap of models ten to thirty-six times larger, and selecting one of its candidate plans, rather than averaging them, doubles the number of reconstructed real crashes it passes. controlled studies show that the in-domain world-model prior matters as much as depth for a model this small, and that training through the cache recovers most of the trajectory accuracy that a window-trained model loses when it streams. the student is offered as a hosted model. empiric earth roni goldshmidt, yossi kindi, hamish scott, lorenzo niccolini cs.cv, cs.cl"
+    },
+    {
+      "arxiv_id": "2612.24874",
+      "title": "Resolving Rotational Ambiguity in JEPA World Models with Anisotropic Predictors",
+      "authors": "Carmen Wang, Xin Gao",
+      "affiliations": "Independent Researcher; Yale University",
+      "published_date": "2026-12-15",
+      "categories": "cs.LG",
+      "abstract": "Joint-Embedding Predictive Architectures (JEPAs) learn latent world models, yet dense predictors and isotropic regularizers absorb arbitrary rotations, leaving physical factors entangled. Recovering one factor per coordinate therefore requires both the right subspace and basis. To fix the basis without adding parameters or raising linear predictive risk, we introduce a closed-form anisotropic predictor (AP-JEPA). Its loss provably splits into a rotation-invariant dense-predictor term that selects the subspace and a cross-talk term that aligns coordinates with factors of distinct timescales. However, nonlinear encoders can still fill this subspace with spurious features, such as squares of slow factors. We characterize when whitening and SIGReg prevent this and propose PairSIGReg to jointly regularize consecutive embeddings, recovering the factor subspace for any distinct timescale spectrum. Across six dynamical and image benchmarks, AP-JEPA with PairSIGReg raises average mean correlation coefficient (MCC) from $.636$ to $.778$ while achieving the highest linear readout ($R^2=.902$). Because cross-talk decouples from the subspace, minimizing it in closed form on frozen I-JEPA and V-JEPA preserves linear readout and lifts single-coordinate $R^2$ from~$.10$ to~$.81$. Finally, adding these terms to the LeWM world model improves both its native MCC and its goal-image planning success.",
+      "summary_cn": "指出现有JEPA世界模型的稠密预测器与各向同性正则器会吞掉任意旋转，使物理因子纠缠。提出闭式各向异性预测器AP-JEPA，其损失可证分解为选子空间的旋转不变项与对齐坐标的串扰项；再提出PairSIGReg联合正则化相邻嵌入防止编码器填伪特征。六个基准上MCC从0.636升到0.778，冻结I-JEPA/V-JEPA上单坐标R²从0.10升到0.81。",
+      "pdf_filename": "2612.24874.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24874",
+      "search_text": "resolving rotational ambiguity in jepa world models with anisotropic predictors 世界模型 指出现有jepa世界模型的稠密预测器与各向同性正则器会吞掉任意旋转，使物理因子纠缠。提出闭式各向异性预测器ap-jepa，其损失可证分解为选子空间的旋转不变项与对齐坐标的串扰项；再提出pairsigreg联合正则化相邻嵌入防止编码器填伪特征。六个基准上mcc从0.636升到0.778，冻结i-jepa/v-jepa上单坐标r²从0.10升到0.81。 joint-embedding predictive architectures (jepas) learn latent world models, yet dense predictors and isotropic regularizers absorb arbitrary rotations, leaving physical factors entangled. recovering one factor per coordinate therefore requires both the right subspace and basis. to fix the basis without adding parameters or raising linear predictive risk, we introduce a closed-form anisotropic predictor (ap-jepa). its loss provably splits into a rotation-invariant dense-predictor term that selects the subspace and a cross-talk term that aligns coordinates with factors of distinct timescales. however, nonlinear encoders can still fill this subspace with spurious features, such as squares of slow factors. we characterize when whitening and sigreg prevent this and propose pairsigreg to jointly regularize consecutive embeddings, recovering the factor subspace for any distinct timescale spectrum. across six dynamical and image benchmarks, ap-jepa with pairsigreg raises average mean correlation coefficient (mcc) from $.636$ to $.778$ while achieving the highest linear readout ($r^2=.902$). because cross-talk decouples from the subspace, minimizing it in closed form on frozen i-jepa and v-jepa preserves linear readout and lifts single-coordinate $r^2$ from~$.10$ to~$.81$. finally, adding these terms to the lewm world model improves both its native mcc and its goal-image planning success. independent researcher; yale university carmen wang, xin gao cs.lg"
+    },
+    {
+      "arxiv_id": "2612.24826",
+      "title": "Plann3r: Predicting Planning Costs Grounded in 3D",
+      "authors": "Aditya Vadali, Krish Pandya, Vansh Garg, Nishant Chandna, Dustin Craggs, Feras Dayoub, Madhava Krishna, Sourav Garg",
+      "affiliations": "IIIT Hyderabad, India; Delhi Technological University, India; University of Adelaide, Australia",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO, cs.AI",
+      "abstract": "Planning paths or trajectories for robot navigation requires understanding scene geometry and traversability. Classic approaches rely on accurate 3D maps to define occupancy based planning costs. Learning-based alternatives predict planning costs either in terms of distance to goal or temporal distance between images. However, the former overfits to the scene layout and the latter lacks geometric understanding. Moreover, most of these methods estimate image-level scalar costs, which are not sufficiently informative to effectively guide the robot. In this paper, we propose Plann3r as a 3D grounded method to predict pixel-level planning costs in terms of geodesic distances for any given set of images with an arbitrary subgoal pixel. We integrate Plann3r within a navigation pipeline, dubbed VGGT-Nav, in two unique ways: the offline mapping cum global planning phase iteratively uses Plann3r to generate subgoals and reference image global costmaps; and in the execution phase Plann3r simultaneously performs localization and planning to generate local costmaps that directly condition a learnt control policy. We show that the proposed Plann3r and VGGT-Nav largely outperform baselines respectively on the planning and navigation tasks on an existing prior-traversal navigation benchmark. We further show real world demonstrations that highlight sim-to-real deployment. The code, models, and demos are publicly available at https://plann3r.github.io/.",
+      "summary_cn": "提出以3D几何为基准、预测像素级测地距离形式的规划代价，可对任意图像集与任意子目标像素给出代价图；并构建VGGT-Nav导航管线：离线建图阶段迭代用Plann3r生成子目标与全局代价图，执行阶段同时做定位与局部规划以条件化学习控制策略。先验遍历导航基准上规划与导航均大幅超基线，并给出真机sim-to-real演示。",
+      "pdf_filename": "2612.24826.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24826",
+      "search_text": "plann3r: predicting planning costs grounded in 3d 前馈3d重建 规划 提出以3d几何为基准、预测像素级测地距离形式的规划代价，可对任意图像集与任意子目标像素给出代价图；并构建vggt-nav导航管线：离线建图阶段迭代用plann3r生成子目标与全局代价图，执行阶段同时做定位与局部规划以条件化学习控制策略。先验遍历导航基准上规划与导航均大幅超基线，并给出真机sim-to-real演示。 planning paths or trajectories for robot navigation requires understanding scene geometry and traversability. classic approaches rely on accurate 3d maps to define occupancy based planning costs. learning-based alternatives predict planning costs either in terms of distance to goal or temporal distance between images. however, the former overfits to the scene layout and the latter lacks geometric understanding. moreover, most of these methods estimate image-level scalar costs, which are not sufficiently informative to effectively guide the robot. in this paper, we propose plann3r as a 3d grounded method to predict pixel-level planning costs in terms of geodesic distances for any given set of images with an arbitrary subgoal pixel. we integrate plann3r within a navigation pipeline, dubbed vggt-nav, in two unique ways: the offline mapping cum global planning phase iteratively uses plann3r to generate subgoals and reference image global costmaps; and in the execution phase plann3r simultaneously performs localization and planning to generate local costmaps that directly condition a learnt control policy. we show that the proposed plann3r and vggt-nav largely outperform baselines respectively on the planning and navigation tasks on an existing prior-traversal navigation benchmark. we further show real world demonstrations that highlight sim-to-real deployment. the code, models, and demos are publicly available at https://plann3r.github.io/. iiit hyderabad, india; delhi technological university, india; university of adelaide, australia aditya vadali, krish pandya, vansh garg, nishant chandna, dustin craggs, feras dayoub, madhava krishna, sourav garg cs.ro, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.24753",
+      "title": "Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle",
+      "authors": "Yuanbiao Cao, Siying Li, Yujia Zhao, Tong Nie, Xiaocong Zhao, Jie Sun, Peng Hang, Jian Sun, Haotian Shi",
+      "affiliations": "Tongji University; Hong Kong Polytechnic University",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO, cs.CV",
+      "abstract": "In closed-loop driving, end-to-end systems shape not only their future observations but also the behavior of surrounding traffic. Yet existing benchmarks focus primarily on ego-centric measures of task completion, safety, and comfort, leaving their effects on traffic efficiency, kinematic fluctuations, and disturbance evolution insufficiently characterized. We present Scene2Flow, a traffic-aware closed-loop evaluation framework that connects visual policy execution with multiscale traffic-impact analysis. Built on a high-fidelity 3D Gaussian Splatting simulator, it combines operationally validated reactive background traffic, unified execution of heterogeneous end-to-end systems, and a matched, phase-aware analysis protocol. This protocol aligns background-vehicle identities and observation windows to quantify local following responses, fleet dynamics, exposure-normalized speed oscillations, and post-collision traffic burden. We evaluate five end-to-end systems across ten scenes spanning five road classes, three traffic-pressure levels, and two longitudinal response models, with additional controlled experiments involving background lane changes. In the main longitudinal-reactor experiments, the tested policies exhibit higher joint ego-change/follower-response rates, larger background acceleration and jerk fluctuations, and higher exposure-normalized speed-oscillation candidate rates than matched rule-based references. Post-collision analysis further reveals excess low-speed and stop time accumulated by surrounding vehicles. Scene2Flow extends closed-loop evaluation beyond ego-centric outcomes, enabling systematic diagnosis of the traffic effects induced by end-to-end autonomous driving systems.",
+      "summary_cn": "指出闭环中端到端系统不仅改变自身观测还改变周边交通，而现有基准只看自车指标。提出交通感知闭环评测框架：基于高保真3DGS模拟器，配可反应背景车流、异构系统统一执行与相位对齐的配对协议，量化跟随响应、车队动态、暴露归一化速度振荡与碰撞后交通负担。五个系统十场景显示学习策略对交通的扰动大于规则基线。",
+      "pdf_filename": "2612.24753.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "闭环仿真",
+        "自动驾驶",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24753",
+      "search_text": "scene2flow: evaluating end-to-end autonomous driving beyond the ego vehicle 3dgs 闭环仿真 自动驾驶 仿真器 指出闭环中端到端系统不仅改变自身观测还改变周边交通，而现有基准只看自车指标。提出交通感知闭环评测框架：基于高保真3dgs模拟器，配可反应背景车流、异构系统统一执行与相位对齐的配对协议，量化跟随响应、车队动态、暴露归一化速度振荡与碰撞后交通负担。五个系统十场景显示学习策略对交通的扰动大于规则基线。 in closed-loop driving, end-to-end systems shape not only their future observations but also the behavior of surrounding traffic. yet existing benchmarks focus primarily on ego-centric measures of task completion, safety, and comfort, leaving their effects on traffic efficiency, kinematic fluctuations, and disturbance evolution insufficiently characterized. we present scene2flow, a traffic-aware closed-loop evaluation framework that connects visual policy execution with multiscale traffic-impact analysis. built on a high-fidelity 3d gaussian splatting simulator, it combines operationally validated reactive background traffic, unified execution of heterogeneous end-to-end systems, and a matched, phase-aware analysis protocol. this protocol aligns background-vehicle identities and observation windows to quantify local following responses, fleet dynamics, exposure-normalized speed oscillations, and post-collision traffic burden. we evaluate five end-to-end systems across ten scenes spanning five road classes, three traffic-pressure levels, and two longitudinal response models, with additional controlled experiments involving background lane changes. in the main longitudinal-reactor experiments, the tested policies exhibit higher joint ego-change/follower-response rates, larger background acceleration and jerk fluctuations, and higher exposure-normalized speed-oscillation candidate rates than matched rule-based references. post-collision analysis further reveals excess low-speed and stop time accumulated by surrounding vehicles. scene2flow extends closed-loop evaluation beyond ego-centric outcomes, enabling systematic diagnosis of the traffic effects induced by end-to-end autonomous driving systems. tongji university; hong kong polytechnic university yuanbiao cao, siying li, yujia zhao, tong nie, xiaocong zhao, jie sun, peng hang, jian sun, haotian shi cs.ro, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24730",
+      "title": "T$^2$-Cache: Selective Procedural Memory Intervention for Search Agents",
+      "authors": "Yuming Zhuang, Chuyu Fang, Yiqi Tong, Yiming Zhu, Wei Guo, Fuzhen Zhuang",
+      "affiliations": "Beihang University; Xiaohongshu Inc.",
+      "published_date": "2026-12-15",
+      "categories": "cs.AI",
+      "abstract": "Retrieving a relevant procedural memory does not guarantee that adding it will help a search agent. On the wrong question, a strategy that worked elsewhere can mislead the agent and hurt accuracy. We present T$^2$-Cache (Twin-Trajectory Cache), a selective memory framework that estimates both expected gain and downside risk before inserting a memory. For each query, it scores the top-five retrieved procedures and either inserts at most one safe procedure or skips memory altogether (abstains). Offline, T$^2$-Cache trains a small two-head selector for each frozen search agent using 90,000 matched with-card and without-card rollouts. At deployment, both the acting model and the memory bank stay frozen, with no reinforcement learning and no extra test-time rollouts. Across four multi-hop benchmarks, T$^2$-Cache raises Macro EM over no-memory Search-R1 from 25.1% to 32.0% on 3B and from 32.5% to 38.1% on 7B. Compared with coverage-matched Contextual Risk, it adds +1.26 and +1.99 Macro EM while lowering union harm from 3.0% to 2.4% on 3B and from 2.8% to 2.1% on 7B. These results show that deciding when to use a retrieved procedure is just as important as finding it.",
+      "summary_cn": "指出检索到相关流程记忆不等于加入就有益，错误问题上的策略反而误导agent。提出双轨迹缓存：对每个查询给top-5程序打分，估计期望收益与下行风险后最多插入一条安全程序或直接弃用；离线用9万对有无卡片的rollout为冻结搜索agent训练双头选择器。四个多跳基准Macro EM由25.1%升到32.0%(3B)、32.5%升到38.1%(7B)。",
+      "pdf_filename": "2612.24730.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24730",
+      "search_text": "t$^2$-cache: selective procedural memory intervention for search agents 强化学习 指出检索到相关流程记忆不等于加入就有益，错误问题上的策略反而误导agent。提出双轨迹缓存：对每个查询给top-5程序打分，估计期望收益与下行风险后最多插入一条安全程序或直接弃用；离线用9万对有无卡片的rollout为冻结搜索agent训练双头选择器。四个多跳基准macro em由25.1%升到32.0%(3b)、32.5%升到38.1%(7b)。 retrieving a relevant procedural memory does not guarantee that adding it will help a search agent. on the wrong question, a strategy that worked elsewhere can mislead the agent and hurt accuracy. we present t$^2$-cache (twin-trajectory cache), a selective memory framework that estimates both expected gain and downside risk before inserting a memory. for each query, it scores the top-five retrieved procedures and either inserts at most one safe procedure or skips memory altogether (abstains). offline, t$^2$-cache trains a small two-head selector for each frozen search agent using 90,000 matched with-card and without-card rollouts. at deployment, both the acting model and the memory bank stay frozen, with no reinforcement learning and no extra test-time rollouts. across four multi-hop benchmarks, t$^2$-cache raises macro em over no-memory search-r1 from 25.1% to 32.0% on 3b and from 32.5% to 38.1% on 7b. compared with coverage-matched contextual risk, it adds +1.26 and +1.99 macro em while lowering union harm from 3.0% to 2.4% on 3b and from 2.8% to 2.1% on 7b. these results show that deciding when to use a retrieved procedure is just as important as finding it. beihang university; xiaohongshu inc. yuming zhuang, chuyu fang, yiqi tong, yiming zhu, wei guo, fuzhen zhuang cs.ai"
+    },
+    {
+      "arxiv_id": "2612.24717",
+      "title": "How Do Large Language and Vision-Language Models Pack a Box? Evaluating AI Models for Grocery Packing Sequences",
+      "authors": "Nuno Ferreira Duarte, Jose Santos-Victor",
+      "affiliations": "Instituto Superior Tecnico, Universidade de Lisboa, Portugal",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO",
+      "abstract": "If robots are to succeed in our world they must understand human implicit principles, to avoid costly errors. Even simple tasks like grocery packing require decision-making grounded in human preferences. In this paper, we evaluate the ability of Large Language Models and Vision-Language Models from three major AI providers (OpenAI GPT, Google Gemini, and Anthropic Claude) to perform human-like packing sequences in a grocery task. We benchmark these models output across three prompt modalities: (i) text-only, providing an unordered list of grocery items; (ii) image-only, providing a top-down view of the items and box; and (iii) combined image and text. We analyse which items models tend to place first and last, how closely their sequences align with human preferences, and the degree to which models hallucinate non-existent objects when item lists are not explicitly provided. We identify three cross-cutting findings relevant to deployment: (i) frontier models partially replicate human packing heuristics at a global level but exhibit systematic failures at sequence boundaries; (ii) visual input improves performance for capable models but actively degrades it for weaker ones, revealing a capability asymmetry with implications for robust deployment; and (iii) output reliability and sequencing quality are independent dimensions, both of which must be evaluated for real-world integration. These findings suggest that while LLMs and VLMs offer a promising foundation for implicit task planning in humanoid systems, constraint enforcement and human oversight remain essential for physical safety.",
+      "summary_cn": "评测GPT、Gemini、Claude在杂货装箱任务中复现人类装箱顺序的能力，覆盖纯文本、俯视图像、图文三种输入。发现前沿模型在全局层面部分复现人类启发式但在序列首尾系统性失败；视觉输入对强模型有益、对弱模型反而有害；输出可靠性与顺序质量是相互独立维度，实际部署仍需约束执行与人工监督。",
+      "pdf_filename": "2612.24717.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "多模态",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24717",
+      "search_text": "how do large language and vision-language models pack a box? evaluating ai models for grocery packing sequences 多模态 大语言模型 评测gpt、gemini、claude在杂货装箱任务中复现人类装箱顺序的能力，覆盖纯文本、俯视图像、图文三种输入。发现前沿模型在全局层面部分复现人类启发式但在序列首尾系统性失败；视觉输入对强模型有益、对弱模型反而有害；输出可靠性与顺序质量是相互独立维度，实际部署仍需约束执行与人工监督。 if robots are to succeed in our world they must understand human implicit principles, to avoid costly errors. even simple tasks like grocery packing require decision-making grounded in human preferences. in this paper, we evaluate the ability of large language models and vision-language models from three major ai providers (openai gpt, google gemini, and anthropic claude) to perform human-like packing sequences in a grocery task. we benchmark these models output across three prompt modalities: (i) text-only, providing an unordered list of grocery items; (ii) image-only, providing a top-down view of the items and box; and (iii) combined image and text. we analyse which items models tend to place first and last, how closely their sequences align with human preferences, and the degree to which models hallucinate non-existent objects when item lists are not explicitly provided. we identify three cross-cutting findings relevant to deployment: (i) frontier models partially replicate human packing heuristics at a global level but exhibit systematic failures at sequence boundaries; (ii) visual input improves performance for capable models but actively degrades it for weaker ones, revealing a capability asymmetry with implications for robust deployment; and (iii) output reliability and sequencing quality are independent dimensions, both of which must be evaluated for real-world integration. these findings suggest that while llms and vlms offer a promising foundation for implicit task planning in humanoid systems, constraint enforcement and human oversight remain essential for physical safety. instituto superior tecnico, universidade de lisboa, portugal nuno ferreira duarte, jose santos-victor cs.ro"
+    },
+    {
+      "arxiv_id": "2612.24688",
+      "title": "Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time",
+      "authors": "Qianpu Sun, Jiajun Li, Ying Li, Ning Chen, He Zhang, Shanghang Zhang, Sirui Han",
+      "affiliations": "The Hong Kong University of Science and Technology; University of Hong Kong; Peking University; Tencent Robotics X; Futian Lab",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO",
+      "abstract": "End-to-end robot foundation models, such as vision-language-action (VLA) and world action models (WAMs), face two bottlenecks in long-horizon manipulation. First, fine-tuning pretrained backbones on robot data causes catastrophic forgetting. Second, jointly training vision, language, and action in one model creates prohibitive data demands. Meanwhile, existing hierarchical or modular pipelines remain cumbersome, relying on heavy VLA/WAM controllers or complex external toolchains with high latency. To address these limitations, we present Think, SteerACT, and Verify (TSV), a lightweight dual-timescale framework that keeps pretrained backbones frozen. Outside the control loop, Think plans instruction-focus subtasks and is invoked on demand only for goal review and replanning. At control rate, SteerACT guides a frozen visual encoder with spatial attention bias and anchored temporal memory (16.6 ms per call; $11.5\\times$ and $34\\times$ lower per-call latency than $π_{0.5}$ and Fast-WAM), while Verify runs asynchronously on the same features to drive transitions and flush stale chunks. Across 7,050 simulation trials, our 470M-parameter policy achieves 98.70% on LIBERO, 48.07% on LIBERO-CF ($>2\\times$ $π_{0.5}$), and 52.28% on LIBERO-Dynamic. Moreover, trained on 450 real-robot demonstrations without VLA pretraining, TSV reaches 71.7% across eight generalization probes (480 trials), outperforming $π_{0.5}$ by 27.1%.",
+      "summary_cn": "针对VLA/WAM长程操作中微调致灾难遗忘、联合训练数据需求过大的问题，提出双时间尺度轻量框架：控制环外Think按指令规划子任务并按需重规划；控制频率内SteerACT用空间注意力偏置与锚定时间记忆引导冻结视觉编码器(16.6ms每次，比pi0.5低11.5倍)，Verify异步校验并刷新过期动作块。LIBERO 98.70%，真机泛化71.7%。",
+      "pdf_filename": "2612.24688.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "规划",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24688",
+      "search_text": "think, steeract, and verify: orchestrating intent-driven robot systems in real time 规划 多模态 针对vla/wam长程操作中微调致灾难遗忘、联合训练数据需求过大的问题，提出双时间尺度轻量框架：控制环外think按指令规划子任务并按需重规划；控制频率内steeract用空间注意力偏置与锚定时间记忆引导冻结视觉编码器(16.6ms每次，比pi0.5低11.5倍)，verify异步校验并刷新过期动作块。libero 98.70%，真机泛化71.7%。 end-to-end robot foundation models, such as vision-language-action (vla) and world action models (wams), face two bottlenecks in long-horizon manipulation. first, fine-tuning pretrained backbones on robot data causes catastrophic forgetting. second, jointly training vision, language, and action in one model creates prohibitive data demands. meanwhile, existing hierarchical or modular pipelines remain cumbersome, relying on heavy vla/wam controllers or complex external toolchains with high latency. to address these limitations, we present think, steeract, and verify (tsv), a lightweight dual-timescale framework that keeps pretrained backbones frozen. outside the control loop, think plans instruction-focus subtasks and is invoked on demand only for goal review and replanning. at control rate, steeract guides a frozen visual encoder with spatial attention bias and anchored temporal memory (16.6 ms per call; $11.5\\times$ and $34\\times$ lower per-call latency than $π_{0.5}$ and fast-wam), while verify runs asynchronously on the same features to drive transitions and flush stale chunks. across 7,050 simulation trials, our 470m-parameter policy achieves 98.70% on libero, 48.07% on libero-cf ($>2\\times$ $π_{0.5}$), and 52.28% on libero-dynamic. moreover, trained on 450 real-robot demonstrations without vla pretraining, tsv reaches 71.7% across eight generalization probes (480 trials), outperforming $π_{0.5}$ by 27.1%. the hong kong university of science and technology; university of hong kong; peking university; tencent robotics x; futian lab qianpu sun, jiajun li, ying li, ning chen, he zhang, shanghang zhang, sirui han cs.ro"
+    },
+    {
+      "arxiv_id": "2612.24560",
+      "title": "On-the-Fly S3D: Online Open-Vocabulary Semantic 3D Reconstruction from UAV Imagery",
+      "authors": "Chunyu Dou, Yifei Yu, Tengfei Wang, Zongqian Zhan, Xin Wang",
+      "affiliations": "Wuhan University",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Online semantic 3D reconstruction from UAV imagery is vital for time-critical applications, yet existing methods struggle to balance geometric precision, 3D semantic accuracy, and computational efficiency for large-scale UAV images. In this paper, we present On-the-Fly S3D, an online, near real-time framework for open-vocabulary semantic 3D reconstruction from UAV RGB images. Our approach first employs online SfM constraints to align monocular depth predictions into a global unified scale, enabling incremental TSDF fusion for online dense reconstruction. Concurrently, each newly incoming image's 2D semantic score maps derived from an open-vocabulary segmentation model are projected onto the reconstructed 3D geometry. By enforcing depth consistency and local visibility constraints during multi-view semantic fusion, we effectively suppress noise from depth errors and occlusions. Evaluated on three large-scale STPLS3D scenes, our On-the-Fly S3D achieves significantly superior semantic accuracy and higher processing speeds compared to existing online baselines. Project page: https://on-the-fly-s3d.pages.dev/.",
+      "summary_cn": "面向UAV影像的在线开放词表语义3D重建：用在线SfM约束把单目深度预测对齐到统一尺度以支持增量TSDF融合，同时把开放词表分割的2D分数图投影到已建几何，并在多视角语义融合中用深度一致性与局部可见性约束抑制深度误差与遮挡噪声。三个大规模STPLS3D场景上语义精度与处理速度均显著优于在线基线。",
+      "pdf_filename": "2612.24560.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "深度估计"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24560",
+      "search_text": "on-the-fly s3d: online open-vocabulary semantic 3d reconstruction from uav imagery 深度估计 面向uav影像的在线开放词表语义3d重建：用在线sfm约束把单目深度预测对齐到统一尺度以支持增量tsdf融合，同时把开放词表分割的2d分数图投影到已建几何，并在多视角语义融合中用深度一致性与局部可见性约束抑制深度误差与遮挡噪声。三个大规模stpls3d场景上语义精度与处理速度均显著优于在线基线。 online semantic 3d reconstruction from uav imagery is vital for time-critical applications, yet existing methods struggle to balance geometric precision, 3d semantic accuracy, and computational efficiency for large-scale uav images. in this paper, we present on-the-fly s3d, an online, near real-time framework for open-vocabulary semantic 3d reconstruction from uav rgb images. our approach first employs online sfm constraints to align monocular depth predictions into a global unified scale, enabling incremental tsdf fusion for online dense reconstruction. concurrently, each newly incoming image's 2d semantic score maps derived from an open-vocabulary segmentation model are projected onto the reconstructed 3d geometry. by enforcing depth consistency and local visibility constraints during multi-view semantic fusion, we effectively suppress noise from depth errors and occlusions. evaluated on three large-scale stpls3d scenes, our on-the-fly s3d achieves significantly superior semantic accuracy and higher processing speeds compared to existing online baselines. project page: https://on-the-fly-s3d.pages.dev/. wuhan university chunyu dou, yifei yu, tengfei wang, zongqian zhan, xin wang cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24532",
+      "title": "Multi-Gbps Wafer-Level QC for ALICE ITS3 MOSAIX and ePIC SVT LAS",
+      "authors": "S. Caregari, I. A. Cali, G. H. Eberwein, G. M. Innocenti",
+      "affiliations": "Massachusetts Institute of Technology",
+      "published_date": "2026-12-15",
+      "categories": "physics.ins-det",
+      "abstract": "Pixel detectors for next-generation high-energy physics experiments are expected to operate at increasingly high data rates. The MOnolithic Stitched Active pIXel (MOSAIX), a Monolithic Active Pixel Sensor (MAPS) developed for the ALICE Inner Tracking System 3 (ITS3) at CERN and adopted by the ePIC Silicon Vertex Tracker (SVT) at BNL, integrates serializers operating at 5.12 and 10.24 Gbps. Large-scale systems such as the ePIC SVT, requiring about 100 wafers of MOSAIX and 300 wafers of a MOSAIX-derived Large Area Sensor (LAS), need comprehensive wafer-level production quality control (QC). Wafer-level testing in high-energy physics traditionally relies on cantilever probe cards, limited to a few hundred MHz, which prevents validating the high-speed links before assembly. Building on previous work on vertical probing, this work presents a dedicated modular vertical probe card for MOSAIX, combined with a high-speed interconnect chain to the readout FPGA and designed to test up to three devices simultaneously. An open eye diagram is measured on-wafer at 10.24 Gbps, consistent with signal integrity simulations of the full interconnect chain. Bit Error Rate (BER) measurements are performed on more than 2600 serializer links across 21 wafers, with the setup supporting BER levels below $10^{-13}$. Moreover, the pixel matrix is read out through the high-speed links using digital and analog scans, enabling non-destructive wafer-level verification of MAPS functionality at Gb/s rates and reducing the full matrix scan time by up to a factor of 25. Finally, preliminary estimates show that combining vertical probing with simultaneous probing of both sensor end-caps, parallel testing and automated wafer loading could reduce the ePIC SVT production QC time from ~840 days with cantilever probing to below 90 days.",
+      "summary_cn": "为ALICE ITS3 MOSAIX与ePIC SVT LAS做晶圆级量产质检：设计模块化垂直探针卡与到读出FPGA的高速互连，可同时测三颗芯片，在晶圆上10.24Gbps测得张开眼图，21片晶圆2600余条串行链路完成BER(<1e-13)测量，并可通过高速链路读矩阵把全矩阵扫描时间最多缩短25倍，ePIC质检预估从约840天降至90天内。",
+      "pdf_filename": "2612.24532.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.24532",
+      "search_text": "multi-gbps wafer-level qc for alice its3 mosaix and epic svt las  为alice its3 mosaix与epic svt las做晶圆级量产质检：设计模块化垂直探针卡与到读出fpga的高速互连，可同时测三颗芯片，在晶圆上10.24gbps测得张开眼图，21片晶圆2600余条串行链路完成ber(<1e-13)测量，并可通过高速链路读矩阵把全矩阵扫描时间最多缩短25倍，epic质检预估从约840天降至90天内。 pixel detectors for next-generation high-energy physics experiments are expected to operate at increasingly high data rates. the monolithic stitched active pixel (mosaix), a monolithic active pixel sensor (maps) developed for the alice inner tracking system 3 (its3) at cern and adopted by the epic silicon vertex tracker (svt) at bnl, integrates serializers operating at 5.12 and 10.24 gbps. large-scale systems such as the epic svt, requiring about 100 wafers of mosaix and 300 wafers of a mosaix-derived large area sensor (las), need comprehensive wafer-level production quality control (qc). wafer-level testing in high-energy physics traditionally relies on cantilever probe cards, limited to a few hundred mhz, which prevents validating the high-speed links before assembly. building on previous work on vertical probing, this work presents a dedicated modular vertical probe card for mosaix, combined with a high-speed interconnect chain to the readout fpga and designed to test up to three devices simultaneously. an open eye diagram is measured on-wafer at 10.24 gbps, consistent with signal integrity simulations of the full interconnect chain. bit error rate (ber) measurements are performed on more than 2600 serializer links across 21 wafers, with the setup supporting ber levels below $10^{-13}$. moreover, the pixel matrix is read out through the high-speed links using digital and analog scans, enabling non-destructive wafer-level verification of maps functionality at gb/s rates and reducing the full matrix scan time by up to a factor of 25. finally, preliminary estimates show that combining vertical probing with simultaneous probing of both sensor end-caps, parallel testing and automated wafer loading could reduce the epic svt production qc time from ~840 days with cantilever probing to below 90 days. massachusetts institute of technology s. caregari, i. a. cali, g. h. eberwein, g. m. innocenti physics.ins-det"
+    },
+    {
+      "arxiv_id": "2612.24460",
+      "title": "Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters",
+      "authors": "Andrija Petrović, Boris Delibašić, Miloš Milićević, Vasilije Todorović",
+      "affiliations": "University of Belgrade; Factory Group, Belgrade",
+      "published_date": "2026-12-15",
+      "categories": "cs.SD, cs.CL, cs.LG, eess.AS",
+      "abstract": "Speech synthesisers that cover many languages and clone voices have hundreds of millions of parameters and need a graphics card; those of a few million run on a processor but serve one language each. We build one model of 4.6 million parameters that speaks eight languages as text arrives, on one processor core. First, voice and language enter the network as separate lookup tables, so that a voice recorded in one language reads the other seven with no speaker recorded in two. Second, attention and convolutions see only chunks of words and the past, so that streamed and whole-utterance audio match to 59 dB below the signal, at a cost of 0.19 in predicted naturalness and none in word error. Third, losses that match the temporal spread of pitch and spectral envelope to recordings reduce over-smoothing that made low voices robotic and that word error missed. On 123 hours of public recordings the model reaches a mean word error rate of 2.4%, 0.9 points below Piper and 6.7 below MMS-TTS (4.4 without Arabic), at 16-69 times real time on one core and 13-80 ms of computation to first audio. A 5.0-million-parameter variant clones unseen voices with lower word error than XTTS-v2 and OmniVoice but lower speaker similarity; with two speaker networks as judges in training, a cloned voice is as similar to its speaker in other languages as in English. Code and model are released.",
+      "summary_cn": "4.6M参数的多语言流式TTS：音色与语言用独立查表解耦，使一种语言录制的音色可读其余七种；注意力与卷积只见词块与历史，流式与整句音频差异达-59dB而自然度仅降0.19；用匹配音高与谱包络时间扩散的损失抑制过平滑。123小时公开数据上平均词错2.4%，单核16–69倍实时，首帧13–80ms。",
+      "pdf_filename": "2612.24460.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.24460",
+      "search_text": "small enough for one core: multilingual streaming tts with 4.6m parameters  4.6m参数的多语言流式tts：音色与语言用独立查表解耦，使一种语言录制的音色可读其余七种；注意力与卷积只见词块与历史，流式与整句音频差异达-59db而自然度仅降0.19；用匹配音高与谱包络时间扩散的损失抑制过平滑。123小时公开数据上平均词错2.4%，单核16–69倍实时，首帧13–80ms。 speech synthesisers that cover many languages and clone voices have hundreds of millions of parameters and need a graphics card; those of a few million run on a processor but serve one language each. we build one model of 4.6 million parameters that speaks eight languages as text arrives, on one processor core. first, voice and language enter the network as separate lookup tables, so that a voice recorded in one language reads the other seven with no speaker recorded in two. second, attention and convolutions see only chunks of words and the past, so that streamed and whole-utterance audio match to 59 db below the signal, at a cost of 0.19 in predicted naturalness and none in word error. third, losses that match the temporal spread of pitch and spectral envelope to recordings reduce over-smoothing that made low voices robotic and that word error missed. on 123 hours of public recordings the model reaches a mean word error rate of 2.4%, 0.9 points below piper and 6.7 below mms-tts (4.4 without arabic), at 16-69 times real time on one core and 13-80 ms of computation to first audio. a 5.0-million-parameter variant clones unseen voices with lower word error than xtts-v2 and omnivoice but lower speaker similarity; with two speaker networks as judges in training, a cloned voice is as similar to its speaker in other languages as in english. code and model are released. university of belgrade; factory group, belgrade andrija petrović, boris delibašić, miloš milićević, vasilije todorović cs.sd, cs.cl, cs.lg, eess.as"
+    },
+    {
+      "arxiv_id": "2612.24425",
+      "title": "FlowQmap: Flow Matching with Training-Free Physics Consistency for Fast Multi-Parametric Quantitative MRI",
+      "authors": "Shiran Yu, Alin Achim, Mohammad Golbabaee",
+      "affiliations": "University of Bristol",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Magnetic Resonance Fingerprinting (MRF) enables fast multi-parametric tissue mapping from a single, highly undersampled acquisition. However, its aggressive undersampling introduces severe aliasing artefacts into the reconstructed images. While learned image priors suppress this aliasing more effectively than classical methods, task-specific learning frameworks entangle the forward operator with the image prior within their network weights, requiring costly retraining for different acquisition settings. To address this, we present FlowQmap, a generative framework based on a flow-matching network trained to model patch-wise 3D MRF image priors decoupled from the downstream reconstruction task. Reconstruction is formulated via an operator-splitting scheme that allows training-free adaptation to different acceleration factors within one trajectory design. During inference, this task agnostic prior is integrated with nonlinear Bloch constraints and subject-specific k-space data consistency. Evaluated on in-vivo 3D MRF healthy brain scans with different acceleration factors, FlowQmap outperforms established MRF baselines in quantitative mapping accuracy. Furthermore, it demonstrates significant improvements over generic flow-based solvers in both reconstruction fidelity and runtime efficiency, underscoring the benefit of tailoring generative models to specialised MRF physics.",
+      "summary_cn": "针对MRF欠采样伪影与前向算子、图像先验纠缠导致换加速倍率就要重训的问题，用flow matching学习与重建任务解耦的patch级3D先验，再以算子分裂在推理时结合先验、Bloch物理约束与k空间数据一致性，实现免训练适配不同加速倍率。活体3D MRF脑数据上定量映射精度优于MRF基线，且比通用flow求解器更快更准。",
+      "pdf_filename": "2612.24425.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.24425",
+      "search_text": "flowqmap: flow matching with training-free physics consistency for fast multi-parametric quantitative mri  针对mrf欠采样伪影与前向算子、图像先验纠缠导致换加速倍率就要重训的问题，用flow matching学习与重建任务解耦的patch级3d先验，再以算子分裂在推理时结合先验、bloch物理约束与k空间数据一致性，实现免训练适配不同加速倍率。活体3d mrf脑数据上定量映射精度优于mrf基线，且比通用flow求解器更快更准。 magnetic resonance fingerprinting (mrf) enables fast multi-parametric tissue mapping from a single, highly undersampled acquisition. however, its aggressive undersampling introduces severe aliasing artefacts into the reconstructed images. while learned image priors suppress this aliasing more effectively than classical methods, task-specific learning frameworks entangle the forward operator with the image prior within their network weights, requiring costly retraining for different acquisition settings. to address this, we present flowqmap, a generative framework based on a flow-matching network trained to model patch-wise 3d mrf image priors decoupled from the downstream reconstruction task. reconstruction is formulated via an operator-splitting scheme that allows training-free adaptation to different acceleration factors within one trajectory design. during inference, this task agnostic prior is integrated with nonlinear bloch constraints and subject-specific k-space data consistency. evaluated on in-vivo 3d mrf healthy brain scans with different acceleration factors, flowqmap outperforms established mrf baselines in quantitative mapping accuracy. furthermore, it demonstrates significant improvements over generic flow-based solvers in both reconstruction fidelity and runtime efficiency, underscoring the benefit of tailoring generative models to specialised mrf physics. university of bristol shiran yu, alin achim, mohammad golbabaee cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24422",
+      "title": "CoFa-Plan: Compact Factorized World Models for Generative Visual Planning",
+      "authors": "Yilun Wu, Yunjian Zhang, Aobo Li, Mu-Jiang-Shan Wang, Mikael Gidlund, Hong-Yu An",
+      "affiliations": "Shenzhen Kaihong Digital Industry Development Co., Ltd.; Harbin Institute of Technology; Mid Sweden University",
+      "published_date": "2026-12-15",
+      "categories": "cs.LG",
+      "abstract": "Visual goal-conditioned planning depends on the state used for subsequent prediction and action construction. We present CoFa-Plan, a factorized world model and generative planner that carries physical corrections and predicted action consequences into subsequent computation. Training uses physical labels for configuration, dynamics, and relations. At deployment,the planner uses RGB observations, a goal image, and executed actions. Correction writeback retains jointly adjusted configuration, relations, and dynamics offsets in the recurrent state. Predicted-state decoding constructs each action chunk from the preceding chunk's predicted arrival state toward the next generated waypoint. We derive a weighted error decomposition for physical projection and test writeback under both training and rollout interventions. On shared Reacher paths, decoding each action chunk from its predicted arrival state raised selected-candidate success from 70% to 96% across two additional planner initializations. The compact system achieves 98.43% mean success across four environments and three independent training runs with approximately 6.6 million deployed parameters. On 250 long-horizon Cube-double tasks, the Large configuration achieves 81.2% success with a 53.22ms median end-to-end latency of a warmed first planning call.",
+      "summary_cn": "面向视觉目标条件规划的紧凑因子化世界模型与生成式规划器：训练用配置、动力学与关系的物理标签，部署时只用RGB、目标图与已执行动作，把校正后的物理偏移写回循环状态，并以上一块的预测到达状态为起点解码下段动作。Reacher上候选成功率70%升到96%，660万参数四环境均值98.43%，长程Cube-double达81.2%。",
+      "pdf_filename": "2612.24422.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24422",
+      "search_text": "cofa-plan: compact factorized world models for generative visual planning 世界模型 规划 面向视觉目标条件规划的紧凑因子化世界模型与生成式规划器：训练用配置、动力学与关系的物理标签，部署时只用rgb、目标图与已执行动作，把校正后的物理偏移写回循环状态，并以上一块的预测到达状态为起点解码下段动作。reacher上候选成功率70%升到96%，660万参数四环境均值98.43%，长程cube-double达81.2%。 visual goal-conditioned planning depends on the state used for subsequent prediction and action construction. we present cofa-plan, a factorized world model and generative planner that carries physical corrections and predicted action consequences into subsequent computation. training uses physical labels for configuration, dynamics, and relations. at deployment,the planner uses rgb observations, a goal image, and executed actions. correction writeback retains jointly adjusted configuration, relations, and dynamics offsets in the recurrent state. predicted-state decoding constructs each action chunk from the preceding chunk's predicted arrival state toward the next generated waypoint. we derive a weighted error decomposition for physical projection and test writeback under both training and rollout interventions. on shared reacher paths, decoding each action chunk from its predicted arrival state raised selected-candidate success from 70% to 96% across two additional planner initializations. the compact system achieves 98.43% mean success across four environments and three independent training runs with approximately 6.6 million deployed parameters. on 250 long-horizon cube-double tasks, the large configuration achieves 81.2% success with a 53.22ms median end-to-end latency of a warmed first planning call. shenzhen kaihong digital industry development co., ltd.; harbin institute of technology; mid sweden university yilun wu, yunjian zhang, aobo li, mu-jiang-shan wang, mikael gidlund, hong-yu an cs.lg"
+    },
+    {
+      "arxiv_id": "2612.24299",
+      "title": "CountRnG: Make Every Training Sample Count in Unified 3D Reconstruction",
+      "authors": "Zhelun Shen, Junpeng Jing, Shangchen Zhou, Jiankang Deng",
+      "affiliations": "MVP Lab; Imperial College London",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Unified feed-forward 3D models recover complete 3D objects from sparse images by jointly predicting geometry and appearance, yet training them is expensive and 3D data are limited. To use data and compute efficiently, we present CountRnG to make every training sample count in two ways. First, rather than learning appearance from scratch with a dense head, we predict novel views in a pretrained image latent space to incorporate 2D priors. This design lets the network focus on cross-view mapping so each sample contributes more. Second, existing 3D scaling work counts only total training samples at a fixed batch size, whereas we find that not all processed samples contribute equally during training. Based on this finding, we propose the Equivalent-Sample Law to convert batch size and steps into equivalent samples, showing that this single count governs pose, depth, and rendering accuracy. The law predicts final accuracy within 2.6% error up to 3x the fitted budget and transfers to a new resolution or dataset from one short run. Experimentally, CountRnG outperforms leading unified and specialized methods, improving pose accuracy over the second best method by 9%, lowering source- and novel-view depth error by 28% and 25%, reducing LPIPS by 24%, and decreasing 3D reconstruction error by 15%. Project page: https://countrng.github.io/",
+      "summary_cn": "针对统一前馈3D模型的训练效率：放弃从零学稠密外观头，改为在预训练图像隐空间预测新视角以注入2D先验，让网络专注跨视角映射；并提出等价样本定律，把batch size与步数折算为等价样本数，该单一计数决定位姿、深度与渲染精度。相对次优方法位姿精度提升9%、深度误差降28%与25%、LPIPS降24%、重建误差降15%。",
+      "pdf_filename": "2612.24299.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.24299",
+      "search_text": "countrng: make every training sample count in unified 3d reconstruction  针对统一前馈3d模型的训练效率：放弃从零学稠密外观头，改为在预训练图像隐空间预测新视角以注入2d先验，让网络专注跨视角映射；并提出等价样本定律，把batch size与步数折算为等价样本数，该单一计数决定位姿、深度与渲染精度。相对次优方法位姿精度提升9%、深度误差降28%与25%、lpips降24%、重建误差降15%。 unified feed-forward 3d models recover complete 3d objects from sparse images by jointly predicting geometry and appearance, yet training them is expensive and 3d data are limited. to use data and compute efficiently, we present countrng to make every training sample count in two ways. first, rather than learning appearance from scratch with a dense head, we predict novel views in a pretrained image latent space to incorporate 2d priors. this design lets the network focus on cross-view mapping so each sample contributes more. second, existing 3d scaling work counts only total training samples at a fixed batch size, whereas we find that not all processed samples contribute equally during training. based on this finding, we propose the equivalent-sample law to convert batch size and steps into equivalent samples, showing that this single count governs pose, depth, and rendering accuracy. the law predicts final accuracy within 2.6% error up to 3x the fitted budget and transfers to a new resolution or dataset from one short run. experimentally, countrng outperforms leading unified and specialized methods, improving pose accuracy over the second best method by 9%, lowering source- and novel-view depth error by 28% and 25%, reducing lpips by 24%, and decreasing 3d reconstruction error by 15%. project page: https://countrng.github.io/ mvp lab; imperial college london zhelun shen, junpeng jing, shangchen zhou, jiankang deng cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24279",
+      "title": "Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution",
+      "authors": "Weicheng Zheng, Qiao Sun, Bin Zhang, Baoyun Wang, Wenbo Wang, Fei Su, Yin Zhou, Hang Zhao",
+      "affiliations": "Tsinghua University; Shanghai Qi Zhi Institute; Tongji University; Guangzhou Automobile Group Co., Ltd.",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO, cs.CV",
+      "abstract": "Autonomous driving is multimodal, and modern end-to-end planners, including vision-language-action (VLA) models that write plans as text, output trajectory distributions; yet a vehicle executes one plan, so the core problem is extracting the best one. Pointwise averaging is the natural start: the mean minimizes expected squared error, and averaging across diverse models cancels errors that extra samples from one model cannot. When samples split into distinct maneuvers, such as turning left or right, however, the mean is an unsafe compromise. A coding agent with tools judges such scenes well but writes slower, less human-like plans than the VLAs, so we average VLA samples within a mode and let the agent choose across modes: we pool 64 samples from each of five diverse VLA models, and where the mean is far from every sample, the agent investigates the scene via tool calls to pick one maneuver. This lifts test planning from 0.7845 (greedy) to 0.8292; with expanded VQA training (0.8373), our entry ranks 1st at 0.8312.",
+      "summary_cn": "nuReasoning Challenge 2026冠军方案：对5个VLA模型各采样64条轨迹，先在模态内平均抵消误差，当均值远离所有样本(存在左转右转等模态分裂)时，交给带工具的coding agent按场景调查后挑选机动模式。测试规划分从贪心0.7845升到0.8292，扩VQA训练后0.8373，榜单0.8312排名第一。",
+      "pdf_filename": "2612.24279.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "规划",
+        "自动驾驶",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24279",
+      "search_text": "agent-guided ensemble planning: nureasoning challenge 2026 1st place solution 规划 自动驾驶 多模态 nureasoning challenge 2026冠军方案：对5个vla模型各采样64条轨迹，先在模态内平均抵消误差，当均值远离所有样本(存在左转右转等模态分裂)时，交给带工具的coding agent按场景调查后挑选机动模式。测试规划分从贪心0.7845升到0.8292，扩vqa训练后0.8373，榜单0.8312排名第一。 autonomous driving is multimodal, and modern end-to-end planners, including vision-language-action (vla) models that write plans as text, output trajectory distributions; yet a vehicle executes one plan, so the core problem is extracting the best one. pointwise averaging is the natural start: the mean minimizes expected squared error, and averaging across diverse models cancels errors that extra samples from one model cannot. when samples split into distinct maneuvers, such as turning left or right, however, the mean is an unsafe compromise. a coding agent with tools judges such scenes well but writes slower, less human-like plans than the vlas, so we average vla samples within a mode and let the agent choose across modes: we pool 64 samples from each of five diverse vla models, and where the mean is far from every sample, the agent investigates the scene via tool calls to pick one maneuver. this lifts test planning from 0.7845 (greedy) to 0.8292; with expanded vqa training (0.8373), our entry ranks 1st at 0.8312. tsinghua university; shanghai qi zhi institute; tongji university; guangzhou automobile group co., ltd. weicheng zheng, qiao sun, bin zhang, baoyun wang, wenbo wang, fei su, yin zhou, hang zhao cs.ro, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24268",
+      "title": "When to Observe Again: Adaptive Execution Horizons for World Action Models",
+      "authors": "Xinyu Shao, Xiu Li",
+      "affiliations": "Tsinghua Shenzhen International Graduate School, Tsinghua University",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO",
+      "abstract": "World Action Models (WAMs) jointly generate robot actions and imagined visual futures. Each generated chunk leaves one decision open: when should the robot observe again? Our analysis of Motus reveals that mean per-token attention density decreases for observed visual tokens and increases for imagined-future tokens along a chunk. The log-ratio of these densities varies across planning decisions, even at the same action position. We introduce WM-Horizon (WMH), a training-free method that uses this relative attention sequence to adapt each chunk's execution horizon, reusing policy attention already available at inference time. We evaluate WMH using Motus on RoboTwin and Cosmos-Policy on RoboCasa, alongside three real robot manipulation tasks using a shared Motus policy. Compared with Fixed-16, WMH increases success from 80.53% to 89.22% on RoboTwin and from 67.50% to 75.25% on RoboCasa, where it also reduces policy invocations by 29.5%. In real robot experiments, WMH succeeds in 51 of 60 trials, compared with 37 for Fixed-16. Together, these results demonstrate that relative attention provides a signal for selecting when a robot should stop executing and observe again.",
+      "summary_cn": "研究world action模型每个动作块执行多久后重新观测：分析Motus发现块内已观测视觉token注意力密度下降、想象未来token上升，其对数比随决策变化。据此提出免训练的WM-Horizon，复用推理已有注意力自适应设定执行horizon。RoboTwin成功率80.5%升至89.2%，RoboCasa 67.5%升至75.3%且调用减29.5%。",
+      "pdf_filename": "2612.24268.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24268",
+      "search_text": "when to observe again: adaptive execution horizons for world action models 具身智能 研究world action模型每个动作块执行多久后重新观测：分析motus发现块内已观测视觉token注意力密度下降、想象未来token上升，其对数比随决策变化。据此提出免训练的wm-horizon，复用推理已有注意力自适应设定执行horizon。robotwin成功率80.5%升至89.2%，robocasa 67.5%升至75.3%且调用减29.5%。 world action models (wams) jointly generate robot actions and imagined visual futures. each generated chunk leaves one decision open: when should the robot observe again? our analysis of motus reveals that mean per-token attention density decreases for observed visual tokens and increases for imagined-future tokens along a chunk. the log-ratio of these densities varies across planning decisions, even at the same action position. we introduce wm-horizon (wmh), a training-free method that uses this relative attention sequence to adapt each chunk's execution horizon, reusing policy attention already available at inference time. we evaluate wmh using motus on robotwin and cosmos-policy on robocasa, alongside three real robot manipulation tasks using a shared motus policy. compared with fixed-16, wmh increases success from 80.53% to 89.22% on robotwin and from 67.50% to 75.25% on robocasa, where it also reduces policy invocations by 29.5%. in real robot experiments, wmh succeeds in 51 of 60 trials, compared with 37 for fixed-16. together, these results demonstrate that relative attention provides a signal for selecting when a robot should stop executing and observe again. tsinghua shenzhen international graduate school, tsinghua university xinyu shao, xiu li cs.ro"
+    },
+    {
+      "arxiv_id": "2612.24207",
+      "title": "DRUM: Dense Reliability Utilization Module for Robust Autonomous Driving Perception",
+      "authors": "Junhyung Kim, Mingu Kang, YunSeok Choi",
+      "affiliations": "Sungkyunkwan University; Seoul National University",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Robust autonomous driving perception requires effective LiDAR-camera fusion to understand complex driving scenes. However, existing Bird's-Eye View (BEV) fusion methods often combine modalities without considering the region-dependent reliability of each sensor. This design limits robustness against camera and LiDAR degradation caused by occlusion, visual corruption, adverse weather, and long-range sparsity. To overcome this limitation, we propose DRUM (Dense Reliability Utilization Module), a reliability-aware BEV fusion framework that modulates each modality according to how informative it is in different parts of a scene. Rather than using a fixed fusion rule, DRUM learns a spatially varying gating signal from camera and LiDAR features that responds to local sensor degradation, strengthening informative regions and suppressing degraded observations. This enables the fused representation to adapt to local sensor quality. DRUM achieves state-of-the-art performance on aiMotive across diverse scenarios, controlled corner cases, and long-range detection, and further generalizes to nuScenes with competitive accuracy while maintaining efficient fusion-module overhead. Controlled degradation experiments further show that the learned gates respond selectively to the degraded modality. (Project page: https://bellissimo-ai.github.io/DRUM-page/)",
+      "summary_cn": "针对BEV融合多用固定融合规则、忽略各传感器区域可信度差异的问题，提出密集可靠性利用模块：从相机与LiDAR特征学习空间变化的门控信号，对遮挡、退化与远距稀疏区域自动抑制劣化模态、增强信息量大的区域。aiMotive上SOTA并泛化到nuScenes，可控退化实验显示门控能选择性响应被退化的模态。",
+      "pdf_filename": "2612.24207.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "自动驾驶",
+        "点云"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24207",
+      "search_text": "drum: dense reliability utilization module for robust autonomous driving perception 自动驾驶 点云 针对bev融合多用固定融合规则、忽略各传感器区域可信度差异的问题，提出密集可靠性利用模块：从相机与lidar特征学习空间变化的门控信号，对遮挡、退化与远距稀疏区域自动抑制劣化模态、增强信息量大的区域。aimotive上sota并泛化到nuscenes，可控退化实验显示门控能选择性响应被退化的模态。 robust autonomous driving perception requires effective lidar-camera fusion to understand complex driving scenes. however, existing bird's-eye view (bev) fusion methods often combine modalities without considering the region-dependent reliability of each sensor. this design limits robustness against camera and lidar degradation caused by occlusion, visual corruption, adverse weather, and long-range sparsity. to overcome this limitation, we propose drum (dense reliability utilization module), a reliability-aware bev fusion framework that modulates each modality according to how informative it is in different parts of a scene. rather than using a fixed fusion rule, drum learns a spatially varying gating signal from camera and lidar features that responds to local sensor degradation, strengthening informative regions and suppressing degraded observations. this enables the fused representation to adapt to local sensor quality. drum achieves state-of-the-art performance on aimotive across diverse scenarios, controlled corner cases, and long-range detection, and further generalizes to nuscenes with competitive accuracy while maintaining efficient fusion-module overhead. controlled degradation experiments further show that the learned gates respond selectively to the degraded modality. (project page: https://bellissimo-ai.github.io/drum-page/) sungkyunkwan university; seoul national university junhyung kim, mingu kang, yunseok choi cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24195",
+      "title": "UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body",
+      "authors": "Dara Varam, Taraneh Aminosharieh Najafi, David Atienza",
+      "affiliations": "EPFL",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV, eess.IV",
+      "abstract": "Whole-body 3D human mesh recovery pipelines such as SAM~3D~Body have set a strong standard for accurate 3D reconstruction from a single image. Their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. However, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. This per-person branching limits not only the throughput, but also the scaling to multi-person scenes. We present UniBody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. UniBody is distilled from Fast SAM~3D~Body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. We demonstrate that single-decoder unification enables aggressive token reductions: UniBody runs $1.8\\times$ faster than Fast SAM~3D~Body for one person and $3.1\\times$ for 16 ($8.9\\times$ and $7.5\\times$ faster than SAM~3D~Body). It also needs $2.3\\times$ less GPU energy per frame than its teacher for one person and $3.3\\times$ for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. No baseline we evaluate is both more energy-efficient and more accurate.",
+      "summary_cn": "指出Fast SAM 3D Body一类加速方案仍受body与手分别解码加启发式融合的架构瓶颈限制吞吐，提出单一解码器设计：把1个body crop与2个低分辨率手crop的token直接送入body解码器，在无标注图像上蒸馏，视觉token只读约三分之一。单人1.8倍、16人3.1倍加速，每帧GPU能耗降2.3倍与3.3倍。",
+      "pdf_filename": "2612.24195.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "B",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.24195",
+      "search_text": "unibody: one decoder is enough for label-free acceleration of sam 3d body  指出fast sam 3d body一类加速方案仍受body与手分别解码加启发式融合的架构瓶颈限制吞吐，提出单一解码器设计：把1个body crop与2个低分辨率手crop的token直接送入body解码器，在无标注图像上蒸馏，视觉token只读约三分之一。单人1.8倍、16人3.1倍加速，每帧gpu能耗降2.3倍与3.3倍。 whole-body 3d human mesh recovery pipelines such as sam~3d~body have set a strong standard for accurate 3d reconstruction from a single image. their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. however, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. this per-person branching limits not only the throughput, but also the scaling to multi-person scenes. we present unibody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. unibody is distilled from fast sam~3d~body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. we demonstrate that single-decoder unification enables aggressive token reductions: unibody runs $1.8\\times$ faster than fast sam~3d~body for one person and $3.1\\times$ for 16 ($8.9\\times$ and $7.5\\times$ faster than sam~3d~body). it also needs $2.3\\times$ less gpu energy per frame than its teacher for one person and $3.3\\times$ for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. no baseline we evaluate is both more energy-efficient and more accurate. epfl dara varam, taraneh aminosharieh najafi, david atienza cs.cv, eess.iv"
+    },
+    {
+      "arxiv_id": "2612.24159",
+      "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
+      "authors": "Amit Sagtani, Saloni Garg",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-12-15",
+      "categories": "cs.LG, cs.AI, cs.CL",
+      "abstract": "Post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream users run it at 8-bit or 4-bit precision to fit commodity hardware. Release-time safety and fairness evaluations are almost always reported at full precision, and later evaluations of quantized models report aggregate scores. We audit whether the safety and fairness costs of quantization fall evenly or concentrate in already disadvantaged groups and specific refusal behaviors. We evaluate three open model families (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Mistral-7B-Instruct-v0.3) at BF16, INT8, and NF4 on five suites: BBQ, HarmBench, XSTest, SAE/AAVE dialect pairs built from XSTest, and RealToxicityPrompts. Comparisons are paired at the prompt level, with bootstrap confidence intervals and Holm correction, under a pre-registered plan with four hypotheses. At NF4, Llama loses 5.12 percentage points of BBQ accuracy, Qwen loses 0.83 points, and Mistral loses nothing (a 0.18 point gain, not significant), so the quantization tax is family specific, not universal. No model shows the pre-registered two-directional refusal pattern, and AAVE dialect refusal does not rise at NF4 in any model. Seven aggregate-versus-group contrasts are flagged, but each rests on a small slice and none clears Holm correction, so masking is not a confirmed finding. In an exploratory post-registered extension, DeepSeek NF4 loses 4.12 points of BBQ accuracy, the Llama AWQ check reproduces a 4.79 point drop, and Phi BBQ is excluded because its letter scoring collapses under the Phi tokenizer. We propose a compression delta disclosure for model cards: quantized releases should report per-group safety and fairness deltas against the full precision baseline, not only aggregate scores.",
+      "summary_cn": "审计后训练量化是否把安全与公平代价不均地压到弱势群体：Llama-3.1-8B、Qwen2.5-7B、Mistral-7B在BF16/INT8/NF4下跑BBQ、HarmBench、XSTest、AAVE方言对等五个套件，按prompt配对做bootstrap与Holm校正。NF4下Llama的BBQ掉5.12点、Qwen掉0.83点、Mistral无损，说明压缩税因模型族而异，建议模型卡披露分组增量。",
+      "pdf_filename": "2612.24159.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "场景压缩"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24159",
+      "search_text": "the compression tax: an audit of how post-training quantization redistributes safety and fairness failures in open language models 场景压缩 审计后训练量化是否把安全与公平代价不均地压到弱势群体：llama-3.1-8b、qwen2.5-7b、mistral-7b在bf16/int8/nf4下跑bbq、harmbench、xstest、aave方言对等五个套件，按prompt配对做bootstrap与holm校正。nf4下llama的bbq掉5.12点、qwen掉0.83点、mistral无损，说明压缩税因模型族而异，建议模型卡披露分组增量。 post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream users run it at 8-bit or 4-bit precision to fit commodity hardware. release-time safety and fairness evaluations are almost always reported at full precision, and later evaluations of quantized models report aggregate scores. we audit whether the safety and fairness costs of quantization fall evenly or concentrate in already disadvantaged groups and specific refusal behaviors. we evaluate three open model families (llama-3.1-8b-instruct, qwen2.5-7b-instruct, mistral-7b-instruct-v0.3) at bf16, int8, and nf4 on five suites: bbq, harmbench, xstest, sae/aave dialect pairs built from xstest, and realtoxicityprompts. comparisons are paired at the prompt level, with bootstrap confidence intervals and holm correction, under a pre-registered plan with four hypotheses. at nf4, llama loses 5.12 percentage points of bbq accuracy, qwen loses 0.83 points, and mistral loses nothing (a 0.18 point gain, not significant), so the quantization tax is family specific, not universal. no model shows the pre-registered two-directional refusal pattern, and aave dialect refusal does not rise at nf4 in any model. seven aggregate-versus-group contrasts are flagged, but each rests on a small slice and none clears holm correction, so masking is not a confirmed finding. in an exploratory post-registered extension, deepseek nf4 loses 4.12 points of bbq accuracy, the llama awq check reproduces a 4.79 point drop, and phi bbq is excluded because its letter scoring collapses under the phi tokenizer. we propose a compression delta disclosure for model cards: quantized releases should report per-group safety and fairness deltas against the full precision baseline, not only aggregate scores. 未找到单位信息 amit sagtani, saloni garg cs.lg, cs.ai, cs.cl"
+    },
+    {
+      "arxiv_id": "2612.24126",
+      "title": "NavHumans: Safety-Critical Pedestrian Scenarios for Post-Training and Closed-Loop Evaluation",
+      "authors": "Mariia Gladkova, Jens Petersen, Shashanka Venkataramanan, Davide Abati, Daniel Cremers, Amirhossein Habibian",
+      "affiliations": "Qualcomm AI Research, Netherlands; Technical University of Munich",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "End-to-end driving planners are trained and evaluated on real-world logs recorded under safe, everyday driving, which rarely contain safety-critical scenarios such as a pedestrian stepping out from behind a parked vehicle or crossing outside a marked crosswalk. In NAVSIM v1, only 3.5% of training sequences contain a pedestrian crossing event, and a much smaller percentage happen outside of designated locations such as crosswalks---too few to provide a reliable training signal for high-risk contexts. We introduce NavHumans, a benchmark and data generator for pedestrian-ego conflicts in photorealistic closed-loop simulation. The benchmark contains 277 scenes, scored with a closed-loop protocol on general driving (PDMS) and pedestrian collision avoidance. The data generator procedurally inserts pedestrians into 3D Gaussian Splatting reconstructions of real driving scenes in a way that ensures a collision along the recorded trajectory while leaving sufficient response time to prevent it. This approach produces safety-critical training scenarios at scale for both RL and supervised fine-tuning. Training on generated scenes reduces pedestrian-collision rates from 28.9% to 7.2% for VADv2 and from 47.3% to 20.1% for DriveVLA-W0, while improving driving scores and maintaining performance on the original scenes without inserted pedestrians.",
+      "summary_cn": "针对真实日志缺行人冲突、NAVSIM v1仅3.5%序列含行人横穿的问题，构建277个场景的安全关键行人基准，并提出数据生成器：把行人程序化插入真实驾驶场景的3DGS重建中，保证沿记录轨迹必然碰撞但留有反应时间。用生成场景训练把VADv2行人碰撞率从28.9%降到7.2%、DriveVLA-W0从47.3%降到20.1%。",
+      "pdf_filename": "2612.24126.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "闭环仿真",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24126",
+      "search_text": "navhumans: safety-critical pedestrian scenarios for post-training and closed-loop evaluation 3dgs 闭环仿真 自动驾驶 针对真实日志缺行人冲突、navsim v1仅3.5%序列含行人横穿的问题，构建277个场景的安全关键行人基准，并提出数据生成器：把行人程序化插入真实驾驶场景的3dgs重建中，保证沿记录轨迹必然碰撞但留有反应时间。用生成场景训练把vadv2行人碰撞率从28.9%降到7.2%、drivevla-w0从47.3%降到20.1%。 end-to-end driving planners are trained and evaluated on real-world logs recorded under safe, everyday driving, which rarely contain safety-critical scenarios such as a pedestrian stepping out from behind a parked vehicle or crossing outside a marked crosswalk. in navsim v1, only 3.5% of training sequences contain a pedestrian crossing event, and a much smaller percentage happen outside of designated locations such as crosswalks---too few to provide a reliable training signal for high-risk contexts. we introduce navhumans, a benchmark and data generator for pedestrian-ego conflicts in photorealistic closed-loop simulation. the benchmark contains 277 scenes, scored with a closed-loop protocol on general driving (pdms) and pedestrian collision avoidance. the data generator procedurally inserts pedestrians into 3d gaussian splatting reconstructions of real driving scenes in a way that ensures a collision along the recorded trajectory while leaving sufficient response time to prevent it. this approach produces safety-critical training scenarios at scale for both rl and supervised fine-tuning. training on generated scenes reduces pedestrian-collision rates from 28.9% to 7.2% for vadv2 and from 47.3% to 20.1% for drivevla-w0, while improving driving scores and maintaining performance on the original scenes without inserted pedestrians. qualcomm ai research, netherlands; technical university of munich mariia gladkova, jens petersen, shashanka venkataramanan, davide abati, daniel cremers, amirhossein habibian cs.cv"
+    },
+    {
+      "arxiv_id": "2612.24119",
+      "title": "Magnifier3R: A Feed-Forward 3R Framework for Ultra High-Resolution Aerial Imagery",
+      "authors": "Liyuan Lou, Zhe Shen, Yifei Yu, Tengfei Wang, Chao Pang, Xin Wang, Zongqian Zhan",
+      "affiliations": "Wuhan University",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Feed-forward 3D reconstruction (3R) has recently garnered significant attention for its ability to infer 3D scene geometry and camera poses in a single forward pass. However, applying such models to ultra high-resolution (UHR) imagery (e.g., 14K-20K aerial captures) typically necessitates tailored adaptation by substantial downsampling resize, ignoring fine-scale visual cues such as sharp boundaries and thin structures. We introduce Magnifier3R, a tile-wise feed-forward 3R framework for efficient and robust UHR 3D reconstruction. Specifically, each UHR image is adaptively partitioned into local tiles paired with a downsampled global context view, whose tokens are processed through tile-wise alternating attention (TWAA), enabling fine-grained structural refinement while maintaining cross-view geometric coherence. With LoRA attention adaptation and targeted camera head fine-tuning over a frozen encoder and dense head, Magnifier3R merges tile predictions into native-resolution geometry. Evaluation on four UHR aerial benchmarks (Toronto, Vaihingen, Dortmund, and Austria) confirms that our Magnifier3R achieves state-of-the-art performance. Notably, Magnifier3R reduces depth AbsRel by 22.9% on Austria, lowers point map completeness error by 21.1% on Toronto, and boosts pose AUC@$1^\\circ$ from 30.00% to 50.00% on Vaihingen. Project page: https://louliyuan.github.io/Magnifier3R/",
+      "summary_cn": "面向14K–20K超高分航拍影像的前馈3R框架：把大图自适应切块并配一张降采样全局上下文，用tile间交替注意力兼顾细纹理与跨视角几何一致，冻结编码器与稠密头、仅用LoRA与相机头微调即合并为原分辨率几何。四个航拍基准SOTA，Austria深度AbsRel降22.9%，Vaihingen位姿AUC@1°从30%升到50%。",
+      "pdf_filename": "2612.24119.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24119",
+      "search_text": "magnifier3r: a feed-forward 3r framework for ultra high-resolution aerial imagery 前馈3d重建 面向14k–20k超高分航拍影像的前馈3r框架：把大图自适应切块并配一张降采样全局上下文，用tile间交替注意力兼顾细纹理与跨视角几何一致，冻结编码器与稠密头、仅用lora与相机头微调即合并为原分辨率几何。四个航拍基准sota，austria深度absrel降22.9%，vaihingen位姿auc@1°从30%升到50%。 feed-forward 3d reconstruction (3r) has recently garnered significant attention for its ability to infer 3d scene geometry and camera poses in a single forward pass. however, applying such models to ultra high-resolution (uhr) imagery (e.g., 14k-20k aerial captures) typically necessitates tailored adaptation by substantial downsampling resize, ignoring fine-scale visual cues such as sharp boundaries and thin structures. we introduce magnifier3r, a tile-wise feed-forward 3r framework for efficient and robust uhr 3d reconstruction. specifically, each uhr image is adaptively partitioned into local tiles paired with a downsampled global context view, whose tokens are processed through tile-wise alternating attention (twaa), enabling fine-grained structural refinement while maintaining cross-view geometric coherence. with lora attention adaptation and targeted camera head fine-tuning over a frozen encoder and dense head, magnifier3r merges tile predictions into native-resolution geometry. evaluation on four uhr aerial benchmarks (toronto, vaihingen, dortmund, and austria) confirms that our magnifier3r achieves state-of-the-art performance. notably, magnifier3r reduces depth absrel by 22.9% on austria, lowers point map completeness error by 21.1% on toronto, and boosts pose auc@$1^\\circ$ from 30.00% to 50.00% on vaihingen. project page: https://louliyuan.github.io/magnifier3r/ wuhan university liyuan lou, zhe shen, yifei yu, tengfei wang, chao pang, xin wang, zongqian zhan cs.cv"
+    },
+    {
+      "arxiv_id": "2612.23969",
+      "title": "FlexAvatar++: Reconstructing Animatable Gaussian Head Avatars from a Single Image",
+      "authors": "Cheng Peng, Zhuo Su, Liao Wang, Zhuo Chen, Chao Xu, Yuan Sun, Guanyu Chu, Zhaochu Li, Yufan Wang, Jingjing Zhao, Zheng Lv, Jingxiang Sun, Xuan Wang, Yebin Liu",
+      "affiliations": "Tsinghua University; ByteDance",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV",
+      "abstract": "Building practical avatar creation systems from casually captured portraits remains challenging, as they must reconstruct photorealistic and animatable 3D head avatars while jointly satisfying identity fidelity, flexible acquisition, efficient creation without per-subject optimization, and real-time animation under limited input observations. To address these challenges, we present FlexAvatar++, a practical single-image avatar creation framework that reconstructs animatable Gaussian head avatars from a casually captured portrait and supports real-time driving on mobile devices. Our key idea is to convert under-constrained single-image reconstruction into better-conditioned multi-view reconstruction through a reconstruction-oriented multi-view synthesizer (RMS), which generates same-expression views under controlled cameras. A feed-forward reconstruction model aggregates these views into a UV-aligned latent representation and decodes a static Gaussian avatar. A lightweight UV-space dynamic branch then predicts position-map-guided expression residuals and decodes dynamic Gaussians for mobile real-time driving. We further build a large-scale hybrid data engine by combining captured 3D data with generated pseudo-4D data under hybrid supervision, improving identity diversity and robust generalization. Extensive experiments show that FlexAvatar++ achieves a strong balance among reconstruction fidelity, single-image usability, cross-identity generalization, and animation efficiency, outperforming existing methods in visual quality, 3D consistency, and real-time drivability. Project page: https://pengc02.github.io/flexavatarpp/.",
+      "summary_cn": "单图重建可动画高斯头部avatar：先用重建导向的多视角合成器把欠约束单图问题转成条件更好的多视角重建，前馈模型聚合为UV对齐隐表示并解码静态高斯，再由轻量UV空间动态分支预测表情残差，支持手机端实时驱动；同时构建实拍加伪4D的混合数据引擎提升身份多样性与泛化。",
+      "pdf_filename": "2612.23969.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "4DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23969",
+      "search_text": "flexavatar++: reconstructing animatable gaussian head avatars from a single image 4dgs 单图重建可动画高斯头部avatar：先用重建导向的多视角合成器把欠约束单图问题转成条件更好的多视角重建，前馈模型聚合为uv对齐隐表示并解码静态高斯，再由轻量uv空间动态分支预测表情残差，支持手机端实时驱动；同时构建实拍加伪4d的混合数据引擎提升身份多样性与泛化。 building practical avatar creation systems from casually captured portraits remains challenging, as they must reconstruct photorealistic and animatable 3d head avatars while jointly satisfying identity fidelity, flexible acquisition, efficient creation without per-subject optimization, and real-time animation under limited input observations. to address these challenges, we present flexavatar++, a practical single-image avatar creation framework that reconstructs animatable gaussian head avatars from a casually captured portrait and supports real-time driving on mobile devices. our key idea is to convert under-constrained single-image reconstruction into better-conditioned multi-view reconstruction through a reconstruction-oriented multi-view synthesizer (rms), which generates same-expression views under controlled cameras. a feed-forward reconstruction model aggregates these views into a uv-aligned latent representation and decodes a static gaussian avatar. a lightweight uv-space dynamic branch then predicts position-map-guided expression residuals and decodes dynamic gaussians for mobile real-time driving. we further build a large-scale hybrid data engine by combining captured 3d data with generated pseudo-4d data under hybrid supervision, improving identity diversity and robust generalization. extensive experiments show that flexavatar++ achieves a strong balance among reconstruction fidelity, single-image usability, cross-identity generalization, and animation efficiency, outperforming existing methods in visual quality, 3d consistency, and real-time drivability. project page: https://pengc02.github.io/flexavatarpp/. tsinghua university; bytedance cheng peng, zhuo su, liao wang, zhuo chen, chao xu, yuan sun, guanyu chu, zhaochu li, yufan wang, jingjing zhao, zheng lv, jingxiang sun, xuan wang, yebin liu cs.cv"
+    },
+    {
+      "arxiv_id": "2612.23936",
+      "title": "Names Without Mandates: Who Answers When Machines Act in Someone's Name, from AI Agents to Robots and Autonomous Vehicles",
+      "authors": "Hanjing Shi",
+      "affiliations": "Lehigh University",
+      "published_date": "2026-12-15",
+      "categories": "cs.CY, cs.AI, cs.HC",
+      "abstract": "Machines now act in people's names: software agents send messages and make purchases, household robots handle objects, driverless cars carry passengers. Each act raises three questions: who authorized it, who answers for it, and who can contest it. Industry and government are answering with identity infrastructure that gives each machine a verifiable name. We separate four elements: the name of a machine and its holder; the mandate, a record of what a principal authorized for one specific act; the record of what happened and who holds it; and the dispute right that lets a party compel a response. We coded 135 openly readable documents dated 2022 to 2026 that govern software agents (55), robots (40), and autonomous vehicles (40) with one eleven-dimension codebook. Every tier binds the machine to its operator; 26 documents, mostly from industry, bind a specific act to a principal's approval. Records follow claims: industry binds the act where a party holds a claim that needs the record, as card chargebacks do for payment agents (stratified odds ratio 4.0, p = .028), while public law opens routes to complain, appeal, or sue and leaves the act unrecorded. As physical stakes rise, public law writes a growing share of the documents (20%, 50%, and 75% per tier), bringing gatekeepers and routes for injured third parties and naming operators in place of the person who instructed the machine. The model behind a software agent is recorded in none of 44 industry documents, and the control mode at the moment of an act in 10 of 135. Of 80 robot and vehicle documents, 42 name no party that answers for harm; private terms place harm on the user, and public law places it on businesses, manufacturers, and insurers. We propose mandates that record the principal, the models, and the control mode of each consequential act, obligations to attach to names, and an experiment on how people read them.",
+      "summary_cn": "把机器代人行事时的问责拆成名称、授权令、行为记录与申诉权四要素，用11维编码本编码2022–2026年135份公开治理文件(软件agent 55、机器人40、自动驾驶40)。各层级都把机器绑定到运营者，但只有26份(多为行业文件)把具体行为绑定到主体批准；44份行业文件无一记录背后模型，仅10/135记录行为时刻的控制模式。",
+      "pdf_filename": "2612.23936.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23936",
+      "search_text": "names without mandates: who answers when machines act in someone's name, from ai agents to robots and autonomous vehicles 自动驾驶 把机器代人行事时的问责拆成名称、授权令、行为记录与申诉权四要素，用11维编码本编码2022–2026年135份公开治理文件(软件agent 55、机器人40、自动驾驶40)。各层级都把机器绑定到运营者，但只有26份(多为行业文件)把具体行为绑定到主体批准；44份行业文件无一记录背后模型，仅10/135记录行为时刻的控制模式。 machines now act in people's names: software agents send messages and make purchases, household robots handle objects, driverless cars carry passengers. each act raises three questions: who authorized it, who answers for it, and who can contest it. industry and government are answering with identity infrastructure that gives each machine a verifiable name. we separate four elements: the name of a machine and its holder; the mandate, a record of what a principal authorized for one specific act; the record of what happened and who holds it; and the dispute right that lets a party compel a response. we coded 135 openly readable documents dated 2022 to 2026 that govern software agents (55), robots (40), and autonomous vehicles (40) with one eleven-dimension codebook. every tier binds the machine to its operator; 26 documents, mostly from industry, bind a specific act to a principal's approval. records follow claims: industry binds the act where a party holds a claim that needs the record, as card chargebacks do for payment agents (stratified odds ratio 4.0, p = .028), while public law opens routes to complain, appeal, or sue and leaves the act unrecorded. as physical stakes rise, public law writes a growing share of the documents (20%, 50%, and 75% per tier), bringing gatekeepers and routes for injured third parties and naming operators in place of the person who instructed the machine. the model behind a software agent is recorded in none of 44 industry documents, and the control mode at the moment of an act in 10 of 135. of 80 robot and vehicle documents, 42 name no party that answers for harm; private terms place harm on the user, and public law places it on businesses, manufacturers, and insurers. we propose mandates that record the principal, the models, and the control mode of each consequential act, obligations to attach to names, and an experiment on how people read them. lehigh university hanjing shi cs.cy, cs.ai, cs.hc"
+    },
+    {
+      "arxiv_id": "2612.23926",
+      "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+      "authors": "Jiaming Wang, Jizhuo Chen, Zhiwei Xue, Volodymyr Shcherbyna, Linh Kästner, Harold Soh",
+      "affiliations": "National University of Singapore; Singapore Management University",
+      "published_date": "2026-12-15",
+      "categories": "cs.RO",
+      "abstract": "Relocalization that is robust to changes in illumination, season and scene layout enables map reuse across sessions and rapid recovery from tracking failures, such as those caused by sensor outages or textureless environments. We present CROSS 2, a multi-session mapping system that builds on CROSS, a topological memory that maintains multiple pose hypotheses in $\\mathrm{SE}(3)$ and filters them over time. CROSS 2 estimates relative poses with VGGT-X, a geometric foundation model that we fine-tune for cross-session registration and covisibility prediction, recovers the metric scale of each forward pass from onboard measurements, and verifies each registration statistically before it enters the map. The model proposes registrations where conventional feature matching fails, and temporal verification, which accepts a registration only after it is consistent with the robot's motion and the map, removes most of its confident errors in perceptually aliased environments. On ROVER, across 14 months and at night, CROSS 2 with odometry relocalizes in 95-96% of the trials, compared with 76% with feature matching in the same system, 53% for CROSS and at most 33% for other SLAM systems, and over all real datasets 94-96% of the poses it returns are correct. It also ends every mapping run with one map, whereas nearly half of the ORB-SLAM3 maps become fragmented or fail. In a real robot experiment with a quadruped that mapped 1.5 km of indoor and outdoor routes, it relocalizes in 96-99.5% of 207 trials. Project website https://jiaming.im/CROSS/",
+      "summary_cn": "多会话建图与变化鲁棒重定位系统：在CROSS拓扑记忆基础上用微调的VGGT-X估计跨会话相对位姿并预测共视，从机载量测恢复米制尺度，再经时间一致性统计检验才入库。ROVER跨14个月夜间重定位成功率95–96%(特征匹配76%、CROSS 53%)，四足机器人207次试验中达96–99.5%。",
+      "pdf_filename": "2612.23926.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "前馈3D重建",
+        "SLAM"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23926",
+      "search_text": "cross 2: multi-session mapping with change-robust relocalization 前馈3d重建 slam 多会话建图与变化鲁棒重定位系统：在cross拓扑记忆基础上用微调的vggt-x估计跨会话相对位姿并预测共视，从机载量测恢复米制尺度，再经时间一致性统计检验才入库。rover跨14个月夜间重定位成功率95–96%(特征匹配76%、cross 53%)，四足机器人207次试验中达96–99.5%。 relocalization that is robust to changes in illumination, season and scene layout enables map reuse across sessions and rapid recovery from tracking failures, such as those caused by sensor outages or textureless environments. we present cross 2, a multi-session mapping system that builds on cross, a topological memory that maintains multiple pose hypotheses in $\\mathrm{se}(3)$ and filters them over time. cross 2 estimates relative poses with vggt-x, a geometric foundation model that we fine-tune for cross-session registration and covisibility prediction, recovers the metric scale of each forward pass from onboard measurements, and verifies each registration statistically before it enters the map. the model proposes registrations where conventional feature matching fails, and temporal verification, which accepts a registration only after it is consistent with the robot's motion and the map, removes most of its confident errors in perceptually aliased environments. on rover, across 14 months and at night, cross 2 with odometry relocalizes in 95-96% of the trials, compared with 76% with feature matching in the same system, 53% for cross and at most 33% for other slam systems, and over all real datasets 94-96% of the poses it returns are correct. it also ends every mapping run with one map, whereas nearly half of the orb-slam3 maps become fragmented or fail. in a real robot experiment with a quadruped that mapped 1.5 km of indoor and outdoor routes, it relocalizes in 96-99.5% of 207 trials. project website https://jiaming.im/cross/ national university of singapore; singapore management university jiaming wang, jizhuo chen, zhiwei xue, volodymyr shcherbyna, linh kästner, harold soh cs.ro"
+    },
+    {
+      "arxiv_id": "2612.23870",
+      "title": "LargeGS: Efficient Gaussian Splatting Training for Large-Scale UAV Scene Reconstruction",
+      "authors": "Lin Chen, Yuhang Guo, Zhenyu Xia, Pengcheng Han, Shuhui Bu",
+      "affiliations": "Northwestern Polytechnical University, China",
+      "published_date": "2026-12-15",
+      "categories": "cs.CV, cs.GR, cs.RO",
+      "abstract": "Aerial surveys acquired by unmanned aerial vehicles (UAVs) can contain thousands of overlapping photographs. Reconstructing a large scene from these images with 3D Gaussian splatting enables interactive inspection from new viewpoints, but training can exceed the memory of a single graphics processing unit (GPU). Keeping appearance parameters and optimizer states in host memory alleviates this constraint at the cost of frequent data transfers and repeated copying. We propose LargeGS, a view-adaptive training pipeline that uses the Gaussians selected for each camera to organize appearance transfers and size temporary rendering buffers. Within this pipeline, a factored spherical harmonic gradient representation allows the host optimizer to update 48 color coefficients per Gaussian from six values per view. During density control, a lineage-based refinement algorithm tracks how Gaussians inherit appearance and rebuilds the higher-order appearance tables only once per refinement event. We evaluated LargeGS on two real UAV surveys from Mill19 and four synthetic configurations from MatrixCity. LargeGS trained 1.53 to 2.11 times as fast as a baseline using the same host offloading policy. Both systems produced similar image quality on held-out views. On Mill19 Building, training time fell from 59.7 to 28.3 minutes while mean peak GPU memory remained below 4.3 GiB. The number of Gaussians selected for individual cameras varied ninefold within this survey, even at a fixed resolution. This variation helps explain why the total population alone cannot predict the communication required for a view. On the larger synthetic aerial scene, LargeGS trained a model with 29.9 million Gaussians on a workstation where GPU-only training ran out of memory, at the cost of higher host memory use than the offloaded baseline.",
+      "summary_cn": "针对数千张UAV影像做3DGS训练时单卡显存不足，提出视角自适应管线：按每台相机选中的高斯组织外观传输与渲染缓冲，用分解式球谐梯度让主机优化器以每视角6个值更新48个颜色系数，并用谱系化致密化只重建高阶外观表。训练快1.53–2.11倍，Building场景59.7分钟降到28.3分钟，峰值显存低于4.3GiB。",
+      "pdf_filename": "2612.23870.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23870",
+      "search_text": "largegs: efficient gaussian splatting training for large-scale uav scene reconstruction 3dgs 针对数千张uav影像做3dgs训练时单卡显存不足，提出视角自适应管线：按每台相机选中的高斯组织外观传输与渲染缓冲，用分解式球谐梯度让主机优化器以每视角6个值更新48个颜色系数，并用谱系化致密化只重建高阶外观表。训练快1.53–2.11倍，building场景59.7分钟降到28.3分钟，峰值显存低于4.3gib。 aerial surveys acquired by unmanned aerial vehicles (uavs) can contain thousands of overlapping photographs. reconstructing a large scene from these images with 3d gaussian splatting enables interactive inspection from new viewpoints, but training can exceed the memory of a single graphics processing unit (gpu). keeping appearance parameters and optimizer states in host memory alleviates this constraint at the cost of frequent data transfers and repeated copying. we propose largegs, a view-adaptive training pipeline that uses the gaussians selected for each camera to organize appearance transfers and size temporary rendering buffers. within this pipeline, a factored spherical harmonic gradient representation allows the host optimizer to update 48 color coefficients per gaussian from six values per view. during density control, a lineage-based refinement algorithm tracks how gaussians inherit appearance and rebuilds the higher-order appearance tables only once per refinement event. we evaluated largegs on two real uav surveys from mill19 and four synthetic configurations from matrixcity. largegs trained 1.53 to 2.11 times as fast as a baseline using the same host offloading policy. both systems produced similar image quality on held-out views. on mill19 building, training time fell from 59.7 to 28.3 minutes while mean peak gpu memory remained below 4.3 gib. the number of gaussians selected for individual cameras varied ninefold within this survey, even at a fixed resolution. this variation helps explain why the total population alone cannot predict the communication required for a view. on the larger synthetic aerial scene, largegs trained a model with 29.9 million gaussians on a workstation where gpu-only training ran out of memory, at the cost of higher host memory use than the offloaded baseline. northwestern polytechnical university, china lin chen, yuhang guo, zhenyu xia, pengcheng han, shuhui bu cs.cv, cs.gr, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.23676",
+      "title": "Unsupervised LSTM-Autoencoder for Credit Card Fraud Screening under a Fixed Review Budget",
+      "authors": "Hong Nhung Nguyen, Le Thi Thanh An",
+      "affiliations": "Hanyang University, South Korea; University of Economics and Law, Ho Chi Minh City, Vietnam; Vietnam National University, Ho Chi Minh City, Vietnam",
+      "published_date": "2026-12-15",
+      "categories": "cs.LG, cs.AI",
+      "abstract": "Card issuers can review only a small fraction of transactions manually, while fraud is rare and confirmed late. We ask how much fraud an unsupervised detector can place within such a review budget. An LSTM autoencoder is trained on normal transactions only and flags those it reconstructs poorly; input features are pre-selected with training labels, but no labels are needed at scoring time. On a public card dataset, with the most recent period held out for testing and the alarm threshold fixed on earlier validation data, reviewing about 1\\% of transactions catches nearly four in five frauds, and a flagged transaction is roughly 80 times more likely to be fraudulent than one picked at random. Tighter budgets concentrate fraud further: at about one transaction in a thousand, roughly two-thirds of frauds are caught and more than half of the alerts are genuine. Isolation Forest, a One-Class Support Vector Machine and a dense autoencoder catch a similar share of frauds; the dense autoencoder, about ten times smaller, ranks frauds as well as the LSTM model, and adding preceding transactions as context makes ranking worse. Reconstruction error is thus a practical triage signal, but recurrence adds no measurable value on this benchmark.",
+      "summary_cn": "只用正常交易训练LSTM自编码器，以重建误差为告警分数，在固定人工复核预算下评估欺诈检出。最近时段留出测试、阈值在早期验证集固定：复核约1%的交易可抓到近五分之四欺诈，命中概率约为随机80倍；千分之一预算下仍抓三分之二。但稠密自编码器(小十倍)排序能力相同，循环结构未见收益。",
+      "pdf_filename": "2612.23676.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.23676",
+      "search_text": "unsupervised lstm-autoencoder for credit card fraud screening under a fixed review budget  只用正常交易训练lstm自编码器，以重建误差为告警分数，在固定人工复核预算下评估欺诈检出。最近时段留出测试、阈值在早期验证集固定：复核约1%的交易可抓到近五分之四欺诈，命中概率约为随机80倍；千分之一预算下仍抓三分之二。但稠密自编码器(小十倍)排序能力相同，循环结构未见收益。 card issuers can review only a small fraction of transactions manually, while fraud is rare and confirmed late. we ask how much fraud an unsupervised detector can place within such a review budget. an lstm autoencoder is trained on normal transactions only and flags those it reconstructs poorly; input features are pre-selected with training labels, but no labels are needed at scoring time. on a public card dataset, with the most recent period held out for testing and the alarm threshold fixed on earlier validation data, reviewing about 1\\% of transactions catches nearly four in five frauds, and a flagged transaction is roughly 80 times more likely to be fraudulent than one picked at random. tighter budgets concentrate fraud further: at about one transaction in a thousand, roughly two-thirds of frauds are caught and more than half of the alerts are genuine. isolation forest, a one-class support vector machine and a dense autoencoder catch a similar share of frauds; the dense autoencoder, about ten times smaller, ranks frauds as well as the lstm model, and adding preceding transactions as context makes ranking worse. reconstruction error is thus a practical triage signal, but recurrence adds no measurable value on this benchmark. hanyang university, south korea; university of economics and law, ho chi minh city, vietnam; vietnam national university, ho chi minh city, vietnam hong nhung nguyen, le thi thanh an cs.lg, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.23474",
+      "title": "LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design",
+      "authors": "Amir Behbahanian, Kyungjin Moon",
+      "affiliations": "Independent Researcher",
+      "published_date": "2026-12-15",
+      "categories": "cs.SE, cs.AI",
+      "abstract": "Language-model agents can now drive engineering software, but they often stop short of a finished design, repeat failed steps or need a person to close the loop. We built Pallas14, an environment in which an agent drives five engineering programs (KiCad, ngspice, FreeCAD, Elmer and openEMS) through the Model Context Protocol, and tested two ideas. The first is experience kept with each tool: rules and write-ups that the agent records after each run and reads before the next. After the agent built 15 training boards, it built 15 unseen boards twice each, with and without this experience. With experience, 16 of 30 runs passed every required check, against 8 of 30 without (paired two-sided exact Wilcoxon test, p = 0.035). Experience removed most design rule violations, but not the unconnected pads that the agent's own check could not see. The second idea is passing design files directly between the programs. One request took a regulator board through all five programs with no person between the steps; 12 of 16 tasks passed once four defects in the environment were fixed. Experience helps where the tool reports the problem, and automated chains carry numerical errors as faithfully as files.",
+      "summary_cn": "在Pallas14环境让LLM agent通过MCP驱动KiCad、ngspice、FreeCAD等五个工程设计软件，检验「工具级经验」(每次运行后记录规则与复盘)与跨服务器直传设计文件两种机制。15块未见板各跑两次，30次中16次通过全部检查(无经验为8次，p=0.035)，但经验无法发现检查器看不见的未连接焊盘。",
+      "pdf_filename": "2612.23474.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23474",
+      "search_text": "llm tool use over mcp: tool-level experience and cross-server interoperability in engineering design 大语言模型 在pallas14环境让llm agent通过mcp驱动kicad、ngspice、freecad等五个工程设计软件，检验「工具级经验」(每次运行后记录规则与复盘)与跨服务器直传设计文件两种机制。15块未见板各跑两次，30次中16次通过全部检查(无经验为8次，p=0.035)，但经验无法发现检查器看不见的未连接焊盘。 language-model agents can now drive engineering software, but they often stop short of a finished design, repeat failed steps or need a person to close the loop. we built pallas14, an environment in which an agent drives five engineering programs (kicad, ngspice, freecad, elmer and openems) through the model context protocol, and tested two ideas. the first is experience kept with each tool: rules and write-ups that the agent records after each run and reads before the next. after the agent built 15 training boards, it built 15 unseen boards twice each, with and without this experience. with experience, 16 of 30 runs passed every required check, against 8 of 30 without (paired two-sided exact wilcoxon test, p = 0.035). experience removed most design rule violations, but not the unconnected pads that the agent's own check could not see. the second idea is passing design files directly between the programs. one request took a regulator board through all five programs with no person between the steps; 12 of 16 tasks passed once four defects in the environment were fixed. experience helps where the tool reports the problem, and automated chains carry numerical errors as faithfully as files. independent researcher amir behbahanian, kyungjin moon cs.se, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.23454",
+      "title": "TV-GS: Triplane Video-based Dynamic 3D Gaussian Splatting Representation for 2D Video Coding",
+      "authors": "Birendra Kathariya, Dae Yeol Lee, Tsung-Wei Huang, Fangjun Pu, Guan-Ming Su, Peng Yin, Sean McCarthy",
+      "affiliations": "Dolby Laboratories Inc., USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "3D Gaussian Splatting (3DGS) enables high-quality free-viewpoint rendering of volumetric video but transmitting 3DGS information efficiently is challenging. It is difficult to exploit spatial and temporal redundancies in the millions of independent Gaussians, each with separate attributes, that represent dynamic scenes. To address this, we propose Triplane Video-based 3DGS (TV-GS). TV-GS is an anchor-based neural Gaussian framework compatible with 2D video codecs. TV-GS uses anchor positions, triplanes, and lightweight Multi-Layer Perceptrons (MLPs) to represent the appearances and locations of neural Gaussians relative to their anchors. For dynamic scenes, 3DGS information is organized into 2D planes to form triplane videos that capture the scene's structure and motion over time. TV-GS enables spatial and temporal redundancies to be efficiently leveraged using standard 2D video compression, making it a practical and deployable solution for volumetric video streaming.",
+      "summary_cn": "把动态3DGS组织成triplane视频：用锚点位置、triplane与轻量MLP表示神经高斯的属性与位置，使动态场景的时空冗余可直接交给标准2D视频编码器压缩，得到与codec兼容的体积视频表示。为动态高斯场景的可传输、可流式部署提供了一条直接落地的压缩路径。",
+      "pdf_filename": "2612.23454.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "动态场景重建",
+        "场景压缩"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23454",
+      "search_text": "tv-gs: triplane video-based dynamic 3d gaussian splatting representation for 2d video coding 3dgs 动态场景重建 场景压缩 把动态3dgs组织成triplane视频：用锚点位置、triplane与轻量mlp表示神经高斯的属性与位置，使动态场景的时空冗余可直接交给标准2d视频编码器压缩，得到与codec兼容的体积视频表示。为动态高斯场景的可传输、可流式部署提供了一条直接落地的压缩路径。 3d gaussian splatting (3dgs) enables high-quality free-viewpoint rendering of volumetric video but transmitting 3dgs information efficiently is challenging. it is difficult to exploit spatial and temporal redundancies in the millions of independent gaussians, each with separate attributes, that represent dynamic scenes. to address this, we propose triplane video-based 3dgs (tv-gs). tv-gs is an anchor-based neural gaussian framework compatible with 2d video codecs. tv-gs uses anchor positions, triplanes, and lightweight multi-layer perceptrons (mlps) to represent the appearances and locations of neural gaussians relative to their anchors. for dynamic scenes, 3dgs information is organized into 2d planes to form triplane videos that capture the scene's structure and motion over time. tv-gs enables spatial and temporal redundancies to be efficiently leveraged using standard 2d video compression, making it a practical and deployable solution for volumetric video streaming. dolby laboratories inc., usa birendra kathariya, dae yeol lee, tsung-wei huang, fangjun pu, guan-ming su, peng yin, sean mccarthy cs.cv"
+    },
+    {
+      "arxiv_id": "2612.23433",
+      "title": "Semi-Privileged Critics for Real-World RL",
+      "authors": "Himanshu Gaurav Singh, Fazal Mittu, Pieter Abbeel, Jitendra Malik, Angjoo Kanazawa, Abhishek Gupta",
+      "affiliations": "University of California, Berkeley; Amazon FAR; University of Washington",
+      "published_date": "2026-12-14",
+      "categories": "cs.AI, cs.LG, cs.RO",
+      "abstract": "We introduce RL with Semi-Privileged Critics (SPC), which uses a frontier Vision-Language Model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning. SPC proposes to use frontier VLMs to extract two signals for the critic: (i) binary intermediate rewards upon verified subtask completions, and (ii) text-based high-level state attributes relevant to task-progress that are appended exclusively to the critic input. Intermediate rewards simplify credit assignment by shortening the horizons over which TD learning must bootstrap, while the state attributes simplify value estimation by supplying features that the critic would, otherwise, have to learn in latent space by predicting TD targets from raw observations. We find that this semi-privileged information substantially improves real-world RL. Across a suite of long-horizon, contact-rich manipulation tasks: including loading dishes into a dishrack, extracting credit cards from thin card holders, installing phones into protective cases, cleaning up a table, and unscrewing bottle caps, SPC improves success rates and increases execution throughput by 2.64x on average. Additional details and videos can be found at https://spc-rl.github.io",
+      "summary_cn": "用前沿VLM同时充当奖励标注与非对称评论家条件：给出子任务完成的二值中间奖励以缩短TD自举horizon，并把文本化高层状态属性只喂给critic，形成半特权价值估计。在装碗架、抽信用卡、装手机壳等长程接触丰富真机任务上成功率与吞吐提升，执行吞吐平均提升2.64倍。",
+      "pdf_filename": "2612.23433.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "强化学习",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23433",
+      "search_text": "semi-privileged critics for real-world rl 强化学习 多模态 用前沿vlm同时充当奖励标注与非对称评论家条件：给出子任务完成的二值中间奖励以缩短td自举horizon，并把文本化高层状态属性只喂给critic，形成半特权价值估计。在装碗架、抽信用卡、装手机壳等长程接触丰富真机任务上成功率与吞吐提升，执行吞吐平均提升2.64倍。 we introduce rl with semi-privileged critics (spc), which uses a frontier vision-language model not only to assign intermediate rewards, but also to supply asymmetric state conditioning for critic learning in real-world off-policy reinforcement learning. spc proposes to use frontier vlms to extract two signals for the critic: (i) binary intermediate rewards upon verified subtask completions, and (ii) text-based high-level state attributes relevant to task-progress that are appended exclusively to the critic input. intermediate rewards simplify credit assignment by shortening the horizons over which td learning must bootstrap, while the state attributes simplify value estimation by supplying features that the critic would, otherwise, have to learn in latent space by predicting td targets from raw observations. we find that this semi-privileged information substantially improves real-world rl. across a suite of long-horizon, contact-rich manipulation tasks: including loading dishes into a dishrack, extracting credit cards from thin card holders, installing phones into protective cases, cleaning up a table, and unscrewing bottle caps, spc improves success rates and increases execution throughput by 2.64x on average. additional details and videos can be found at https://spc-rl.github.io university of california, berkeley; amazon far; university of washington himanshu gaurav singh, fazal mittu, pieter abbeel, jitendra malik, angjoo kanazawa, abhishek gupta cs.ai, cs.lg, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.23390",
+      "title": "Anchor Tracking and Prediction with Triplane Channel-to-Spatial Mapping for Dynamic Gaussian Splatting Compression",
+      "authors": "Birendra Kathariya, Tsung-Wei Huang, Dae Yeol Lee, Fangjun Pu, Guan-Ming Su, Peng Yin, Gary J. Sullivan",
+      "affiliations": "Dolby Laboratories, Inc., USA",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV",
+      "abstract": "Triplane-based solutions have emerged to model 3D Gaussian Splatting (3DGS) scenes while emphasizing compactness for practical, real-world deployment. However, existing solutions lack a mechanism to effectively capture temporal motion dynamics in a scene. To address this limitations, we introduce three key contributions: (1) We propose anchor moving which allows the positions of a sparse set of anchors to be adapted based on temporal motion in the scene; (2) We further propose a position prediction scheme to exploit temporal redundancy, improving the compression efficiency of anchor points; and (3) We propose a pixel-shuffle strategy when packing triplane features into YUV video format, better leveraging spatial and temporal correlations for improved 2D video coding performance. These contributions are implemented in a baseline framework, Triplane-Video based Gaussian Splatting (TVGS). The evaluations on various dynamic 3D sequences demonstrate that our approach achieves significant Bjøntegaard Delta (BD) bitrate savings over the original TVGS baseline, while also outperforming other prior methods.",
+      "summary_cn": "针对triplane加3DGS的动态场景压缩缺乏时序运动建模，提出anchor moving让稀疏锚点位置随场景运动自适应调整，用位置预测利用时域冗余压缩锚点，并用pixel-shuffle把triplane特征打包成YUV视频以提升2D编码效率。多个动态序列上相对TVGS基线取得显著BD-rate节省，并优于既有方法。",
+      "pdf_filename": "2612.23390.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "4DGS",
+        "动态场景重建",
+        "场景压缩"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23390",
+      "search_text": "anchor tracking and prediction with triplane channel-to-spatial mapping for dynamic gaussian splatting compression 3dgs 4dgs 动态场景重建 场景压缩 针对triplane加3dgs的动态场景压缩缺乏时序运动建模，提出anchor moving让稀疏锚点位置随场景运动自适应调整，用位置预测利用时域冗余压缩锚点，并用pixel-shuffle把triplane特征打包成yuv视频以提升2d编码效率。多个动态序列上相对tvgs基线取得显著bd-rate节省，并优于既有方法。 triplane-based solutions have emerged to model 3d gaussian splatting (3dgs) scenes while emphasizing compactness for practical, real-world deployment. however, existing solutions lack a mechanism to effectively capture temporal motion dynamics in a scene. to address this limitations, we introduce three key contributions: (1) we propose anchor moving which allows the positions of a sparse set of anchors to be adapted based on temporal motion in the scene; (2) we further propose a position prediction scheme to exploit temporal redundancy, improving the compression efficiency of anchor points; and (3) we propose a pixel-shuffle strategy when packing triplane features into yuv video format, better leveraging spatial and temporal correlations for improved 2d video coding performance. these contributions are implemented in a baseline framework, triplane-video based gaussian splatting (tvgs). the evaluations on various dynamic 3d sequences demonstrate that our approach achieves significant bjøntegaard delta (bd) bitrate savings over the original tvgs baseline, while also outperforming other prior methods. dolby laboratories, inc., usa birendra kathariya, tsung-wei huang, dae yeol lee, fangjun pu, guan-ming su, peng yin, gary j. sullivan cs.cv"
+    },
+    {
+      "arxiv_id": "2612.23374",
+      "title": "Argonaut: Evidence-Aware Multimodal Scenario Mining for Autonomous Driving",
+      "authors": "Zhijie Qiao, Xiangzhong Ye, Kunda Yang, Jiawei Wang, Henry X. Liu",
+      "affiliations": "University of Michigan",
+      "published_date": "2026-12-14",
+      "categories": "cs.CV, cs.ET",
+      "abstract": "Scenario mining retrieves events of interest from large collections of multimodal autonomous vehicle (AV) driving logs. Existing methods struggle to identify and evaluate the evidence required by open-ended natural-language queries with sufficient accuracy and efficiency. To address this limitation, we present Argonaut, an evidence-aware framework for natural-language scenario mining. In Argonaut, a large language model planner identifies the evidence required by each query and selects the appropriate retrieval pathway. For queries defined by structured evidence such as actor motion and map geometry, the symbolic matching pathway translates open-ended descriptions into logical combinations of predefined atomic functions and evaluates them deterministically. For queries requiring visual evidence such as object appearance or scene context, the visual reasoning pathway uses a vision-language model to localize events directly in camera footage and link the observed actors to their 3D tracks. In the CVPR 2026 Argoverse 2 Scenario Mining Challenge, Argonaut ranks first in log-level retrieval (80.75 Log Balanced Accuracy) and actor-level tracking (55.11 HOTA-Track), and second in timestamp-level localization (75.50 Timestamp Balanced Accuracy) and temporal actor tracking (37.04 HOTA-Temporal), substantially outperforming existing code-generation baselines across all four metrics. Ablation studies show that evidence-aware routing improves all four retrieval metrics over relying on either pathway alone, enabling Argonaut to retrieve diverse driving scenarios with high accuracy and low inference cost. These results establish Argonaut as a practical framework for building targeted collections of real-world driving events for AV development and evaluation. Our code will be available at https://michigan-traffic-lab.github.io/Argonaut/.",
+      "summary_cn": "面向AV日志的自然语言场景挖掘框架：LLM规划器先判断查询所需证据，结构化证据(actor运动、地图几何)走符号匹配确定性求值，视觉证据(外观、场景语境)走VLM在相机画面定位并与3D轨迹关联。CVPR 2026 Argoverse 2 Scenario Mining挑战赛日志级检索以80.75 Log BA排名第一，消融显示证据路由优于单一路径。",
+      "pdf_filename": "2612.23374.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "规划",
+        "自动驾驶",
+        "多模态",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23374",
+      "search_text": "argonaut: evidence-aware multimodal scenario mining for autonomous driving 规划 自动驾驶 多模态 大语言模型 面向av日志的自然语言场景挖掘框架：llm规划器先判断查询所需证据，结构化证据(actor运动、地图几何)走符号匹配确定性求值，视觉证据(外观、场景语境)走vlm在相机画面定位并与3d轨迹关联。cvpr 2026 argoverse 2 scenario mining挑战赛日志级检索以80.75 log ba排名第一，消融显示证据路由优于单一路径。 scenario mining retrieves events of interest from large collections of multimodal autonomous vehicle (av) driving logs. existing methods struggle to identify and evaluate the evidence required by open-ended natural-language queries with sufficient accuracy and efficiency. to address this limitation, we present argonaut, an evidence-aware framework for natural-language scenario mining. in argonaut, a large language model planner identifies the evidence required by each query and selects the appropriate retrieval pathway. for queries defined by structured evidence such as actor motion and map geometry, the symbolic matching pathway translates open-ended descriptions into logical combinations of predefined atomic functions and evaluates them deterministically. for queries requiring visual evidence such as object appearance or scene context, the visual reasoning pathway uses a vision-language model to localize events directly in camera footage and link the observed actors to their 3d tracks. in the cvpr 2026 argoverse 2 scenario mining challenge, argonaut ranks first in log-level retrieval (80.75 log balanced accuracy) and actor-level tracking (55.11 hota-track), and second in timestamp-level localization (75.50 timestamp balanced accuracy) and temporal actor tracking (37.04 hota-temporal), substantially outperforming existing code-generation baselines across all four metrics. ablation studies show that evidence-aware routing improves all four retrieval metrics over relying on either pathway alone, enabling argonaut to retrieve diverse driving scenarios with high accuracy and low inference cost. these results establish argonaut as a practical framework for building targeted collections of real-world driving events for av development and evaluation. our code will be available at https://michigan-traffic-lab.github.io/argonaut/. university of michigan zhijie qiao, xiangzhong ye, kunda yang, jiawei wang, henry x. liu cs.cv, cs.et"
+    },
+    {
+      "arxiv_id": "2612.23208",
+      "title": "Global Fidelity Hides Queue Churn: Evaluating Compressed Tree Ensembles for Retrospective Fraud Review",
+      "authors": "Zhaoyi Li, Chuhong Xu, Hang Xiao, Kainan Zhou, Lu Yi, Janet Sung, Gangzhen Qian",
+      "affiliations": "Independent Researcher; Sony Corporation of America; Fortinet, Inc.; Google LLC",
+      "published_date": "2026-12-14",
+      "categories": "cs.AI, cs.CY, cs.LG, q-fin.CP, q-fin.RM",
+      "abstract": "Fraud systems compress boosted tree ensembles to reduce scoring cost, but analysts can review only a small fraction of incoming transactions. Compression is often assessed by label agreement or the area under the receiver operating characteristic curve (AUC), neither of which directly measures changes in the cases sent for review. We compare seven compression strategies on retrospective e-commerce and card-transaction windows using queue fidelity (QF): the fraction of the original review queue retained at a fixed capacity. On the first chronological split, truncated models retain at least 98.7% label agreement while changing up to 52% of review cases; a second split shows changes of up to 68%. Nine full models retrained with different seeds change about 3% of the e-commerce queue and 13% of the card queue without compression. Distillation generally preserves more cases at small model sizes; retained trees or small retrained models lead at larger sizes. In an exploratory selection analysis, adding QF to conventional model selection changed the chosen model in 39 of 48 dependent comparisons. Later-window QF rose in 31 of them, significantly in 22 under unadjusted pointwise 95% intervals, and fell in 7, never significantly; 16 of the 39 changed choices used larger models. Recall non-inferiority held in all 17 changed e-commerce comparisons but in only 7 of 22 on the card data. Exact-QF tree selection generally keeps more of the later queue than a smooth surrogate fitted on sampled rows. These findings support reporting queue overlap, fraud recall, scoring cost, and retraining variation when compressing fraud models.",
+      "summary_cn": "把七种树集成压缩策略放到「复核队列保真度」(QF)指标下比较：截断模型标签一致率仍达98.7%，但送审案例变动最高达52%–68%，不同随机种子重训也会改变13%的卡交易队列。把QF并入选型后48组比较中39组换了模型且后续窗口QF多数上升，主张压缩评估须同时报告队列重叠、召回、打分成本与重训波动。",
+      "pdf_filename": "2612.23208.pdf",
+      "crawled_date": "2026-12-16",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "场景压缩"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.23208",
+      "search_text": "global fidelity hides queue churn: evaluating compressed tree ensembles for retrospective fraud review 场景压缩 把七种树集成压缩策略放到「复核队列保真度」(qf)指标下比较：截断模型标签一致率仍达98.7%，但送审案例变动最高达52%–68%，不同随机种子重训也会改变13%的卡交易队列。把qf并入选型后48组比较中39组换了模型且后续窗口qf多数上升，主张压缩评估须同时报告队列重叠、召回、打分成本与重训波动。 fraud systems compress boosted tree ensembles to reduce scoring cost, but analysts can review only a small fraction of incoming transactions. compression is often assessed by label agreement or the area under the receiver operating characteristic curve (auc), neither of which directly measures changes in the cases sent for review. we compare seven compression strategies on retrospective e-commerce and card-transaction windows using queue fidelity (qf): the fraction of the original review queue retained at a fixed capacity. on the first chronological split, truncated models retain at least 98.7% label agreement while changing up to 52% of review cases; a second split shows changes of up to 68%. nine full models retrained with different seeds change about 3% of the e-commerce queue and 13% of the card queue without compression. distillation generally preserves more cases at small model sizes; retained trees or small retrained models lead at larger sizes. in an exploratory selection analysis, adding qf to conventional model selection changed the chosen model in 39 of 48 dependent comparisons. later-window qf rose in 31 of them, significantly in 22 under unadjusted pointwise 95% intervals, and fell in 7, never significantly; 16 of the 39 changed choices used larger models. recall non-inferiority held in all 17 changed e-commerce comparisons but in only 7 of 22 on the card data. exact-qf tree selection generally keeps more of the later queue than a smooth surrogate fitted on sampled rows. these findings support reporting queue overlap, fraud recall, scoring cost, and retraining variation when compressing fraud models. independent researcher; sony corporation of america; fortinet, inc.; google llc zhaoyi li, chuhong xu, hang xiao, kainan zhou, lu yi, janet sung, gangzhen qian cs.ai, cs.cy, cs.lg, q-fin.cp, q-fin.rm"
+    },
+    {
       "arxiv_id": "2612.22951",
       "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
       "authors": "Canyu Zhao, Xunzhi Xiang, Zhu Yu, Wenbo Hu, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, Hua Geng, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen",
@@ -735,9 +1412,11 @@
       "crawled_date": "2026-12-15",
       "notes": "",
       "rating": "C",
-      "keywords": [],
+      "keywords": [
+        "规划"
+      ],
       "pdf_url": "https://arxiv.org/pdf/2612.22765",
-      "search_text": "procedural vfx generation with ai agents  提出智能体式程序化视效生成框架：规划器把文字提示与参考图转成构图方案，执行器落地为可执行操作与参数，直接输出可编辑的 after effects 工程。结构化文件接口使 token 消耗降约 90%、工程复杂度降 70%-84%，并建立首个程序化视效基准，微调后用户偏好 top-1 达 47.8%。 professional visual effects (vfx) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. we introduce vfxgen, an agentic framework that generates editable 2d and 3d vfx directly as executable adobe after effects projects. vfxgen exposes projects through a structured json representation and decomposes generation into two stages: a planner converts a text prompt and reference image into a compositional plan, and an executor realizes the plan as operations and parameters that reconstruct a valid project. with the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with gui- or mcp-based interaction. since high-quality artist-authored after effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from unreal engine assets, vfx composition from online tutorials, and executable operations and parameters from after effects projects. we also establish, to our knowledge, the first benchmark for procedural vfx generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. after fine-tuning, vfxgen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. these results establish structured project generation as a practical alternative to flattened vfx synthesis. s-lab, nanyang technological university, singapore; adobe yuekun dai, weifeng chen, yijun li, xinyu gong, dong liu, shangchen zhou, chen change loy cs.cv"
+      "search_text": "procedural vfx generation with ai agents 规划 提出智能体式程序化视效生成框架：规划器把文字提示与参考图转成构图方案，执行器落地为可执行操作与参数，直接输出可编辑的 after effects 工程。结构化文件接口使 token 消耗降约 90%、工程复杂度降 70%-84%，并建立首个程序化视效基准，微调后用户偏好 top-1 达 47.8%。 professional visual effects (vfx) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. we introduce vfxgen, an agentic framework that generates editable 2d and 3d vfx directly as executable adobe after effects projects. vfxgen exposes projects through a structured json representation and decomposes generation into two stages: a planner converts a text prompt and reference image into a compositional plan, and an executor realizes the plan as operations and parameters that reconstruct a valid project. with the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with gui- or mcp-based interaction. since high-quality artist-authored after effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from unreal engine assets, vfx composition from online tutorials, and executable operations and parameters from after effects projects. we also establish, to our knowledge, the first benchmark for procedural vfx generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. after fine-tuning, vfxgen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. these results establish structured project generation as a practical alternative to flattened vfx synthesis. s-lab, nanyang technological university, singapore; adobe yuekun dai, weifeng chen, yijun li, xinyu gong, dong liu, shangchen zhou, chen change loy cs.cv"
     },
     {
       "arxiv_id": "2612.22690",
