@@ -54,7 +54,7 @@
     },
     {
       "name": "前馈3D重建",
-      "count": 191,
+      "count": 193,
       "group": "前馈3D重建"
     },
     {
@@ -94,12 +94,12 @@
     },
     {
       "name": "深度估计",
-      "count": 77,
+      "count": 78,
       "group": "前馈3D重建"
     },
     {
       "name": "SLAM",
-      "count": 60,
+      "count": 61,
       "group": "通用"
     },
     {
@@ -144,12 +144,12 @@
     },
     {
       "name": "训练加速",
-      "count": 16,
+      "count": 17,
       "group": "通用"
     },
     {
       "name": "多视角立体",
-      "count": 15,
+      "count": 16,
       "group": "前馈3D重建"
     },
     {
@@ -672,9 +672,13 @@
       "crawled_date": "2026-12-16",
       "notes": "",
       "rating": "A",
-      "keywords": [],
+      "keywords": [
+        "前馈3D重建",
+        "SLAM",
+        "多视角立体"
+      ],
       "pdf_url": "https://arxiv.org/pdf/2612.25124",
-      "search_text": "reconstruct to recognize: geometric pretraining as a foundation for visual disambiguation  研究几何预训练表征能否支撑视觉消歧(区分相似结构或地点的图像)：数据与模型规模消融显示，成对重建能力越强的骨干其成对消歧也按可预测规律越好，并分析其域外泛化与数据效率。用于离群帧剔除时比次优方法快4倍且更精确，内置多视角引导匹配可把位姿估计auc@3°提升28%。 visual disambiguation ,differentiating images of similar structures or places, remains a critical challenge in 3d reconstruction from photo collections. recent works have successfully used geometrically pretrained representations as a foundation for pairwise visual disambiguation. however, their effectiveness for the task remains insufficiently understood. we introduce r2r, a method for multi-view visual disambiguation that leverages geometric pretraining at its core. through data and model scaling ablations, we show that pairwise visual disambiguation performance predictably improves with the pairwise reconstruction performance of the pretrained backbone. we also explore how geometric pretraining impacts out-of-domain generalization for pairwise visual disambiguation and its implications for data efficiency. we demonstrate the effectiveness of multi-view visual disambiguation for the task of outlier frame rejection, where r2r is 4x faster while being more precise than the next best method. additionally, we show that r2r's built-in multi-view guided matching can be used to improve camera pose estimation auc at 3° by 28%. meta reality labs kevin sheridan, andrea cohen, true price, akash bapat, luc oth cs.cv"
+      "search_text": "reconstruct to recognize: geometric pretraining as a foundation for visual disambiguation 前馈3d重建 slam 多视角立体 研究几何预训练表征能否支撑视觉消歧(区分相似结构或地点的图像)：数据与模型规模消融显示，成对重建能力越强的骨干其成对消歧也按可预测规律越好，并分析其域外泛化与数据效率。用于离群帧剔除时比次优方法快4倍且更精确，内置多视角引导匹配可把位姿估计auc@3°提升28%。 visual disambiguation ,differentiating images of similar structures or places, remains a critical challenge in 3d reconstruction from photo collections. recent works have successfully used geometrically pretrained representations as a foundation for pairwise visual disambiguation. however, their effectiveness for the task remains insufficiently understood. we introduce r2r, a method for multi-view visual disambiguation that leverages geometric pretraining at its core. through data and model scaling ablations, we show that pairwise visual disambiguation performance predictably improves with the pairwise reconstruction performance of the pretrained backbone. we also explore how geometric pretraining impacts out-of-domain generalization for pairwise visual disambiguation and its implications for data efficiency. we demonstrate the effectiveness of multi-view visual disambiguation for the task of outlier frame rejection, where r2r is 4x faster while being more precise than the next best method. additionally, we show that r2r's built-in multi-view guided matching can be used to improve camera pose estimation auc at 3° by 28%. meta reality labs kevin sheridan, andrea cohen, true price, akash bapat, luc oth cs.cv"
     },
     {
       "arxiv_id": "2612.25117",
@@ -959,9 +963,13 @@
       "crawled_date": "2026-12-16",
       "notes": "",
       "rating": "S",
-      "keywords": [],
+      "keywords": [
+        "前馈3D重建",
+        "训练加速",
+        "深度估计"
+      ],
       "pdf_url": "https://arxiv.org/pdf/2612.24299",
-      "search_text": "countrng: make every training sample count in unified 3d reconstruction  针对统一前馈3d模型的训练效率：放弃从零学稠密外观头，改为在预训练图像隐空间预测新视角以注入2d先验，让网络专注跨视角映射；并提出等价样本定律，把batch size与步数折算为等价样本数，该单一计数决定位姿、深度与渲染精度。相对次优方法位姿精度提升9%、深度误差降28%与25%、lpips降24%、重建误差降15%。 unified feed-forward 3d models recover complete 3d objects from sparse images by jointly predicting geometry and appearance, yet training them is expensive and 3d data are limited. to use data and compute efficiently, we present countrng to make every training sample count in two ways. first, rather than learning appearance from scratch with a dense head, we predict novel views in a pretrained image latent space to incorporate 2d priors. this design lets the network focus on cross-view mapping so each sample contributes more. second, existing 3d scaling work counts only total training samples at a fixed batch size, whereas we find that not all processed samples contribute equally during training. based on this finding, we propose the equivalent-sample law to convert batch size and steps into equivalent samples, showing that this single count governs pose, depth, and rendering accuracy. the law predicts final accuracy within 2.6% error up to 3x the fitted budget and transfers to a new resolution or dataset from one short run. experimentally, countrng outperforms leading unified and specialized methods, improving pose accuracy over the second best method by 9%, lowering source- and novel-view depth error by 28% and 25%, reducing lpips by 24%, and decreasing 3d reconstruction error by 15%. project page: https://countrng.github.io/ mvp lab; imperial college london zhelun shen, junpeng jing, shangchen zhou, jiankang deng cs.cv"
+      "search_text": "countrng: make every training sample count in unified 3d reconstruction 前馈3d重建 训练加速 深度估计 针对统一前馈3d模型的训练效率：放弃从零学稠密外观头，改为在预训练图像隐空间预测新视角以注入2d先验，让网络专注跨视角映射；并提出等价样本定律，把batch size与步数折算为等价样本数，该单一计数决定位姿、深度与渲染精度。相对次优方法位姿精度提升9%、深度误差降28%与25%、lpips降24%、重建误差降15%。 unified feed-forward 3d models recover complete 3d objects from sparse images by jointly predicting geometry and appearance, yet training them is expensive and 3d data are limited. to use data and compute efficiently, we present countrng to make every training sample count in two ways. first, rather than learning appearance from scratch with a dense head, we predict novel views in a pretrained image latent space to incorporate 2d priors. this design lets the network focus on cross-view mapping so each sample contributes more. second, existing 3d scaling work counts only total training samples at a fixed batch size, whereas we find that not all processed samples contribute equally during training. based on this finding, we propose the equivalent-sample law to convert batch size and steps into equivalent samples, showing that this single count governs pose, depth, and rendering accuracy. the law predicts final accuracy within 2.6% error up to 3x the fitted budget and transfers to a new resolution or dataset from one short run. experimentally, countrng outperforms leading unified and specialized methods, improving pose accuracy over the second best method by 9%, lowering source- and novel-view depth error by 28% and 25%, reducing lpips by 24%, and decreasing 3d reconstruction error by 15%. project page: https://countrng.github.io/ mvp lab; imperial college london zhelun shen, junpeng jing, shangchen zhou, jiankang deng cs.cv"
     },
     {
       "arxiv_id": "2612.24279",
