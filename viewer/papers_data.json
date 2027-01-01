@@ -1,55 +1,55 @@
 {
-  "count": 3146,
+  "count": 3172,
   "crawled_date_min": "2026-06-17",
-  "crawled_date_max": "2026-12-31",
+  "crawled_date_max": "2027-01-01",
   "published_date_min": "2025-12-08",
-  "published_date_max": "2026-12-30",
+  "published_date_max": "2026-12-31",
   "rating_counts": {
-    "S": 934,
-    "A": 1068,
-    "B": 518,
-    "C": 626,
+    "S": 946,
+    "A": 1070,
+    "B": 523,
+    "C": 633,
     "": 0
   },
   "tags": [
     {
       "name": "3DGS",
-      "count": 626,
+      "count": 628,
       "group": "3DGS/4DGS"
     },
     {
       "name": "规划",
-      "count": 584,
+      "count": 588,
       "group": "世界模型与仿真"
     },
     {
       "name": "自动驾驶",
-      "count": 545,
+      "count": 549,
       "group": "通用"
     },
     {
       "name": "闭环仿真",
-      "count": 492,
+      "count": 501,
       "group": "世界模型与仿真"
     },
     {
       "name": "世界模型",
-      "count": 490,
+      "count": 495,
       "group": "世界模型与仿真"
     },
     {
       "name": "多模态",
-      "count": 446,
+      "count": 450,
       "group": "通用"
     },
     {
       "name": "大语言模型",
-      "count": 316,
+      "count": 318,
       "group": "通用"
     },
     {
       "name": "前馈3D重建",
-      "count": 226,
+      "count": 227,
       "group": "前馈3D重建"
     },
     {
@@ -59,17 +59,17 @@
     },
     {
       "name": "强化学习",
-      "count": 215,
+      "count": 219,
       "group": "世界模型与仿真"
     },
     {
       "name": "具身智能",
-      "count": 187,
+      "count": 190,
       "group": "通用"
     },
     {
       "name": "仿真器",
-      "count": 187,
+      "count": 188,
       "group": "通用"
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "name": "扩散模型",
-      "count": 103,
+      "count": 105,
       "group": "世界模型与仿真"
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "name": "深度估计",
-      "count": 82,
+      "count": 83,
       "group": "前馈3D重建"
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "name": "NeRF",
-      "count": 61,
+      "count": 62,
       "group": "通用"
     },
     {
@@ -639,6 +639,510 @@
     }
   ],
   "papers": [
+    {
+      "arxiv_id": "2612.51197",
+      "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+      "authors": "Jiahua Dong, Shuai Tang, Yu-Xiong Wang",
+      "affiliations": "University of Illinois Urbana-Champaign; Google",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV",
+      "abstract": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/.",
+      "summary_cn": "提出WorldRW视频世界模型，用单一显式三维高斯场景作记忆并在生成中读写：前馈场景更新器把每段生成写回场景并修正被重叠的旧内容，闭环训练的生成器从场景读取布局并修复局部误差，避免逐帧预测误差累积；单图可生成长时程可控视频，DL3DV上FID与重访LPIPS均优于对比方法。",
+      "pdf_filename": "2612.51197.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS",
+        "世界模型",
+        "闭环仿真",
+        "NeRF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51197",
+      "search_text": "worldrw: consistent long-range world generation by learning to read and write an online 3d gaussian scene 3dgs 世界模型 闭环仿真 nerf 提出worldrw视频世界模型，用单一显式三维高斯场景作记忆并在生成中读写：前馈场景更新器把每段生成写回场景并修正被重叠的旧内容，闭环训练的生成器从场景读取布局并修复局部误差，避免逐帧预测误差累积；单图可生成长时程可控视频，dl3dv上fid与重访lpips均优于对比方法。 video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. this requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. a 3d gaussian scene, in contrast, provides an explicit, dense 3d prior and is differentiably renderable, so revising it can be learned directly from images. building on this, we present worldrw, a video world model that uses one consolidated 3d gaussian scene as its memory and learns to read and write it throughout generation. a feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. a generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. the same scene serves as a 3d output that can be explored during generation. experiments on dl3dv and realestate10k show that worldrw outperforms recent world models in both consistency and realism. the advantage holds on out-of-domain scenes from mip-nerf 360 and tanks and temples. a distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3d gaussian reconstruction methods. together, these results make a revisable 3d gaussian scene a practical memory for consistent long-range world generation. the project page is available at https://worldrw.github.io/. university of illinois urbana-champaign; google jiahua dong, shuai tang, yu-xiong wang cs.cv"
+    },
+    {
+      "arxiv_id": "2612.51122",
+      "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "authors": "Ciem Cornelissen, Sam Leroux, Pieter Simoens",
+      "affiliations": "Ghent University - imec",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV, cs.AI, cs.LG",
+      "abstract": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM.",
+      "summary_cn": "提出LaFreeWM无标签预训练方法：只需极少动作标注，用逆模型把相邻帧变化离散编码为替代动作，端到端训练紧凑编码器与隐动力学模型；仅1%回合有标签时四个基准规划任务成功率达75%，超过全标签基线64%至66%，并用帧间可见变化作第二无标签目标，解决每回合不同背景照片导致的规划失效。",
+      "pdf_filename": "2612.51122.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "规划"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51122",
+      "search_text": "lafree world model: label-free pretraining for action-conditioned jepa world models 世界模型 规划 提出lafreewm无标签预训练方法：只需极少动作标注，用逆模型把相邻帧变化离散编码为替代动作，端到端训练紧凑编码器与隐动力学模型；仅1%回合有标签时四个基准规划任务成功率达75%，超过全标签基线64%至66%，并用帧间可见变化作第二无标签目标，解决每回合不同背景照片导致的规划失效。 world models that plan from images usually need an action label for every step of every episode. lafreewm needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. an inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. with labels for 1% of the episodes, lafreewm solves 75% of planning tasks across four benchmarks. the lewm baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. on pusht, where the agent is small, lafreewm more than doubles its success. when every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. a second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. the model is as compact as lewm and plans at least 70 times faster than dino-wm. ghent university - imec ciem cornelissen, sam leroux, pieter simoens cs.cv, cs.ai, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.51058",
+      "title": "Fighting Goodhart's Law: Measuring Generalization Surprise in AI",
+      "authors": "Lexin Zhou, Michel Liao, Ruiyu Wang, Kaiqu Liang, Boyi Wei, Zeyu Shen, Wenhao Chai, James Zhang, Luxi He, Hayoung Jung, Siji Chen, Bo Peng, Narutatsu Ri, Chenyue Li, Kylie Zhang, Zirui Cheng, Joie Zhang, Zhuofu Chen, Zhifei Li, Jiashi Yin, Ethan Kim, Chengyue Zhang, Kincaid MacDonald, Nimra Nadeem, Patty Liu, Naicheng He, Sunny Yu, Kei Yasoda, Kai Yamagami, Blossom Metevier, Chung Peng Lee, Dominik Stammbach, Thomas L. Griffiths, Peter Henderson",
+      "affiliations": "Princeton University; University of Toronto; Stanford University; Imperial College London",
+      "published_date": "2026-12-31",
+      "categories": "cs.AI, cs.LG",
+      "abstract": "AI evaluation shapes users', researchers', and policymakers' expectations of AI systems, yet the evaluation literature often overlooks evaluating AI systems' difficult-to-predict generalization. To address this, we introduce generalization surprise, a metric approximating how surprised people would be by an AI system's performance on a new problem, given reported evaluation results. Using a model of human expectations, we evaluate five families of AI systems on a new suite of 81 diverse benchmarks, GeneralBench, and demonstrate our metric's useful properties. First, generalization surprise can identify AI systems that generalize better than others, even if they appear indistinguishable based on standard benchmark scores. Second, our metric can penalize inflated performance that cannot generalize (e.g., reward hacking, overfitting to the test set). Third, generalization surprise provides a scalable approach to identifying surprising failure patterns. We create SurpriseBench, a collection of problems on which frontier AI systems score at most 22% and fail in ways not apparent from frontier evaluations. Fourth, our metric exposes gaps in frontier model cards and identifies improvements to reduce surprise. We hope these contributions advance the frontier of AI evaluation toward generalized AI systems that match human expectations.",
+      "summary_cn": "提出泛化惊讶度指标，用人类期望模型衡量在已报告评测结果下，AI系统在新问题上表现的意外程度：构建覆盖81个基准的GeneralBench与SurpriseBench，该指标能区分标准分数看似相同但泛化更好的系统，惩罚无法泛化的虚高表现（奖励作弊、过拟合测试集），并可规模化识别意外失败模式。",
+      "pdf_filename": "2612.51058.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.51058",
+      "search_text": "fighting goodhart's law: measuring generalization surprise in ai  提出泛化惊讶度指标，用人类期望模型衡量在已报告评测结果下，ai系统在新问题上表现的意外程度：构建覆盖81个基准的generalbench与surprisebench，该指标能区分标准分数看似相同但泛化更好的系统，惩罚无法泛化的虚高表现（奖励作弊、过拟合测试集），并可规模化识别意外失败模式。 ai evaluation shapes users', researchers', and policymakers' expectations of ai systems, yet the evaluation literature often overlooks evaluating ai systems' difficult-to-predict generalization. to address this, we introduce generalization surprise, a metric approximating how surprised people would be by an ai system's performance on a new problem, given reported evaluation results. using a model of human expectations, we evaluate five families of ai systems on a new suite of 81 diverse benchmarks, generalbench, and demonstrate our metric's useful properties. first, generalization surprise can identify ai systems that generalize better than others, even if they appear indistinguishable based on standard benchmark scores. second, our metric can penalize inflated performance that cannot generalize (e.g., reward hacking, overfitting to the test set). third, generalization surprise provides a scalable approach to identifying surprising failure patterns. we create surprisebench, a collection of problems on which frontier ai systems score at most 22% and fail in ways not apparent from frontier evaluations. fourth, our metric exposes gaps in frontier model cards and identifies improvements to reduce surprise. we hope these contributions advance the frontier of ai evaluation toward generalized ai systems that match human expectations. princeton university; university of toronto; stanford university; imperial college london lexin zhou, michel liao, ruiyu wang, kaiqu liang, boyi wei, zeyu shen, wenhao chai, james zhang, luxi he, hayoung jung, siji chen, bo peng, narutatsu ri, chenyue li, kylie zhang, zirui cheng, joie zhang, zhuofu chen, zhifei li, jiashi yin, ethan kim, chengyue zhang, kincaid macdonald, nimra nadeem, patty liu, naicheng he, sunny yu, kei yasoda, kai yamagami, blossom metevier, chung peng lee, dominik stammbach, thomas l. griffiths, peter henderson cs.ai, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.51054",
+      "title": "PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting",
+      "authors": "Cosmin Bararu",
+      "affiliations": "未找到单位信息",
+      "published_date": "2026-12-31",
+      "categories": "cs.GR, cs.CV",
+      "abstract": "PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones.   Sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. Many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. PrefixSplat orders the original splats once per spatial block. Every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones.   In four-camera tests, PrefixSplat lowered mean perceptual error relative to block-matched PRoGS in all nine combinations of three scenes and three lens groups at equal per-block counts. Sharing one range needed 25.7--29.8% fewer distinct original records than separate per-level copies. Across eight public scenes (57.2M splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53--156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off.   In offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. Against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. On one NVIDIA L40S at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched GPU time (10.1% on average). Eleven synchronized native 4K cameras (91.2M pixels per step) ran at a median 51--52 FPS from one shared scene.",
+      "summary_cn": "提出免训练的3DGS层次细节算法PrefixSplat：按空间块对原始高斯基元排序，每个相机从块首读取并在需要处停止，使最长请求天然包含较短请求，同一场景可同时服务广角与长焦相机；四相机测试中九个组合的感知误差均低于分块基线，共享区间比逐级副本少25.7%至29.8%的原始记录。",
+      "pdf_filename": "2612.51054.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "3DGS"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51054",
+      "search_text": "prefixsplat: shared level of detail for multi-camera gaussian splatting 3dgs 提出免训练的3dgs层次细节算法prefixsplat：按空间块对原始高斯基元排序，每个相机从块首读取并在需要处停止，使最长请求天然包含较短请求，同一场景可同时服务广角与长焦相机；四相机测试中九个组合的感知误差均低于分块基线，共享区间比逐级副本少25.7%至29.8%的原始记录。 prefixsplat is a training-free level-of-detail algorithm for 3d gaussian splatting. its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones.   sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. prefixsplat orders the original splats once per spatial block. every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones.   in four-camera tests, prefixsplat lowered mean perceptual error relative to block-matched progs in all nine combinations of three scenes and three lens groups at equal per-block counts. sharing one range needed 25.7--29.8% fewer distinct original records than separate per-level copies. across eight public scenes (57.2m splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53--156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off.   in offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. on one nvidia l40s at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched gpu time (10.1% on average). eleven synchronized native 4k cameras (91.2m pixels per step) ran at a median 51--52 fps from one shared scene. 未找到单位信息 cosmin bararu cs.gr, cs.cv"
+    },
+    {
+      "arxiv_id": "2612.51004",
+      "title": "When Does Prediction Help Planning? A Survey of World Models for Language Agents",
+      "authors": "Tusher Bhomik, Soumik Bhattacharjee",
+      "affiliations": "Bangladesh University of Engineering and Technology (BUET)",
+      "published_date": "2026-12-31",
+      "categories": "cs.CL, cs.AI, cs.LG",
+      "abstract": "Language agents use world models to anticipate the consequences of actions, plan, and learn policies. It remains unclear how reliably predictive fidelity guides model selection. We classify 126 studies by world model construction, utilization, and application domain. We examine prediction metrics and conduct an exploratory synthesis of 1,431 pairwise comparisons from 41 studies. After excluding pairs in which exactly one variant is the study's proposed method, we find that predictive fidelity and downstream performance favor the same variant in 75% of untied comparisons on average across 26 studies (95% CI: 66-84%). Mean concordance falls to 70% when averaged over eligible metric combinations. For prediction gaps below ten percentage points, it is 57% across 17 studies (95% CI: 45-69%). In a separate analysis of 14 studies with at least three eligible variants, selecting the variant with the best prediction score identifies the best-performing variant in 46% of cases, compared with 26% under random selection. Drawing on these findings and intervention studies, we propose four hypotheses about when forecasts improve decisions and six recommendations for evaluation and reporting. The results suggest that model selection should account for which prediction errors change the agent's actions and how those changes affect downstream performance.",
+      "summary_cn": "综述126篇语言智能体世界模型研究，按构建方式、使用方式与应用领域分类，并汇总41项研究1431组配对比较：排除自对比后预测保真度与下游性能在75%的比较中指向同一变体，但预测差距小于十个百分点时一致率降至57%，按预测分数选型仅在46%的情况下选出最佳变体。",
+      "pdf_filename": "2612.51004.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "世界模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.51004",
+      "search_text": "when does prediction help planning? a survey of world models for language agents 世界模型 综述126篇语言智能体世界模型研究，按构建方式、使用方式与应用领域分类，并汇总41项研究1431组配对比较：排除自对比后预测保真度与下游性能在75%的比较中指向同一变体，但预测差距小于十个百分点时一致率降至57%，按预测分数选型仅在46%的情况下选出最佳变体。 language agents use world models to anticipate the consequences of actions, plan, and learn policies. it remains unclear how reliably predictive fidelity guides model selection. we classify 126 studies by world model construction, utilization, and application domain. we examine prediction metrics and conduct an exploratory synthesis of 1,431 pairwise comparisons from 41 studies. after excluding pairs in which exactly one variant is the study's proposed method, we find that predictive fidelity and downstream performance favor the same variant in 75% of untied comparisons on average across 26 studies (95% ci: 66-84%). mean concordance falls to 70% when averaged over eligible metric combinations. for prediction gaps below ten percentage points, it is 57% across 17 studies (95% ci: 45-69%). in a separate analysis of 14 studies with at least three eligible variants, selecting the variant with the best prediction score identifies the best-performing variant in 46% of cases, compared with 26% under random selection. drawing on these findings and intervention studies, we propose four hypotheses about when forecasts improve decisions and six recommendations for evaluation and reporting. the results suggest that model selection should account for which prediction errors change the agent's actions and how those changes affect downstream performance. bangladesh university of engineering and technology (buet) tusher bhomik, soumik bhattacharjee cs.cl, cs.ai, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.50985",
+      "title": "Neural Space Programming: Compiling Natural Language into Biological Neural System",
+      "authors": "Yuxiang Wei, Zundong Wu, Weiyu Sun, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun",
+      "affiliations": "Georgia Institute of Technology; Center for Translational Research in Neuroimaging and Data Science; University of Texas Health Science Center at Houston",
+      "published_date": "2026-12-31",
+      "categories": "cs.LG, cs.NE",
+      "abstract": "We introduce Neural Space Programming (NSP), in which frontier large language models (LLMs) translate written behavioral descriptions into standalone simulated biological neural systems. The LLM writes compact wiring code for neurons and synapses, compiled once into a static network that acts independently in simulation. Without gradient training, frontier GPT and Gemini models synthesize complete neural systems across odor learning, 2D navigation, and six-legged walking, averaging 87.2% and 75.7% task accuracy. Under the same biological constraints, gradient and reinforcement learning average only 17.8% despite orders of magnitude more simulation. NSP produces sparse circuits that can be audited before simulation: from raw compiled weights alone, an independent LLM pinpoints which neurons and synapses drive specific memories and behaviors in 92.0% of passing networks, identifying causal targets without running the system. Because each behavior maps to an identifiable subcircuit, these compiled networks work like modular hardware: direct edits in weight space alter a single behavior, add a new one without rebuilding, or transplant modules across independent systems without retraining. NSP extends weight-space programming to continuous-time, closed-loop systems, turning plain-language specifications into inspectable, reusable neural circuits.",
+      "summary_cn": "提出神经空间编程NSP：让前沿大语言模型把自然语言行为描述写成神经元与突触的接线性代码，编译一次得到静态网络，在仿真中独立完成嗅觉学习、二维导航与六足行走，平均成功率87.2%与75.7%，远超同等生物约束下的梯度与强化学习17.8%；网络稀疏可审计，独立大模型仅凭权重即可定位因果子回路。",
+      "pdf_filename": "2612.50985.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50985",
+      "search_text": "neural space programming: compiling natural language into biological neural system 闭环仿真 强化学习 大语言模型 提出神经空间编程nsp：让前沿大语言模型把自然语言行为描述写成神经元与突触的接线性代码，编译一次得到静态网络，在仿真中独立完成嗅觉学习、二维导航与六足行走，平均成功率87.2%与75.7%，远超同等生物约束下的梯度与强化学习17.8%；网络稀疏可审计，独立大模型仅凭权重即可定位因果子回路。 we introduce neural space programming (nsp), in which frontier large language models (llms) translate written behavioral descriptions into standalone simulated biological neural systems. the llm writes compact wiring code for neurons and synapses, compiled once into a static network that acts independently in simulation. without gradient training, frontier gpt and gemini models synthesize complete neural systems across odor learning, 2d navigation, and six-legged walking, averaging 87.2% and 75.7% task accuracy. under the same biological constraints, gradient and reinforcement learning average only 17.8% despite orders of magnitude more simulation. nsp produces sparse circuits that can be audited before simulation: from raw compiled weights alone, an independent llm pinpoints which neurons and synapses drive specific memories and behaviors in 92.0% of passing networks, identifying causal targets without running the system. because each behavior maps to an identifiable subcircuit, these compiled networks work like modular hardware: direct edits in weight space alter a single behavior, add a new one without rebuilding, or transplant modules across independent systems without retraining. nsp extends weight-space programming to continuous-time, closed-loop systems, turning plain-language specifications into inspectable, reusable neural circuits. georgia institute of technology; center for translational research in neuroimaging and data science; university of texas health science center at houston yuxiang wei, zundong wu, weiyu sun, qizhen lan, yanteng zhang, vince d. calhoun cs.lg, cs.ne"
+    },
+    {
+      "arxiv_id": "2612.50982",
+      "title": "An Integrated Framework for Quantum-Risk Assessment and Automated Migration of Cryptographic Code",
+      "authors": "Pranshu Agarwal, Aanchal Ladha, Aswani Kumar Cherukuri",
+      "affiliations": "Vellore Institute of Technology",
+      "published_date": "2026-12-31",
+      "categories": "cs.CR",
+      "abstract": "Fault-tolerant quantum computers could threaten public-key cryptography based on integer factorisation and discrete logarithms. Grover's algorithm could reduce exhaustive-search complexity against symmetric-key and hash-based schemes. Organisations need to identify cryptographic implementations, assess quantum risks, and plan migration. This paper presents PQ-Forge, a Python prototype integrating source-code analysis, quantum-risk classification, migration recommendations, verification, cryptographic bill of materials (CBOM) generation, and continuous integration (CI) enforcement. Its detector combines abstract syntax tree features and manual rules with TF-IDF, singular value decomposition, and logistic regression. Detected uses are assigned to four categories: vulnerable to Shor-type attacks, classically deprecated, weakened under the Grover query model, and provisionally acceptable under stated assumptions. The prototype creates migration tasks and applies syntax checks, rescanning, structural validation, and sandbox self-tests. Small Qiskit demonstrations of order finding for N = 15 and Grover search over 2 to 10-bit spaces illustrate algorithmic behaviour and simplified depolarising noise; they are not cryptographic-scale attacks. On 800 synthetic entries, the hybrid classifier achieved 0.936 accuracy and 0.931 macro-F1, compared with 0.904 and 0.902 for rules alone. Since labels were derived using the rule layer, these results do not establish generalisation to real-world repositories. In a 70-line demonstration file, nine reported threats passed template-migration checks. This demonstrates end-to-end execution, not general migration correctness. The contribution is an integrated prototype for cryptographic detection, quantum-risk reporting, migration, verification, and CBOM and CI outputs.Further, independent evaluation on annotated repositories and behavioural tests are needed.",
+      "summary_cn": "提出原型系统PQ-Forge，集成源码分析、量子风险分类、迁移建议、验证、密码物料清单生成与CI门禁：用抽象语法树特征与人工规则结合TF-IDF、SVD与逻辑回归，把检测到的密码用途分为Shor攻击脆弱、已弃用、Grover削弱与暂可接受四类，自动生成迁移任务并做语法检查、重扫、结构验证与沙箱自测。",
+      "pdf_filename": "2612.50982.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.50982",
+      "search_text": "an integrated framework for quantum-risk assessment and automated migration of cryptographic code  提出原型系统pq-forge，集成源码分析、量子风险分类、迁移建议、验证、密码物料清单生成与ci门禁：用抽象语法树特征与人工规则结合tf-idf、svd与逻辑回归，把检测到的密码用途分为shor攻击脆弱、已弃用、grover削弱与暂可接受四类，自动生成迁移任务并做语法检查、重扫、结构验证与沙箱自测。 fault-tolerant quantum computers could threaten public-key cryptography based on integer factorisation and discrete logarithms. grover's algorithm could reduce exhaustive-search complexity against symmetric-key and hash-based schemes. organisations need to identify cryptographic implementations, assess quantum risks, and plan migration. this paper presents pq-forge, a python prototype integrating source-code analysis, quantum-risk classification, migration recommendations, verification, cryptographic bill of materials (cbom) generation, and continuous integration (ci) enforcement. its detector combines abstract syntax tree features and manual rules with tf-idf, singular value decomposition, and logistic regression. detected uses are assigned to four categories: vulnerable to shor-type attacks, classically deprecated, weakened under the grover query model, and provisionally acceptable under stated assumptions. the prototype creates migration tasks and applies syntax checks, rescanning, structural validation, and sandbox self-tests. small qiskit demonstrations of order finding for n = 15 and grover search over 2 to 10-bit spaces illustrate algorithmic behaviour and simplified depolarising noise; they are not cryptographic-scale attacks. on 800 synthetic entries, the hybrid classifier achieved 0.936 accuracy and 0.931 macro-f1, compared with 0.904 and 0.902 for rules alone. since labels were derived using the rule layer, these results do not establish generalisation to real-world repositories. in a 70-line demonstration file, nine reported threats passed template-migration checks. this demonstrates end-to-end execution, not general migration correctness. the contribution is an integrated prototype for cryptographic detection, quantum-risk reporting, migration, verification, and cbom and ci outputs.further, independent evaluation on annotated repositories and behavioural tests are needed. vellore institute of technology pranshu agarwal, aanchal ladha, aswani kumar cherukuri cs.cr"
+    },
+    {
+      "arxiv_id": "2612.50937",
+      "title": "Reversed Action Effects in Driving World Models",
+      "authors": "Jewel Benny",
+      "affiliations": "Carnegie Mellon University",
+      "published_date": "2026-12-31",
+      "categories": "cs.LG, cs.CV, cs.RO",
+      "abstract": "World models for driving are typically trained on logs of expert drivers, and are then used to estimate the outcome of other actions. We show that such a model can learn the effect of an action with the wrong sign, which we refer to as a reversed action effect. A driver brakes when closing in on the car ahead, but a single frame only partly shows this closing speed. The model therefore attributes the effect of the speed to the action, and predicts that braking harder reduces the gap to the car ahead. In a highway simulator, the learned effect after one step is -14 times the true effect. It is also reversed in recorded driving, for a regression on nine datasets and for world models trained on five of them. In the simulator, noise on the actions alone does not correct the sign with a single frame, since the expert also reacts to the changes in speed that it causes. Visible motion alone is not reliable either, since the inputs that show it can reveal most of the next action. With sufficiently strong noise, both together correct the sign for models that predict latents (0.58 times the true effect) or generate images (1.05). This combination also corrects the sign when the noise is added to two of the recorded datasets in replay. Since the prediction error on expert driving does not reveal a reversed effect, world models should also be validated with varied actions. Code, models and data are available at https://github.com/jewelben/reversed-action-effects, and a project page at https://jewelben.vercel.app/reversed-action-effects.",
+      "summary_cn": "发现用专家驾驶日志训练的世界模型会学出符号相反的动作效应：单帧难以体现接近速度，模型把速度的影响归因于刹车，预测加大刹车反而缩短与前车距离，高速仿真中一步效应达真实值的-14倍，九个数据集回归与五个世界模型中均出现。仿真显示仅加噪声或仅给可见运动都不可靠，两者叠加且噪声足够强才能纠正符号。",
+      "pdf_filename": "2612.50937.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "仿真器"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50937",
+      "search_text": "reversed action effects in driving world models 世界模型 仿真器 发现用专家驾驶日志训练的世界模型会学出符号相反的动作效应：单帧难以体现接近速度，模型把速度的影响归因于刹车，预测加大刹车反而缩短与前车距离，高速仿真中一步效应达真实值的-14倍，九个数据集回归与五个世界模型中均出现。仿真显示仅加噪声或仅给可见运动都不可靠，两者叠加且噪声足够强才能纠正符号。 world models for driving are typically trained on logs of expert drivers, and are then used to estimate the outcome of other actions. we show that such a model can learn the effect of an action with the wrong sign, which we refer to as a reversed action effect. a driver brakes when closing in on the car ahead, but a single frame only partly shows this closing speed. the model therefore attributes the effect of the speed to the action, and predicts that braking harder reduces the gap to the car ahead. in a highway simulator, the learned effect after one step is -14 times the true effect. it is also reversed in recorded driving, for a regression on nine datasets and for world models trained on five of them. in the simulator, noise on the actions alone does not correct the sign with a single frame, since the expert also reacts to the changes in speed that it causes. visible motion alone is not reliable either, since the inputs that show it can reveal most of the next action. with sufficiently strong noise, both together correct the sign for models that predict latents (0.58 times the true effect) or generate images (1.05). this combination also corrects the sign when the noise is added to two of the recorded datasets in replay. since the prediction error on expert driving does not reveal a reversed effect, world models should also be validated with varied actions. code, models and data are available at https://github.com/jewelben/reversed-action-effects, and a project page at https://jewelben.vercel.app/reversed-action-effects. carnegie mellon university jewel benny cs.lg, cs.cv, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.50734",
+      "title": "PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies",
+      "authors": "Yuhao Wei, Ze Xu, Delin Ouyang, Chen Yang, Rende Cheng, Yingchen Wang, Jie Li, Gang He, Zhanhua Zhang, Guofa Li",
+      "affiliations": "Chongqing University; Tsinghua University; Chongqing Changan Automobile Co., Ltd.; Geely Automobile Research Institute (Ningbo) Co., Ltd.",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO",
+      "abstract": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving. However, existing WAMs entangle scene conditioning and policy exploration with action-level noise and stochastic transitions, yielding redundant, noise-sensitive world features and limited, inefficient exploration for one-step planners. We train PolarFlow, a one-step planner, with world-guided RL that combines attraction and repulsion in control space. It aggregates multi-view dynamics into compact scene registers and injects these world representations into action generation via asymmetric joint attention and adaptive layer normalization. During training, ExploreNet queries the same registers to guide joint sampling of longitudinal acceleration and yaw rate sequences, generating a group of candidate trajectories per scene for RL. One-step reinforcement flow distillation maps signed advantages derived from intra-group reward differences to a single velocity target. This target jointly updates the world model and planner, steering the policy toward higher-reward maneuvers and away from lower-reward ones. Trained solely on NAVSIM, PolarFlow generates a single trajectory in one step, scoring 93.76 PDMS and 93.00 EPDMS on navtest. It also sets the state of the art in zero-shot planning on nuScenes and in closed-loop driving on HUGSIM and WorldEngine. Code is available at https://github.com/wyh-autonomy/PolarFlow.",
+      "summary_cn": "指出现有世界-动作模型把场景条件与策略探索耦合在动作级噪声中，导致世界特征冗余且探索低效。PolarFlow把多视角动态聚合成紧凑场景寄存器，经非对称联合注意力与自适应层归一化注入动作生成，并用同一寄存器驱动的ExploreNet联合采样纵向加速度与横摆率，以吸引-排斥式世界引导强化学习训练单步规划器。",
+      "pdf_filename": "2612.50734.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "世界模型",
+        "闭环仿真",
+        "强化学习",
+        "规划",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50734",
+      "search_text": "polarflow: world-guided reinforcement learning via attraction and repulsion for one-step driving policies 世界模型 闭环仿真 强化学习 规划 自动驾驶 指出现有世界-动作模型把场景条件与策略探索耦合在动作级噪声中，导致世界特征冗余且探索低效。polarflow把多视角动态聚合成紧凑场景寄存器，经非对称联合注意力与自适应层归一化注入动作生成，并用同一寄存器驱动的explorenet联合采样纵向加速度与横摆率，以吸引-排斥式世界引导强化学习训练单步规划器。 world-action models (wams) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving. however, existing wams entangle scene conditioning and policy exploration with action-level noise and stochastic transitions, yielding redundant, noise-sensitive world features and limited, inefficient exploration for one-step planners. we train polarflow, a one-step planner, with world-guided rl that combines attraction and repulsion in control space. it aggregates multi-view dynamics into compact scene registers and injects these world representations into action generation via asymmetric joint attention and adaptive layer normalization. during training, explorenet queries the same registers to guide joint sampling of longitudinal acceleration and yaw rate sequences, generating a group of candidate trajectories per scene for rl. one-step reinforcement flow distillation maps signed advantages derived from intra-group reward differences to a single velocity target. this target jointly updates the world model and planner, steering the policy toward higher-reward maneuvers and away from lower-reward ones. trained solely on navsim, polarflow generates a single trajectory in one step, scoring 93.76 pdms and 93.00 epdms on navtest. it also sets the state of the art in zero-shot planning on nuscenes and in closed-loop driving on hugsim and worldengine. code is available at https://github.com/wyh-autonomy/polarflow. chongqing university; tsinghua university; chongqing changan automobile co., ltd.; geely automobile research institute (ningbo) co., ltd. yuhao wei, ze xu, delin ouyang, chen yang, rende cheng, yingchen wang, jie li, gang he, zhanhua zhang, guofa li cs.ro"
+    },
+    {
+      "arxiv_id": "2612.50728",
+      "title": "LFO-BTG: A Symbolic Connection Approach for Decoupling Probabilistic VLM Planning and Execution via First-Principles Skills and Typed Behavior Trees",
+      "authors": "Yoshihiro Sato, Sunhwi Kang, Katsushi Ikeuchi",
+      "affiliations": "Kyoto University of Advanced Science; Panasonic; Irobomation LLC",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO, cs.AI",
+      "abstract": "End-to-end Vision-Language-Action (VLA) models face high data costs, non-determinism, and fine-tuning requirements for real-world deployment. Previously, we developed Operation Builder with the TSS framework, decoupling LLM planning from execution via a human-readable behavior tree. Because earlier LLMs could not reliably compose long-horizon trees from fine-grained skills, Operation Builder required macro-skills (task-cohesions) whose operand parameters were learned from human demonstrations via Learning from Observation (LfO). Leveraging recent Vision-Language Models (VLMs), we propose LFO-Behavior Tree Generator (LFO-BTG) as the next-generation evolution of this paradigm. Rather than maintaining TSS, we adopt the open execution engine of Graph-as-Policies (GaP) solely as a deterministic runtime for typed Directed Acyclic Graphs (workflow.json), replacing GaP's multi-stage inference engine with a single model-agnostic VLM agent. The executed skills come from our first-principles LfO skill library (SKILL.md), grounded in LfO 2.0: grasping skills from Yoshikawa's closure theory (3 categories) and manipulation skills from Kuhn-Tucker contact-state transitions (12 skills). Experiments show modern VLMs can directly compose these principled skills for tasks such as bottle transfer and pick-handover-insert without human demonstrations. Through video-based closed-loop self-debugging, a single VLM agent combines skill refinement and graph operand updates, completing a three-subgraph workflow in 2-3 turns (1-2 minutes) versus 27 API calls for GaP's native generator. A T-shirt folding study highlights where human-in-the-loop intervention remains useful for deformable objects. Code and skills: https://github.com/katsushi-ikeuchi/LFO-BTG",
+      "summary_cn": "针对端到端VLA数据成本高、非确定性强的问题，提出LFO-BTG：用单一模型无关的VLM智能体把自然语言任务编译成类型化有向无环行为树，交由GaP作确定性运行时；执行技能来自基于第一性原理（如Yoshikawa闭合理论）的学习观察技能库，从而解耦概率式VLM规划与确定性执行。",
+      "pdf_filename": "2612.50728.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "规划",
+        "多模态",
+        "大语言模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50728",
+      "search_text": "lfo-btg: a symbolic connection approach for decoupling probabilistic vlm planning and execution via first-principles skills and typed behavior trees 闭环仿真 规划 多模态 大语言模型 针对端到端vla数据成本高、非确定性强的问题，提出lfo-btg：用单一模型无关的vlm智能体把自然语言任务编译成类型化有向无环行为树，交由gap作确定性运行时；执行技能来自基于第一性原理（如yoshikawa闭合理论）的学习观察技能库，从而解耦概率式vlm规划与确定性执行。 end-to-end vision-language-action (vla) models face high data costs, non-determinism, and fine-tuning requirements for real-world deployment. previously, we developed operation builder with the tss framework, decoupling llm planning from execution via a human-readable behavior tree. because earlier llms could not reliably compose long-horizon trees from fine-grained skills, operation builder required macro-skills (task-cohesions) whose operand parameters were learned from human demonstrations via learning from observation (lfo). leveraging recent vision-language models (vlms), we propose lfo-behavior tree generator (lfo-btg) as the next-generation evolution of this paradigm. rather than maintaining tss, we adopt the open execution engine of graph-as-policies (gap) solely as a deterministic runtime for typed directed acyclic graphs (workflow.json), replacing gap's multi-stage inference engine with a single model-agnostic vlm agent. the executed skills come from our first-principles lfo skill library (skill.md), grounded in lfo 2.0: grasping skills from yoshikawa's closure theory (3 categories) and manipulation skills from kuhn-tucker contact-state transitions (12 skills). experiments show modern vlms can directly compose these principled skills for tasks such as bottle transfer and pick-handover-insert without human demonstrations. through video-based closed-loop self-debugging, a single vlm agent combines skill refinement and graph operand updates, completing a three-subgraph workflow in 2-3 turns (1-2 minutes) versus 27 api calls for gap's native generator. a t-shirt folding study highlights where human-in-the-loop intervention remains useful for deformable objects. code and skills: https://github.com/katsushi-ikeuchi/lfo-btg kyoto university of advanced science; panasonic; irobomation llc yoshihiro sato, sunhwi kang, katsushi ikeuchi cs.ro, cs.ai"
+    },
+    {
+      "arxiv_id": "2612.50598",
+      "title": "Serving π0.5 on One Intel Arc Pro B70: Accuracy, Latency and Moving Scenes",
+      "authors": "Marcin Spoczynski, Selvakumar Panneer, Alexander Heinecke",
+      "affiliations": "Intel Corporation",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO, cs.LG",
+      "abstract": "Vision-language-action (VLA) policies such as π0.5 are reported on NVIDIA GPUs and evaluated with the world paused during inference. We ask whether one Intel Arc Pro B70 GPU can serve π0.5 at published accuracy in real time, and what limits success on moving scenes. With vla.cpp's SYCL backend, graph replay and epilogue fusion, the engine answers in 52.8 ms (p50, 10 denoise steps, BF16) and in 24.0 ms with a hybrid of a FoldQuant W4A4 prefix and a 2-bit action expert. The RTX 5090 is a much faster card, with 2.9x the memory bandwidth and 2.5x the board power, yet the hybrid's engine latency is 1.14x lower than that of FlashRT BF16 on it (27.4 ms; protocols differ) and on par in the closed loop, where it meets the one-control-step deadline (p95 below 30 ms). By a rated-power proxy the hybrid uses 5.5 J per inference, less than every 5090 configuration (9.6-15.7 J). It reaches 98.1% standard-LIBERO success over 2,000 episodes, non-inferior to openpi's published 96.85% and to the same weights in BF16 on the same card (96.8%), and 476-483 of 500 on LIBERO-10, where the same harness gives openpi 464 on an H100. The public π0.5 LIBERO GGUF carries action statistics 0.46-0.84x as wide as those its weights were trained with; correcting them adds 15.0 points (95% CI 10.0-20.2) on moving-object tasks. A privileged look-ahead oracle adds 6.6 points (1.9-11.6). The same B70s fine-tune the model and serve it unchanged: a two-frame student gains 5.6 points (1.5-9.8).",
+      "summary_cn": "考察单张Intel Arc Pro B70能否实时服务π0.5视觉-语言-动作策略：基于vla.cpp的SYCL后端、图重放与尾声融合，BF16延迟52.8毫秒，混合FoldQuant W4A4前缀与2位动作专家后降至24.0毫秒，闭环满足单控制步截止时间并达LIBERO 98.1%成功率，单次推理能耗5.5焦耳低于所有5090配置，并分析移动场景下成功率受限的原因。",
+      "pdf_filename": "2612.50598.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50598",
+      "search_text": "serving π0.5 on one intel arc pro b70: accuracy, latency and moving scenes 闭环仿真 多模态 考察单张intel arc pro b70能否实时服务π0.5视觉-语言-动作策略：基于vla.cpp的sycl后端、图重放与尾声融合，bf16延迟52.8毫秒，混合foldquant w4a4前缀与2位动作专家后降至24.0毫秒，闭环满足单控制步截止时间并达libero 98.1%成功率，单次推理能耗5.5焦耳低于所有5090配置，并分析移动场景下成功率受限的原因。 vision-language-action (vla) policies such as π0.5 are reported on nvidia gpus and evaluated with the world paused during inference. we ask whether one intel arc pro b70 gpu can serve π0.5 at published accuracy in real time, and what limits success on moving scenes. with vla.cpp's sycl backend, graph replay and epilogue fusion, the engine answers in 52.8 ms (p50, 10 denoise steps, bf16) and in 24.0 ms with a hybrid of a foldquant w4a4 prefix and a 2-bit action expert. the rtx 5090 is a much faster card, with 2.9x the memory bandwidth and 2.5x the board power, yet the hybrid's engine latency is 1.14x lower than that of flashrt bf16 on it (27.4 ms; protocols differ) and on par in the closed loop, where it meets the one-control-step deadline (p95 below 30 ms). by a rated-power proxy the hybrid uses 5.5 j per inference, less than every 5090 configuration (9.6-15.7 j). it reaches 98.1% standard-libero success over 2,000 episodes, non-inferior to openpi's published 96.85% and to the same weights in bf16 on the same card (96.8%), and 476-483 of 500 on libero-10, where the same harness gives openpi 464 on an h100. the public π0.5 libero gguf carries action statistics 0.46-0.84x as wide as those its weights were trained with; correcting them adds 15.0 points (95% ci 10.0-20.2) on moving-object tasks. a privileged look-ahead oracle adds 6.6 points (1.9-11.6). the same b70s fine-tune the model and serve it unchanged: a two-frame student gains 5.6 points (1.5-9.8). intel corporation marcin spoczynski, selvakumar panneer, alexander heinecke cs.ro, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.50547",
+      "title": "Where to Focus Matters: Cubic Unfolding Interaction for Efficient Semi-Dense Feature Matching",
+      "authors": "Leyang Wang, Kezhi Wang, Hao Zhao, Zonghai Chen, Qinglei Wang, Xingxing Zuo, Jikai Wang",
+      "affiliations": "University of Science and Technology of China; Southwest University of Science and Technology; University of Chinese Academy of Sciences; Mohamed bin Zayed University of Artificial Intelligence",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV, cs.LG",
+      "abstract": "Image feature matching establishes reliable correspondences across views and underpins camera pose estimation, 3D reconstruction, and visual localization. Recent detector-free methods improve accuracy through attention-based interaction, but such designs suffer from substantial computational redundancy. Mamba offers a linear-complexity alternative, yet existing scanning strategies are mainly designed for single-image representation learning and lack explicit modeling of cross-image dependencies required for feature matching. To overcome these limitations, we propose CUPID, a novel detector-free Mamba matching framework that enhances cross-image interaction under a linear-complexity feature interaction paradigm. Specifically, Cubic Unfolding Scan constructs reference-centered cross-image scan paths to capture diverse pairwise dependencies, while the Prior-guided Interaction Mamba Module steers state propagation toward informative matching regions. We further introduce a training-only privileged context adaptation module that leverages frozen VGGT-$Ω$ to enhance pairwise interaction learning without additional inference cost. Extensive experiments on multiple benchmarks demonstrate that CUPID achieves superior performance among semi-dense methods, improving the pose estimation AUC@$5^\\circ/10^\\circ/20^\\circ$ on MegaDepth to 65.2/78.2/87.1, while maintaining a favorable accuracy-efficiency trade-off.",
+      "summary_cn": "提出免检测器的Mamba特征匹配框架CUPID，以线性复杂度实现跨图交互：立方展开扫描构造以参考图为中心的跨图扫描路径捕获成对依赖，先验引导交互模块把状态传播导向信息丰富区域，并仅在训练时用冻结的VGGT-Ω提供特权上下文增强跨图交互，在半稠密匹配上兼顾效率与精度，服务位姿估计与三维重建。",
+      "pdf_filename": "2612.50547.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "前馈3D重建"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50547",
+      "search_text": "where to focus matters: cubic unfolding interaction for efficient semi-dense feature matching 前馈3d重建 提出免检测器的mamba特征匹配框架cupid，以线性复杂度实现跨图交互：立方展开扫描构造以参考图为中心的跨图扫描路径捕获成对依赖，先验引导交互模块把状态传播导向信息丰富区域，并仅在训练时用冻结的vggt-ω提供特权上下文增强跨图交互，在半稠密匹配上兼顾效率与精度，服务位姿估计与三维重建。 image feature matching establishes reliable correspondences across views and underpins camera pose estimation, 3d reconstruction, and visual localization. recent detector-free methods improve accuracy through attention-based interaction, but such designs suffer from substantial computational redundancy. mamba offers a linear-complexity alternative, yet existing scanning strategies are mainly designed for single-image representation learning and lack explicit modeling of cross-image dependencies required for feature matching. to overcome these limitations, we propose cupid, a novel detector-free mamba matching framework that enhances cross-image interaction under a linear-complexity feature interaction paradigm. specifically, cubic unfolding scan constructs reference-centered cross-image scan paths to capture diverse pairwise dependencies, while the prior-guided interaction mamba module steers state propagation toward informative matching regions. we further introduce a training-only privileged context adaptation module that leverages frozen vggt-$ω$ to enhance pairwise interaction learning without additional inference cost. extensive experiments on multiple benchmarks demonstrate that cupid achieves superior performance among semi-dense methods, improving the pose estimation auc@$5^\\circ/10^\\circ/20^\\circ$ on megadepth to 65.2/78.2/87.1, while maintaining a favorable accuracy-efficiency trade-off. university of science and technology of china; southwest university of science and technology; university of chinese academy of sciences; mohamed bin zayed university of artificial intelligence leyang wang, kezhi wang, hao zhao, zonghai chen, qinglei wang, xingxing zuo, jikai wang cs.cv, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.50347",
+      "title": "A NetFlow Benchmark House of Cards? Cumulative Feature Ablation in Intrusion Detection",
+      "authors": "Lilia-Eliana Popescu-Apreutesei, Mihai-Sorin Iosupescu, Sabina-Cristiana Necula",
+      "affiliations": "Alexandru Ioan Cuza University of Iasi",
+      "published_date": "2026-12-31",
+      "categories": "cs.CR, cs.LG",
+      "abstract": "A field that separates attack traffic from benign traffic in flow-based network intrusion detection can also reflect the service layout or attack schedule of the benchmark. We examine how much of the reported NetFlow score survives the cumulative removal of service and protocol information, stack and application metadata, and absolute capture time. The study covers four benchmark families, three NetFlow generations and nine classifiers evaluated separately for binary and multiclass classification. The 648 evaluations form 216 score traces. Median attack-class F1 changed from 0.9940 to 0.9924, while median multiclass macro-F1 changed from 0.4809 to 0.3569. The net drop was larger for multiclass classification in 17 of 24 comparisons by dataset release and model family. When we summed the declines across stages without offsetting them against gains, the number rose to 21. For the neural networks in the third generation, removing the two timestamps coincided with median within-classifier drops in multiclass macro-F1 of 0.2653 on ToN-IoT and 0.2545 on CICIDS2018. On BoT-IoT, both model families obtained higher median multiclass scores after the same removal. Because duplicate removal followed feature selection, different flows could enter the scoring partitions at successive stages. The neural networks and XGBoost also used these partitions for early stopping. Under this protocol, we cannot determine how much of each decline was due to the removed fields alone.",
+      "summary_cn": "系统考察基于NetFlow的入侵检测基准分数有多少来自服务与协议信息、栈与应用元数据及绝对采集时间，覆盖四类基准、三代NetFlow与九个分类器共648次实验；累积剔除后多数场景分数仍高，但多类分类宏F1中位数由0.4809降至0.3569，说明时间戳等泄漏字段会明显抬高多分类成绩。",
+      "pdf_filename": "2612.50347.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.50347",
+      "search_text": "a netflow benchmark house of cards? cumulative feature ablation in intrusion detection  系统考察基于netflow的入侵检测基准分数有多少来自服务与协议信息、栈与应用元数据及绝对采集时间，覆盖四类基准、三代netflow与九个分类器共648次实验；累积剔除后多数场景分数仍高，但多类分类宏f1中位数由0.4809降至0.3569，说明时间戳等泄漏字段会明显抬高多分类成绩。 a field that separates attack traffic from benign traffic in flow-based network intrusion detection can also reflect the service layout or attack schedule of the benchmark. we examine how much of the reported netflow score survives the cumulative removal of service and protocol information, stack and application metadata, and absolute capture time. the study covers four benchmark families, three netflow generations and nine classifiers evaluated separately for binary and multiclass classification. the 648 evaluations form 216 score traces. median attack-class f1 changed from 0.9940 to 0.9924, while median multiclass macro-f1 changed from 0.4809 to 0.3569. the net drop was larger for multiclass classification in 17 of 24 comparisons by dataset release and model family. when we summed the declines across stages without offsetting them against gains, the number rose to 21. for the neural networks in the third generation, removing the two timestamps coincided with median within-classifier drops in multiclass macro-f1 of 0.2653 on ton-iot and 0.2545 on cicids2018. on bot-iot, both model families obtained higher median multiclass scores after the same removal. because duplicate removal followed feature selection, different flows could enter the scoring partitions at successive stages. the neural networks and xgboost also used these partitions for early stopping. under this protocol, we cannot determine how much of each decline was due to the removed fields alone. alexandru ioan cuza university of iasi lilia-eliana popescu-apreutesei, mihai-sorin iosupescu, sabina-cristiana necula cs.cr, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.50274",
+      "title": "TwinRecon: Unposed Generative Reconstruction via Coupled Shape-Pointmap Diffusion",
+      "authors": "Jinjian Zhao, Jiahao Chang, Yushuang Wu, Xianzu Wu, Yan-Pei Cao, Zi-Xin Zou, Xiaoguang Han",
+      "affiliations": "The Chinese University of Hong Kong, Shenzhen; VAST; Shenzhen Loop Area Institute",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV",
+      "abstract": "Reconstructing 3D objects from sparse, unposed multi-view images requires accurate camera pose recovery grounded in visible pixels and global generative priors to complete unobserved regions. Recent hybrid pipelines condition 3D diffusion models on features extracted from unposed, feed-forward reconstructors. However, treating dense 2D-3D correspondences as decoupled, static conditions leads to inherent coordinate inconsistencies. This separation necessitates brittle, multi-stage alignment processes and precludes deep spatial synchronization between the estimated poses and the generated geometry. We introduce TwinRecon, a generative framework that reformulates sparse, unposed 3D reconstruction as the joint diffusion of 3D canonical geometry and dense pixel-aligned pointmaps. By explicitly modeling view-dependent observations and 3D generation within a shared canonical space, TwinRecon enables a mutually reinforcing generation process. We achieve this via a dual-branch Diffusion Transformer (DiT) equipped with shared self-attention and modality-specific conditioning. Throughout the denoising trajectory, pointmaps anchor the geometry to localized pixel-level evidence, while the global 3D geometry prior provides structural coherence and enforces cross-view consistency. This coupled evolution ensures the recovered geometry is precisely synchronized with the input pixels, yielding robust camera pose recovery via standard PnP optimization. Extensive experiments on OmniObject3D and Dora-bench demonstrate that TwinRecon establishes a new state-of-the-art in both geometric fidelity and pose accuracy. Furthermore, our generated pointmaps serve as a robust primitive for downstream graphics tasks, enabling seamless texture baking and instance-level scene composition from in-the-wild inputs.",
+      "summary_cn": "针对稀疏无位姿多视角物体重建中条件与坐标不一致的问题，提出TwinRecon，把任务重述为三维规范几何与稠密像素对齐点图的联合扩散，用共享自注意力加模态专属条件的双分支DiT在统一规范空间内同时建模视角相关观测与三维生成，使位姿恢复与几何补全相互增强，免去脆弱的多阶段对齐。",
+      "pdf_filename": "2612.50274.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50274",
+      "search_text": "twinrecon: unposed generative reconstruction via coupled shape-pointmap diffusion 扩散模型 针对稀疏无位姿多视角物体重建中条件与坐标不一致的问题，提出twinrecon，把任务重述为三维规范几何与稠密像素对齐点图的联合扩散，用共享自注意力加模态专属条件的双分支dit在统一规范空间内同时建模视角相关观测与三维生成，使位姿恢复与几何补全相互增强，免去脆弱的多阶段对齐。 reconstructing 3d objects from sparse, unposed multi-view images requires accurate camera pose recovery grounded in visible pixels and global generative priors to complete unobserved regions. recent hybrid pipelines condition 3d diffusion models on features extracted from unposed, feed-forward reconstructors. however, treating dense 2d-3d correspondences as decoupled, static conditions leads to inherent coordinate inconsistencies. this separation necessitates brittle, multi-stage alignment processes and precludes deep spatial synchronization between the estimated poses and the generated geometry. we introduce twinrecon, a generative framework that reformulates sparse, unposed 3d reconstruction as the joint diffusion of 3d canonical geometry and dense pixel-aligned pointmaps. by explicitly modeling view-dependent observations and 3d generation within a shared canonical space, twinrecon enables a mutually reinforcing generation process. we achieve this via a dual-branch diffusion transformer (dit) equipped with shared self-attention and modality-specific conditioning. throughout the denoising trajectory, pointmaps anchor the geometry to localized pixel-level evidence, while the global 3d geometry prior provides structural coherence and enforces cross-view consistency. this coupled evolution ensures the recovered geometry is precisely synchronized with the input pixels, yielding robust camera pose recovery via standard pnp optimization. extensive experiments on omniobject3d and dora-bench demonstrate that twinrecon establishes a new state-of-the-art in both geometric fidelity and pose accuracy. furthermore, our generated pointmaps serve as a robust primitive for downstream graphics tasks, enabling seamless texture baking and instance-level scene composition from in-the-wild inputs. the chinese university of hong kong, shenzhen; vast; shenzhen loop area institute jinjian zhao, jiahao chang, yushuang wu, xianzu wu, yan-pei cao, zi-xin zou, xiaoguang han cs.cv"
+    },
+    {
+      "arxiv_id": "2612.50262",
+      "title": "ZYT-MoBoT-0.5: A Generalist Robot Mobility System",
+      "authors": "ZYT AI Team, Chuangxin Yuan, Fan Zhou, Guiyong Zheng, Guli Zhang, Hanpeng Zhao, Hao Jiang, Jiajun Fan, Jianyao Xu, Jinyi Shao, Kai Liang, Kunpeng Qiu, Lintao Liu, Sunzhu Li, Yang Zhou, Yifei Liao, Yingye Xin, Yujie Wu, Zekang Chen, Chengkun Yang, Di Xiu, Dunbo Ning, Fei Xu, Hongfei Li, Jiajing Su, Jianming Li, Jinan Kang, Jinxiang Qian, Jinyao Zhu, Ke Zhuang, Li Tang, Quan Chen, Tianlin Hui, Wansheng Yang, Wenping Chen, Yaonan Fei, Yongqiang He, Zhaoyuan Zou, Zheng Wang, Zhengyang Cai, Zhikai Zhuang, Zhimin Yang, Zixuan Huang, ChihChung Chou, Zichao Guo, Kaixuan Wang, Xiaozhi Chen",
+      "affiliations": "ZYT AI",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO",
+      "abstract": "Recent advances in vision-language models have driven substantial progress in embodied navigation, particularly in instruction following and object search. However, specialized navigation models still struggle to interpret complex requests, plan long-horizon tasks and generalize to new environments. To extend the reasoning, planning and tool-use capabilities of general agents from the digital to the physical world, we strengthen spatial understanding and embodied reasoning in large models. We introduce the MoBoT Agent System, in which a mobility agent combines spatial reasoning with real-time motion control to navigate autonomously over long horizons. When needed, a general agent uses external tools to retrieve task-relevant information. We train two vision-language models for the mobility agent, MoBoT 0.5 Flash and MoBoT 0.5 Lite, each capable of navigating independently or collaborating on long-horizon tasks. To train these models, we build a simulation library of approximately 10k indoor and outdoor scenes, introduce interactive features and generate navigation trajectories for different robot embodiments. We supplement the training data with examples from the web and jointly train the models on navigation, spatial reasoning and driving data. MoBoT 0.5 achieves leading results on several navigation benchmarks, combining high success rates with low inference costs and demonstrating strong generalization to real-world out-of-distribution tasks.",
+      "summary_cn": "提出通用机器人移动系统MoBoT Agent：把空间推理、实时运动控制与外部工具调用结合，实现长时程自主导航；构建约1万个室内外仿真场景并加入交互特性，为不同机器人本体生成导航轨迹，训练MoBoT 0.5 Flash与Lite两个视觉语言模型，可独立导航或协作完成复杂长程任务。",
+      "pdf_filename": "2612.50262.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "多模态",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50262",
+      "search_text": "zyt-mobot-0.5: a generalist robot mobility system 多模态 具身智能 提出通用机器人移动系统mobot agent：把空间推理、实时运动控制与外部工具调用结合，实现长时程自主导航；构建约1万个室内外仿真场景并加入交互特性，为不同机器人本体生成导航轨迹，训练mobot 0.5 flash与lite两个视觉语言模型，可独立导航或协作完成复杂长程任务。 recent advances in vision-language models have driven substantial progress in embodied navigation, particularly in instruction following and object search. however, specialized navigation models still struggle to interpret complex requests, plan long-horizon tasks and generalize to new environments. to extend the reasoning, planning and tool-use capabilities of general agents from the digital to the physical world, we strengthen spatial understanding and embodied reasoning in large models. we introduce the mobot agent system, in which a mobility agent combines spatial reasoning with real-time motion control to navigate autonomously over long horizons. when needed, a general agent uses external tools to retrieve task-relevant information. we train two vision-language models for the mobility agent, mobot 0.5 flash and mobot 0.5 lite, each capable of navigating independently or collaborating on long-horizon tasks. to train these models, we build a simulation library of approximately 10k indoor and outdoor scenes, introduce interactive features and generate navigation trajectories for different robot embodiments. we supplement the training data with examples from the web and jointly train the models on navigation, spatial reasoning and driving data. mobot 0.5 achieves leading results on several navigation benchmarks, combining high success rates with low inference costs and demonstrating strong generalization to real-world out-of-distribution tasks. zyt ai zyt ai team, chuangxin yuan, fan zhou, guiyong zheng, guli zhang, hanpeng zhao, hao jiang, jiajun fan, jianyao xu, jinyi shao, kai liang, kunpeng qiu, lintao liu, sunzhu li, yang zhou, yifei liao, yingye xin, yujie wu, zekang chen, chengkun yang, di xiu, dunbo ning, fei xu, hongfei li, jiajing su, jianming li, jinan kang, jinxiang qian, jinyao zhu, ke zhuang, li tang, quan chen, tianlin hui, wansheng yang, wenping chen, yaonan fei, yongqiang he, zhaoyuan zou, zheng wang, zhengyang cai, zhikai zhuang, zhimin yang, zixuan huang, chihchung chou, zichao guo, kaixuan wang, xiaozhi chen cs.ro"
+    },
+    {
+      "arxiv_id": "2612.50234",
+      "title": "KalmanAgent: Prediction and Update for Autonomous Dynamic Robotic Manipulation",
+      "authors": "Qijin Song, Weibang Bai",
+      "affiliations": "ShanghaiTech University",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO",
+      "abstract": "General-purpose robotic agents face significant end-to-end latency when performing dynamic manipulation, spanning from target observation capture to gripper closure. Targets move continuously throughout perception, reasoning, and execution, so grasps planned from stale observations frequently fail. This creates a core decision challenge for the agent, which needs to judge both when to acquire additional observations and when to commit to interception. We introduce KalmanAgent, a training-free framework that adapts the prediction and update principle of Kalman filtering to a frozen general-purpose agent. The framework builds on two complementary mechanisms. An independent check validates saved forecasts against fresh observations before model update. Adaptive sampling adjusts observation density based on prediction uncertainty. Experiments in a continuous physics simulation show substantial performance improvements over a strong agent baseline across 16 motion-speed conditions. Ablation studies confirm that both independent checking and adaptive sampling drive performance gains, with the largest margins at higher target speeds. Real-world validation on a quadruped manipulator further demonstrates the approach on physical hardware.",
+      "summary_cn": "针对通用机器人智能体在动态操作中感知—推理—执行延迟导致抓取失效的问题，提出免训练的KalmanAgent，把卡尔曼滤波的预测与更新思想嫁接到冻结通用智能体：独立检查机制在更新模型前用新观测验证已保存预测，自适应采样按预测不确定性调整观测密度，在连续物理仿真16种速度条件下显著优于强基线。",
+      "pdf_filename": "2612.50234.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "B",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.50234",
+      "search_text": "kalmanagent: prediction and update for autonomous dynamic robotic manipulation  针对通用机器人智能体在动态操作中感知—推理—执行延迟导致抓取失效的问题，提出免训练的kalmanagent，把卡尔曼滤波的预测与更新思想嫁接到冻结通用智能体：独立检查机制在更新模型前用新观测验证已保存预测，自适应采样按预测不确定性调整观测密度，在连续物理仿真16种速度条件下显著优于强基线。 general-purpose robotic agents face significant end-to-end latency when performing dynamic manipulation, spanning from target observation capture to gripper closure. targets move continuously throughout perception, reasoning, and execution, so grasps planned from stale observations frequently fail. this creates a core decision challenge for the agent, which needs to judge both when to acquire additional observations and when to commit to interception. we introduce kalmanagent, a training-free framework that adapts the prediction and update principle of kalman filtering to a frozen general-purpose agent. the framework builds on two complementary mechanisms. an independent check validates saved forecasts against fresh observations before model update. adaptive sampling adjusts observation density based on prediction uncertainty. experiments in a continuous physics simulation show substantial performance improvements over a strong agent baseline across 16 motion-speed conditions. ablation studies confirm that both independent checking and adaptive sampling drive performance gains, with the largest margins at higher target speeds. real-world validation on a quadruped manipulator further demonstrates the approach on physical hardware. shanghaitech university qijin song, weibang bai cs.ro"
+    },
+    {
+      "arxiv_id": "2612.50057",
+      "title": "RoboLesson: Closing the Learning Loop for Robot-Use Agents via Adaptive Curricula",
+      "authors": "Rongkang Chen, Yuchen Kang, Ning Zhang, Yu Qiu, Chenhui Wang, Xiaoyu Yue, Lei Yi, Wenwei Zhang, Yixiao Ge",
+      "affiliations": "XPENG Robotics; Peking University",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO, cs.AI, cs.CV, cs.LG",
+      "abstract": "Improving the end-to-end task performance of robot-use agents requires scalable ways to learn from interactions. Simulation provides repeatable task execution and verifiable outcomes, so agents can expose weaknesses and learn from targeted experience. However, manual coordination across scene setup, data generation, training, and evaluation limits efficiency and scalability, while fixed training distributions fail to match evolving learning needs. We present RoboLesson, a closed-loop learning system that connects weakness diagnosis, on-demand practice supply, model updates, and independent re-evaluation in an automated pipeline. Within each round, its adaptive curriculum uses feedback from complete simulated executions to jointly select which scene conditions need more exposure and which student decisions require corrective supervision. Guided by this curriculum, RoboLesson retrieves, edits, and generates scenes on demand to expand the supply of executable tasks and reference-verified experience and update the model. It then re-evaluates progress on held-out tasks and runs the updated agent on separate learning tasks to drive the next round as weaknesses evolve. Experiments on our embodied task suite show that this joint adaptive curriculum consistently outperforms static curricula across 2B, 27B, and 35B Qwen models, while curriculum ablations confirm gains over scene-only and behavior-only variants. Gains from lower-level tasks transfer to higher-level tasks without direct supervision, and three rounds of learning improve Qwen3.6-35B's task success rate from 16.79% to 64.12% while maintaining strong general visual capabilities. Further improvements on external tasks and benchmarks support the generality of RoboLesson.",
+      "summary_cn": "提出RoboLesson闭环学习系统，把弱点诊断、按需场景供给、模型更新与独立复评串成自动流水线：自适应课程依据完整仿真执行反馈同时选择需要更多曝光的场景条件与需纠正监督的学生决策，再检索、编辑并生成场景扩充可执行任务与参考验证经验，解决人工编排效率低与训练分布固定的问题。",
+      "pdf_filename": "2612.50057.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "B",
+      "keywords": [
+        "闭环仿真",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50057",
+      "search_text": "robolesson: closing the learning loop for robot-use agents via adaptive curricula 闭环仿真 具身智能 提出robolesson闭环学习系统，把弱点诊断、按需场景供给、模型更新与独立复评串成自动流水线：自适应课程依据完整仿真执行反馈同时选择需要更多曝光的场景条件与需纠正监督的学生决策，再检索、编辑并生成场景扩充可执行任务与参考验证经验，解决人工编排效率低与训练分布固定的问题。 improving the end-to-end task performance of robot-use agents requires scalable ways to learn from interactions. simulation provides repeatable task execution and verifiable outcomes, so agents can expose weaknesses and learn from targeted experience. however, manual coordination across scene setup, data generation, training, and evaluation limits efficiency and scalability, while fixed training distributions fail to match evolving learning needs. we present robolesson, a closed-loop learning system that connects weakness diagnosis, on-demand practice supply, model updates, and independent re-evaluation in an automated pipeline. within each round, its adaptive curriculum uses feedback from complete simulated executions to jointly select which scene conditions need more exposure and which student decisions require corrective supervision. guided by this curriculum, robolesson retrieves, edits, and generates scenes on demand to expand the supply of executable tasks and reference-verified experience and update the model. it then re-evaluates progress on held-out tasks and runs the updated agent on separate learning tasks to drive the next round as weaknesses evolve. experiments on our embodied task suite show that this joint adaptive curriculum consistently outperforms static curricula across 2b, 27b, and 35b qwen models, while curriculum ablations confirm gains over scene-only and behavior-only variants. gains from lower-level tasks transfer to higher-level tasks without direct supervision, and three rounds of learning improve qwen3.6-35b's task success rate from 16.79% to 64.12% while maintaining strong general visual capabilities. further improvements on external tasks and benchmarks support the generality of robolesson. xpeng robotics; peking university rongkang chen, yuchen kang, ning zhang, yu qiu, chenhui wang, xiaoyu yue, lei yi, wenwei zhang, yixiao ge cs.ro, cs.ai, cs.cv, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.50024",
+      "title": "STGSD: Street Gaussians with DIFIX for High-Quality Novel View Synthesis",
+      "authors": "Wenhao Chen, Shenxin Wu, Feipeng Zhang, Zequan Bao, Yongxin Ge",
+      "affiliations": "Chongqing University",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV",
+      "abstract": "Photorealistic reconstruction of dynamic urban scenes is important for autonomous driving simulation and novel-view synthesis. Although Street Gaussians provides an efficient compositional representation of static backgrounds and moving vehicles, its performance is still limited by the narrow camera trajectories and insufficient viewpoint coverage of driving datasets. Consequently, renderings from novel viewpoints often contain blurry textures, floating artifacts, and incomplete structures. To address this problem, we propose Street Gaussians with DIFIX (STGSD), a DIFIX-enhanced Street Gaussian framework for high-quality dynamic street-scene reconstruction. During training, STGSD leverages DIFIX in two complementary ways: enhancing renderings from observed views to improve overall image quality, and generating high-quality pseudo novel-view targets around the captured trajectory to improve the reconstruction fidelity of static scene regions. The former improves the clarity of captured-view supervision, while the latter provides high-quality auxiliary supervision for under-constrained viewpoints. Together, these two forms of supervision enable STGSD to produce fewer artifacts, sharper renderings, and higher-quality 3D reconstruction. The resulting Gaussian representation directly supports novel-view rendering without additional diffusion-based post-processing at inference time. Experiments on the Waymo Open Dataset and KITTI demonstrate that STGSD improves novel-view rendering quality and reduces reconstruction artifacts while retaining an efficient compositional representation for autonomous-driving scene reconstruction.",
+      "summary_cn": "在Street Gaussians基础上提出STGSD，用DIFIX增强做双重监督：一是提升已观测视角渲染质量以改善监督信号清晰度，二是在采集轨迹周围生成高质量伪新视角目标，补充驾驶数据视角覆盖不足的约束，从而减少新视角渲染中的模糊纹理、漂浮伪影与结构缺失，提升动态街景重建与新视角合成质量。",
+      "pdf_filename": "2612.50024.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.50024",
+      "search_text": "stgsd: street gaussians with difix for high-quality novel view synthesis 自动驾驶 在street gaussians基础上提出stgsd，用difix增强做双重监督：一是提升已观测视角渲染质量以改善监督信号清晰度，二是在采集轨迹周围生成高质量伪新视角目标，补充驾驶数据视角覆盖不足的约束，从而减少新视角渲染中的模糊纹理、漂浮伪影与结构缺失，提升动态街景重建与新视角合成质量。 photorealistic reconstruction of dynamic urban scenes is important for autonomous driving simulation and novel-view synthesis. although street gaussians provides an efficient compositional representation of static backgrounds and moving vehicles, its performance is still limited by the narrow camera trajectories and insufficient viewpoint coverage of driving datasets. consequently, renderings from novel viewpoints often contain blurry textures, floating artifacts, and incomplete structures. to address this problem, we propose street gaussians with difix (stgsd), a difix-enhanced street gaussian framework for high-quality dynamic street-scene reconstruction. during training, stgsd leverages difix in two complementary ways: enhancing renderings from observed views to improve overall image quality, and generating high-quality pseudo novel-view targets around the captured trajectory to improve the reconstruction fidelity of static scene regions. the former improves the clarity of captured-view supervision, while the latter provides high-quality auxiliary supervision for under-constrained viewpoints. together, these two forms of supervision enable stgsd to produce fewer artifacts, sharper renderings, and higher-quality 3d reconstruction. the resulting gaussian representation directly supports novel-view rendering without additional diffusion-based post-processing at inference time. experiments on the waymo open dataset and kitti demonstrate that stgsd improves novel-view rendering quality and reduces reconstruction artifacts while retaining an efficient compositional representation for autonomous-driving scene reconstruction. chongqing university wenhao chen, shenxin wu, feipeng zhang, zequan bao, yongxin ge cs.cv"
+    },
+    {
+      "arxiv_id": "2612.49958",
+      "title": "RePT: Re-targeted Post-Training for Multi-Agent Traffic Simulation",
+      "authors": "Seong-Eun Hong, JuYeong Hwang, JaeYong Park, Jinhyun Kim, Jeongyoun Kwon, Jinkyu Kim, Seokha Moon, Ri Yu, HyeongYeop Kang",
+      "affiliations": "Korea University; Kakao Mobility; Ajou University",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO, cs.AI, cs.CV, cs.LG",
+      "abstract": "Traffic agents for closed-loop evaluation are trained by imitating logged driving, and reinforcement learning post-training is meant to repair the interactions imitation gets wrong: the merges and unprotected turns where a driver could yield or push ahead, but the log shows only what one driver did. We show that current post-training does not fix these scenes, and trace the reason to where its reward is placed. Existing methods reward each rollout for resembling recorded driving and apply that reward across the whole training set. Most of the gradient therefore goes to scenes the model already drives well. On the difficult scenes every rollout fails, so rewards are nearly equal, the update is weak, and the little signal left simply reinforces the least bad failure. RePT (Re-targeted Post-Training) makes two changes. It post-trains only on the scenes the supervised model scores lowest, chosen once before training. And because these scenes collapse onto one failing behavior before any alternative can succeed, it adds a diversity bonus: rollouts are clustered by their joint trajectories, since what must stay distinct is whether an agent yields or pushes ahead, each is rewarded for standing outside the others' clusters, and none is rewarded once its realism falls a margin below the group mean. Alternatives thus keep being sampled until the realism reward can tell which one clears the interaction. On WOSAC 2025, RePT sets the highest realism reported and is the only post-training we test, ours or published, that improves the hardest scenes at all, with no change to architecture or inference cost.",
+      "summary_cn": "指出闭环评估用交通智能体的强化学习后训练为何无效：奖励放在整体轨迹相似度上且覆盖全数据集，梯度大多流向已学好的简单场景，困难交互场景所有rollout奖励几乎相同反而强化最差失败模式。RePT只对监督模型得分最低的场景做后训练，并加入按联合轨迹聚类的多样性奖励，改善并道与无保护左转等困难交互。",
+      "pdf_filename": "2612.49958.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "强化学习"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.49958",
+      "search_text": "rept: re-targeted post-training for multi-agent traffic simulation 闭环仿真 强化学习 指出闭环评估用交通智能体的强化学习后训练为何无效：奖励放在整体轨迹相似度上且覆盖全数据集，梯度大多流向已学好的简单场景，困难交互场景所有rollout奖励几乎相同反而强化最差失败模式。rept只对监督模型得分最低的场景做后训练，并加入按联合轨迹聚类的多样性奖励，改善并道与无保护左转等困难交互。 traffic agents for closed-loop evaluation are trained by imitating logged driving, and reinforcement learning post-training is meant to repair the interactions imitation gets wrong: the merges and unprotected turns where a driver could yield or push ahead, but the log shows only what one driver did. we show that current post-training does not fix these scenes, and trace the reason to where its reward is placed. existing methods reward each rollout for resembling recorded driving and apply that reward across the whole training set. most of the gradient therefore goes to scenes the model already drives well. on the difficult scenes every rollout fails, so rewards are nearly equal, the update is weak, and the little signal left simply reinforces the least bad failure. rept (re-targeted post-training) makes two changes. it post-trains only on the scenes the supervised model scores lowest, chosen once before training. and because these scenes collapse onto one failing behavior before any alternative can succeed, it adds a diversity bonus: rollouts are clustered by their joint trajectories, since what must stay distinct is whether an agent yields or pushes ahead, each is rewarded for standing outside the others' clusters, and none is rewarded once its realism falls a margin below the group mean. alternatives thus keep being sampled until the realism reward can tell which one clears the interaction. on wosac 2025, rept sets the highest realism reported and is the only post-training we test, ours or published, that improves the hardest scenes at all, with no change to architecture or inference cost. korea university; kakao mobility; ajou university seong-eun hong, juyeong hwang, jaeyong park, jinhyun kim, jeongyoun kwon, jinkyu kim, seokha moon, ri yu, hyeongyeop kang cs.ro, cs.ai, cs.cv, cs.lg"
+    },
+    {
+      "arxiv_id": "2612.49943",
+      "title": "ConsCa: Context-Aware Scale Estimation for Long-Horizon Monocular 3D Reconstruction",
+      "authors": "Xiaohan Lu, Haocheng Tang, Jiaqi Zhang, Chuanmin Jia, Siwei Ma",
+      "affiliations": "Peking University",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV",
+      "abstract": "Scale drift remains a central challenge in long-horizon monocular 3D reconstruction, progressively distorting camera trajectories and scene geometry. Repeated global bundle adjustment (BA) can be costly for optimization-based systems, while streaming feed-forward methods may struggle to maintain a consistent scale reference from compressed or selectively retained historical information. To address these limitations, we introduce ConsCa, which uses context-aware scale estimation to provide a persistent scale reference for local motion optimization. Specifically, a recursive estimator reconciles predictions from a multi-view 3D foundation model (3DFM) across overlapping windows. It fuses same-view depth ratios from overlapping windows with sparse metric-depth observations tied to a common scale reference. In this recursive fusion, the estimator adapts its temporal scale prior to window overlap. It estimates each window's scale while accounting for uncertainty in both historical estimates and current observations, balancing local agreement with persistent scale anchoring. ConsCa then uses these window scale estimates to derive translation-magnitude constraints from camera centers predicted by the 3DFM. Together with relative rotations refined using RGB correspondences, these constraints guide joint optimization of poses and depths in local BA without global trajectory optimization. The optimized poses and consolidated, scale-aligned depths then support dense point-cloud reconstruction. Experiments demonstrate that ConsCa achieves the lowest average ATE RMSE on KITTI, VBR, and Kimera-Multi, which include trajectories longer than 1 km, with a 30.9\\% reduction relative to the second-best method on VBR. It also achieves the highest F1 scores across the four dense-reconstruction benchmarks in the main comparison.",
+      "summary_cn": "针对长时程单目三维重建的尺度漂移，提出ConsCa：用递归估计器在多视角三维基础模型的滑动窗口间做一致性对齐，融合重叠窗口的同视角深度比与共享尺度基准的稀疏度量深度，按窗口重叠度自适应调整时间尺度先验并建模历史与当前观测不确定性，为局部运动优化提供持久尺度参考，免去频繁全局束调整。",
+      "pdf_filename": "2612.49943.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49943",
+      "search_text": "consca: context-aware scale estimation for long-horizon monocular 3d reconstruction  针对长时程单目三维重建的尺度漂移，提出consca：用递归估计器在多视角三维基础模型的滑动窗口间做一致性对齐，融合重叠窗口的同视角深度比与共享尺度基准的稀疏度量深度，按窗口重叠度自适应调整时间尺度先验并建模历史与当前观测不确定性，为局部运动优化提供持久尺度参考，免去频繁全局束调整。 scale drift remains a central challenge in long-horizon monocular 3d reconstruction, progressively distorting camera trajectories and scene geometry. repeated global bundle adjustment (ba) can be costly for optimization-based systems, while streaming feed-forward methods may struggle to maintain a consistent scale reference from compressed or selectively retained historical information. to address these limitations, we introduce consca, which uses context-aware scale estimation to provide a persistent scale reference for local motion optimization. specifically, a recursive estimator reconciles predictions from a multi-view 3d foundation model (3dfm) across overlapping windows. it fuses same-view depth ratios from overlapping windows with sparse metric-depth observations tied to a common scale reference. in this recursive fusion, the estimator adapts its temporal scale prior to window overlap. it estimates each window's scale while accounting for uncertainty in both historical estimates and current observations, balancing local agreement with persistent scale anchoring. consca then uses these window scale estimates to derive translation-magnitude constraints from camera centers predicted by the 3dfm. together with relative rotations refined using rgb correspondences, these constraints guide joint optimization of poses and depths in local ba without global trajectory optimization. the optimized poses and consolidated, scale-aligned depths then support dense point-cloud reconstruction. experiments demonstrate that consca achieves the lowest average ate rmse on kitti, vbr, and kimera-multi, which include trajectories longer than 1 km, with a 30.9\\% reduction relative to the second-best method on vbr. it also achieves the highest f1 scores across the four dense-reconstruction benchmarks in the main comparison. peking university xiaohan lu, haocheng tang, jiaqi zhang, chuanmin jia, siwei ma cs.cv"
+    },
+    {
+      "arxiv_id": "2612.49912",
+      "title": "Driving Through Wildfire Smoke: Closed-Loop Benchmarking and Failure Diagnosis of Vision-Language-Action Models for Autonomous Driving",
+      "authors": "Parthib Roy, Wesley Maia, Ross Greer",
+      "affiliations": "University of California, Merced; NVIDIA",
+      "published_date": "2026-12-31",
+      "categories": "cs.CV, cs.RO",
+      "abstract": "Real-world driving data in wildfire smoke are scarce, and testing in these conditions puts drivers at risk. We introduce a closed-loop benchmark in NVIDIA Isaac Sim that pairs clear air with simulated smoke across 18 driving scenarios. These include sharp curves, stalled vehicles, oncoming traffic, and pedestrians. We also generate paired videos with Cosmos-Transfer 2.5. We evaluate seven open driving models and openpilot. Six of the eight systems have a lower Driving Score under smoke, but several failures occur even in clear air. For example, ReCogDrive comes to a near stop without a collision in all 54 clear runs, illustrating how collision counts can conceal premature stalling. To test whether lane information in frozen model representations can improve predicted trajectories, we introduce Lane-Probe Pull (LPP). LPP estimates lateral offset and heading error from hidden states and uses them to correct trajectory curvature. Across 17 scenarios, LPP reduces mean lateral drift for Alpamayo 1.5 by 85.7% in clear air and 83.5% under smoke. For Alpamayo 2 Edge under smoke, drift falls by 62.5%, yet runs with collisions increase from 8 to 24 out of 51. Better lane centering can therefore coincide with more collisions. Code, simulation environments, and a four-camera dataset of 80 driving scenes in clear air and simulated smoke are available at https://github.com/Mi3-Lab/driving-through-weather.",
+      "summary_cn": "在NVIDIA Isaac Sim中构建晴空与野火烟雾成对的18个场景闭环基准，用Cosmos-Transfer 2.5生成配对视频，评测七个开放驾驶模型与openpilot，发现八个系统中六个在烟雾下驾驶分数下降，碰撞数会掩盖提前停顿；提出免训练Lane-Probe Pull从冻结隐状态估计横向偏移与航向误差修正轨迹曲率，横向漂移降低约85%。",
+      "pdf_filename": "2612.49912.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "自动驾驶",
+        "多模态"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.49912",
+      "search_text": "driving through wildfire smoke: closed-loop benchmarking and failure diagnosis of vision-language-action models for autonomous driving 闭环仿真 自动驾驶 多模态 在nvidia isaac sim中构建晴空与野火烟雾成对的18个场景闭环基准，用cosmos-transfer 2.5生成配对视频，评测七个开放驾驶模型与openpilot，发现八个系统中六个在烟雾下驾驶分数下降，碰撞数会掩盖提前停顿；提出免训练lane-probe pull从冻结隐状态估计横向偏移与航向误差修正轨迹曲率，横向漂移降低约85%。 real-world driving data in wildfire smoke are scarce, and testing in these conditions puts drivers at risk. we introduce a closed-loop benchmark in nvidia isaac sim that pairs clear air with simulated smoke across 18 driving scenarios. these include sharp curves, stalled vehicles, oncoming traffic, and pedestrians. we also generate paired videos with cosmos-transfer 2.5. we evaluate seven open driving models and openpilot. six of the eight systems have a lower driving score under smoke, but several failures occur even in clear air. for example, recogdrive comes to a near stop without a collision in all 54 clear runs, illustrating how collision counts can conceal premature stalling. to test whether lane information in frozen model representations can improve predicted trajectories, we introduce lane-probe pull (lpp). lpp estimates lateral offset and heading error from hidden states and uses them to correct trajectory curvature. across 17 scenarios, lpp reduces mean lateral drift for alpamayo 1.5 by 85.7% in clear air and 83.5% under smoke. for alpamayo 2 edge under smoke, drift falls by 62.5%, yet runs with collisions increase from 8 to 24 out of 51. better lane centering can therefore coincide with more collisions. code, simulation environments, and a four-camera dataset of 80 driving scenes in clear air and simulated smoke are available at https://github.com/mi3-lab/driving-through-weather. university of california, merced; nvidia parthib roy, wesley maia, ross greer cs.cv, cs.ro"
+    },
+    {
+      "arxiv_id": "2612.49845",
+      "title": "DriveOPD: Multi-Teacher On-Policy Distillation for Closed-Loop Autonomous Driving",
+      "authors": "Yubing Gao, Rui Cai, Qifeng Li, Zhiliu Liu, Xinyan Chen, Sizhuo Zhou, Neng Zhang, Hang Xu, Xiaosong Jia, Junchi Yan",
+      "affiliations": "Shanghai Jiao Tong University; Shanghai Innovation Institute; Beijing Zhongguancun Academy; Yinwang Intelligent Technology Co., Ltd.; Fudan University",
+      "published_date": "2026-12-31",
+      "categories": "cs.RO",
+      "abstract": "Combining the complementary strengths of multiple driving experts trained via reinforcement learning (RL) offers an appealing route to a unified planner with strong closed-loop performance. However, inefficient exploration complicates expert training, while distribution shifts hinder closed-loop capability transfer. We propose DriveOPD, an efficient framework that enables specialized policy improvement and closed-loop capability consolidation for flow-matching planners. DriveOPD introduces structured exploration in second-order-difference space, inducing temporally correlated trajectory perturbations for efficient RL. Using this strategy, we first train specialized experts on scenario subsets identified by distinct failure modes. Their complementary capabilities are then distilled into a unified student planner through closed-loop multi-teacher on-policy distillation (OPD). Experts supervise the student at both the environment states induced by its driving decisions and the intermediate flow states visited during trajectory generation. Efficient optimization is achieved through single-point flow approximation for RL and local velocity-field matching for OPD, without backpropagating through full flow integration. Experiments on nuPlan and interPlan demonstrate state-of-the-art planning performance, with DriveOPD outperforming the strongest prior methods by 4.84/2.28 points (NR/R) on Test14-hard and 3.41/7.09 points on interPlan10/Full.",
+      "summary_cn": "提出DriveOPD闭环自动驾驶多教师在线策略蒸馏框架：在二阶差分空间施加结构化探索以高效训练强化学习专家，按失败模式划分场景分别训练专精专家，再以闭环多教师on-policy蒸馏把互补能力整合进统一流匹配规划器，在环境状态与流中间状态同时监督，缓解分布偏移下的闭环能力迁移。",
+      "pdf_filename": "2612.49845.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "S",
+      "keywords": [
+        "闭环仿真",
+        "强化学习",
+        "规划",
+        "自动驾驶"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.49845",
+      "search_text": "driveopd: multi-teacher on-policy distillation for closed-loop autonomous driving 闭环仿真 强化学习 规划 自动驾驶 提出driveopd闭环自动驾驶多教师在线策略蒸馏框架：在二阶差分空间施加结构化探索以高效训练强化学习专家，按失败模式划分场景分别训练专精专家，再以闭环多教师on-policy蒸馏把互补能力整合进统一流匹配规划器，在环境状态与流中间状态同时监督，缓解分布偏移下的闭环能力迁移。 combining the complementary strengths of multiple driving experts trained via reinforcement learning (rl) offers an appealing route to a unified planner with strong closed-loop performance. however, inefficient exploration complicates expert training, while distribution shifts hinder closed-loop capability transfer. we propose driveopd, an efficient framework that enables specialized policy improvement and closed-loop capability consolidation for flow-matching planners. driveopd introduces structured exploration in second-order-difference space, inducing temporally correlated trajectory perturbations for efficient rl. using this strategy, we first train specialized experts on scenario subsets identified by distinct failure modes. their complementary capabilities are then distilled into a unified student planner through closed-loop multi-teacher on-policy distillation (opd). experts supervise the student at both the environment states induced by its driving decisions and the intermediate flow states visited during trajectory generation. efficient optimization is achieved through single-point flow approximation for rl and local velocity-field matching for opd, without backpropagating through full flow integration. experiments on nuplan and interplan demonstrate state-of-the-art planning performance, with driveopd outperforming the strongest prior methods by 4.84/2.28 points (nr/r) on test14-hard and 3.41/7.09 points on interplan10/full. shanghai jiao tong university; shanghai innovation institute; beijing zhongguancun academy; yinwang intelligent technology co., ltd.; fudan university yubing gao, rui cai, qifeng li, zhiliu liu, xinyan chen, sizhuo zhou, neng zhang, hang xu, xiaosong jia, junchi yan cs.ro"
+    },
+    {
+      "arxiv_id": "2612.49712",
+      "title": "A Memory-Efficiency Evaluation Framework for GPU-Based CFD Solvers: Theoretical Lower Bounds, Cost Modeling, and Guided Optimization",
+      "authors": "Hanbing Zou, Haotian Chen, Haocheng Wen, Bing Wang",
+      "affiliations": "Tsinghua University",
+      "published_date": "2026-12-31",
+      "categories": "physics.flu-dyn, cs.DC",
+      "abstract": "In GPU-based 3D computational fluid dynamics (CFD) simulations, memory capacity often limits per-GPU cell count before computational speed becomes the bottleneck, forcing simulations onto more GPUs. However, existing evaluations lack a clear reference metric for how efficiently a solver translates available memory into usable grid capacity. Inspired by the Roofline model, we propose a framework that establishes an algorithm's minimum inherent memory requirement as the theoretical memory lower bound, defines memory efficiency accordingly, and combines it with speed to estimate the required GPU count and total GPU-hour cost. We applied this framework to JANC, a JAX-based 3D reacting flow solver. Module-level and full-step evaluations pinpointed low efficiency in the point-implicit chemical integration and MUSCL reconstruction modules, yielding a baseline full-step efficiency of 7.4% and revealing substantial memory overhead. Analysis traced this overhead mainly to implementation-level redundancy within these modules and numerous intermediate fields retained in global memory across module boundaries. Eliminating internal redundancy and fusing consecutive modules to avoid storing temporary variables raised full-step memory efficiency to 62.8%, enabling a single 16 GB Tesla V100 GPU to accommodate 94.8 million grid cells. Furthermore, Roofline analysis showed a transition from memory-bandwidth-bound to compute-bound execution, achieving more than a sixfold speedup. Cost evaluation for a 3D reacting flow simulation with 100 million grid cells over 10,000 time steps showed that these improvements reduced required GPUs by a factor of 8.5 and lowered total cost from 35.9 to 5.54 GPU-hours, demonstrating the framework's utility in guiding memory optimization for GPU-based CFD solvers.",
+      "summary_cn": "针对GPU三维CFD求解器内存先于算力成为瓶颈的问题，借鉴Roofline提出内存效率评估框架：以算法固有最小内存为理论下界定义内存效率，联合速度估算所需GPU数量与GPU小时成本；在JAX反应流求解器JANC上测得整步效率仅7.4%，定位点隐化学积分与MUSCL重构模块的全局内存中间场冗余。",
+      "pdf_filename": "2612.49712.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49712",
+      "search_text": "a memory-efficiency evaluation framework for gpu-based cfd solvers: theoretical lower bounds, cost modeling, and guided optimization  针对gpu三维cfd求解器内存先于算力成为瓶颈的问题，借鉴roofline提出内存效率评估框架：以算法固有最小内存为理论下界定义内存效率，联合速度估算所需gpu数量与gpu小时成本；在jax反应流求解器janc上测得整步效率仅7.4%，定位点隐化学积分与muscl重构模块的全局内存中间场冗余。 in gpu-based 3d computational fluid dynamics (cfd) simulations, memory capacity often limits per-gpu cell count before computational speed becomes the bottleneck, forcing simulations onto more gpus. however, existing evaluations lack a clear reference metric for how efficiently a solver translates available memory into usable grid capacity. inspired by the roofline model, we propose a framework that establishes an algorithm's minimum inherent memory requirement as the theoretical memory lower bound, defines memory efficiency accordingly, and combines it with speed to estimate the required gpu count and total gpu-hour cost. we applied this framework to janc, a jax-based 3d reacting flow solver. module-level and full-step evaluations pinpointed low efficiency in the point-implicit chemical integration and muscl reconstruction modules, yielding a baseline full-step efficiency of 7.4% and revealing substantial memory overhead. analysis traced this overhead mainly to implementation-level redundancy within these modules and numerous intermediate fields retained in global memory across module boundaries. eliminating internal redundancy and fusing consecutive modules to avoid storing temporary variables raised full-step memory efficiency to 62.8%, enabling a single 16 gb tesla v100 gpu to accommodate 94.8 million grid cells. furthermore, roofline analysis showed a transition from memory-bandwidth-bound to compute-bound execution, achieving more than a sixfold speedup. cost evaluation for a 3d reacting flow simulation with 100 million grid cells over 10,000 time steps showed that these improvements reduced required gpus by a factor of 8.5 and lowered total cost from 35.9 to 5.54 gpu-hours, demonstrating the framework's utility in guiding memory optimization for gpu-based cfd solvers. tsinghua university hanbing zou, haotian chen, haocheng wen, bing wang physics.flu-dyn, cs.dc"
+    },
+    {
+      "arxiv_id": "2612.49670",
+      "title": "3DCKMDiff: Efficient 3D CKM Construction for Low-Altitude Urban Environments via 2D Diffusion and Environmental Fine-Tuning",
+      "authors": "Haotian Rong, Yong Zeng, Xiaoli Xu, Ruoguang Li, Yutong Sun, Jialin Wang, Zhigang Zhong, Jie Xu, Cheng-Xiang Wang",
+      "affiliations": "Southeast University; Purple Mountain Laboratories; Hohai University; China Information Technology Designing & Consulting Institute Co., Ltd.; The Chinese University of Hong Kong (Shenzhen)",
+      "published_date": "2026-12-31",
+      "categories": "eess.SP",
+      "abstract": "Channel knowledge map (CKM) is a promising technology to enable environment-aware low-altitude wireless networks, by providing location-specific channel priors in complex environments. However, constructing high-quality 3D CKMs for low-altitude applications remains challenging due to the complex spatial variations of wireless channels across different altitudes, limited channel observations, and the high computational complexity of 3D modeling. To address these challenges, this paper proposes 3DCKMDiff, a 3D CKM construction method based on the 2D generative diffusion model. By learning the joint distribution of channel knowledge across 2D slices of different altitudes, the proposed method captures 3D channel priors. Beyond observation-based reconstruction, we further investigate how incomplete physical environment information can be exploited to enhance CKM generation. To this end, an environment-aware fine-tuning strategy is designed to incorporate incomplete physical environment information while preserving the channel priors learned by the pre-trained diffusion model, thereby improving reconstruction accuracy. Simulation results demonstrate that the proposed 3DCKMDiff achieves superior accuracy in both channel gain map and angle of arrival (AoA) map construction tasks, while substantially reducing the number of model parameters compared with the 3D U-Net models.",
+      "summary_cn": "面向低空无线网络的三维信道知识图构建，提出3DCKMDiff：用二维生成扩散模型学习不同高度切片间信道知识的联合分布以捕获三维信道先验，并设计环境感知微调策略，在不破坏预训练先验的前提下引入不完整物理环境信息，缓解三维建模计算复杂度高与信道观测稀疏的问题。",
+      "pdf_filename": "2612.49670.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [
+        "扩散模型"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.49670",
+      "search_text": "3dckmdiff: efficient 3d ckm construction for low-altitude urban environments via 2d diffusion and environmental fine-tuning 扩散模型 面向低空无线网络的三维信道知识图构建，提出3dckmdiff：用二维生成扩散模型学习不同高度切片间信道知识的联合分布以捕获三维信道先验，并设计环境感知微调策略，在不破坏预训练先验的前提下引入不完整物理环境信息，缓解三维建模计算复杂度高与信道观测稀疏的问题。 channel knowledge map (ckm) is a promising technology to enable environment-aware low-altitude wireless networks, by providing location-specific channel priors in complex environments. however, constructing high-quality 3d ckms for low-altitude applications remains challenging due to the complex spatial variations of wireless channels across different altitudes, limited channel observations, and the high computational complexity of 3d modeling. to address these challenges, this paper proposes 3dckmdiff, a 3d ckm construction method based on the 2d generative diffusion model. by learning the joint distribution of channel knowledge across 2d slices of different altitudes, the proposed method captures 3d channel priors. beyond observation-based reconstruction, we further investigate how incomplete physical environment information can be exploited to enhance ckm generation. to this end, an environment-aware fine-tuning strategy is designed to incorporate incomplete physical environment information while preserving the channel priors learned by the pre-trained diffusion model, thereby improving reconstruction accuracy. simulation results demonstrate that the proposed 3dckmdiff achieves superior accuracy in both channel gain map and angle of arrival (aoa) map construction tasks, while substantially reducing the number of model parameters compared with the 3d u-net models. southeast university; purple mountain laboratories; hohai university; china information technology designing & consulting institute co., ltd.; the chinese university of hong kong (shenzhen) haotian rong, yong zeng, xiaoli xu, ruoguang li, yutong sun, jialin wang, zhigang zhong, jie xu, cheng-xiang wang eess.sp"
+    },
+    {
+      "arxiv_id": "2612.49450",
+      "title": "Decoding Babbage's 1840 Punched Cards: A Computational Archaeology of the Analytical Engine",
+      "authors": "Enrico Zimuel",
+      "affiliations": "University of Turin",
+      "published_date": "2026-12-30",
+      "categories": "cs.GL",
+      "abstract": "In September 1840, Charles Babbage visited Turin, Italy, on the occasion of the Second Congress of Italian Scientists, where he presented the principles of his Analytical Engine, an early design for a general-purpose programmable computing machine. Among the materials associated with his visit is a collection of 28 punched cards, of which 26 are preserved at the Accademia delle Scienze di Torino and two at the Smithsonian Institution's National Museum of American History. This study investigates the provenance, physical characteristics, and possible computational significance of these artifacts. Through photographic documentation and analysis of their perforation patterns, we identify 22 arithmetic operation cards, three cards whose operations remain undetermined, one number card encoding the constant $π$ to 19 decimal places, and two blank cards. The collection may represent one of the earliest surviving physical encodings of computational instructions intended for a general-purpose computer, offering valuable evidence concerning the origins of machine-readable programming.",
+      "summary_cn": "通过照片记录与穿孔图案分析重新考证1840年巴贝奇分析机相关的28张打孔卡，识别出22张算术运算卡、1张编码π到19位小数的数卡、3张待定与2张空白卡；结合除法占多数的事实用溯因方法验证格雷戈里-莱布尼茨级数的两种实现，认为这套卡片可能是最早的机器可读指令物理编码之一。",
+      "pdf_filename": "2612.49450.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "C",
+      "keywords": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49450",
+      "search_text": "decoding babbage's 1840 punched cards: a computational archaeology of the analytical engine  通过照片记录与穿孔图案分析重新考证1840年巴贝奇分析机相关的28张打孔卡，识别出22张算术运算卡、1张编码π到19位小数的数卡、3张待定与2张空白卡；结合除法占多数的事实用溯因方法验证格雷戈里-莱布尼茨级数的两种实现，认为这套卡片可能是最早的机器可读指令物理编码之一。 in september 1840, charles babbage visited turin, italy, on the occasion of the second congress of italian scientists, where he presented the principles of his analytical engine, an early design for a general-purpose programmable computing machine. among the materials associated with his visit is a collection of 28 punched cards, of which 26 are preserved at the accademia delle scienze di torino and two at the smithsonian institution's national museum of american history. this study investigates the provenance, physical characteristics, and possible computational significance of these artifacts. through photographic documentation and analysis of their perforation patterns, we identify 22 arithmetic operation cards, three cards whose operations remain undetermined, one number card encoding the constant $π$ to 19 decimal places, and two blank cards. the collection may represent one of the earliest surviving physical encodings of computational instructions intended for a general-purpose computer, offering valuable evidence concerning the origins of machine-readable programming. university of turin enrico zimuel cs.gl"
+    },
+    {
+      "arxiv_id": "2612.49221",
+      "title": "SHaRe: Stereo 3D Hand Reconstruction from Egocentric Videos in the Wild",
+      "authors": "Xinhai Chang, Ziyi Zhao, Yang Bai, Tianle Chen, Tianyi Yang, Yuehan Liu, Yuluyang Xie, Jiaheng Li, Wenzheng Chen",
+      "affiliations": "Peking University; DepthCore",
+      "published_date": "2026-12-30",
+      "categories": "cs.CV",
+      "abstract": "Learning robot manipulation from egocentric human videos requires accurate metric 3D hand motion. Monocular methods remain limited by depth--scale ambiguity across unseen cameras and gloved hands, whereas tightly coupled stereo trackers bind to specific disparity backbones and offer no monocular fallback. In this work, we present SHaRe, a unified framework for online metric 3D hand reconstruction from stereo and monocular egocentric video. Rather than fusing matcher-specific stereo features, SHaRe interfaces through explicit metric depth maps combined with full-frame visual context and uncertainty-gated wrist fusion, enabling zero-retrain swaps across depth estimators. Because stereo cameras observe the outer hand surface rather than interior skeletal joints, a dual-eye surface refiner iteratively projects 3D joints and MANO mesh vertices into both views to align binocular appearance and surface depth cues, supporting dense stereo, depth-free sparse stereo, and monocular inference within the same architecture. Finally, a frozen-backbone causal temporal refiner suppresses 3D jitter online without future frames or single-frame drift. Across five calibrated stereo benchmarks and zero-shot EHLE, stereo SHaRe achieves 13.51 mm mean absolute 3D joint error (52.1% lower than StereoHand) and 90.24% AP$_{50}$ at 38.3 FPS throughput. Using the same weights with a single camera, SHaRe reaches 20.70 mm at 141.6 FPS, still outperforming StereoHand with full stereo input (28.23 mm), while a depth-free sparse-stereo variant retains 91.4% of the stereo gain (14.13 mm) at 134.4 FPS.",
+      "summary_cn": "针对第一视角视频手部三维重建的单目尺度歧义与双目跟踪器绑定特定匹配器的问题，提出统一框架SHaRe，用显式度量深度图加全帧视觉上下文与不确定性门控手腕融合，可零重训练更换深度估计器，并用双目表面精化与冻结骨干因果时序精化抑制抖动；双目三维关节误差13.51mm，比StereoHand低52.1%。",
+      "pdf_filename": "2612.49221.pdf",
+      "crawled_date": "2027-01-01",
+      "notes": "",
+      "rating": "A",
+      "keywords": [
+        "深度估计",
+        "具身智能"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.49221",
+      "search_text": "share: stereo 3d hand reconstruction from egocentric videos in the wild 深度估计 具身智能 针对第一视角视频手部三维重建的单目尺度歧义与双目跟踪器绑定特定匹配器的问题，提出统一框架share，用显式度量深度图加全帧视觉上下文与不确定性门控手腕融合，可零重训练更换深度估计器，并用双目表面精化与冻结骨干因果时序精化抑制抖动；双目三维关节误差13.51mm，比stereohand低52.1%。 learning robot manipulation from egocentric human videos requires accurate metric 3d hand motion. monocular methods remain limited by depth--scale ambiguity across unseen cameras and gloved hands, whereas tightly coupled stereo trackers bind to specific disparity backbones and offer no monocular fallback. in this work, we present share, a unified framework for online metric 3d hand reconstruction from stereo and monocular egocentric video. rather than fusing matcher-specific stereo features, share interfaces through explicit metric depth maps combined with full-frame visual context and uncertainty-gated wrist fusion, enabling zero-retrain swaps across depth estimators. because stereo cameras observe the outer hand surface rather than interior skeletal joints, a dual-eye surface refiner iteratively projects 3d joints and mano mesh vertices into both views to align binocular appearance and surface depth cues, supporting dense stereo, depth-free sparse stereo, and monocular inference within the same architecture. finally, a frozen-backbone causal temporal refiner suppresses 3d jitter online without future frames or single-frame drift. across five calibrated stereo benchmarks and zero-shot ehle, stereo share achieves 13.51 mm mean absolute 3d joint error (52.1% lower than stereohand) and 90.24% ap$_{50}$ at 38.3 fps throughput. using the same weights with a single camera, share reaches 20.70 mm at 141.6 fps, still outperforming stereohand with full stereo input (28.23 mm), while a depth-free sparse-stereo variant retains 91.4% of the stereo gain (14.13 mm) at 134.4 fps. peking university; depthcore xinhai chang, ziyi zhao, yang bai, tianle chen, tianyi yang, yuehan liu, yuluyang xie, jiaheng li, wenzheng chen cs.cv"
+    },
     {
       "arxiv_id": "2612.49141",
       "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
